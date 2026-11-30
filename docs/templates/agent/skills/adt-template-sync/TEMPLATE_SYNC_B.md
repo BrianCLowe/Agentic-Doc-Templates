@@ -1,6 +1,8 @@
 # Template Sync B — Update live docs
 
-> **Step B only.** Open this file **after** [`TEMPLATE_SYNC_A.md`](TEMPLATE_SYNC_A.md) finishes (or the user already refreshed `docs/templates/`). Do not open this file before the pack overwrite.
+> **Cleanout only.** If the user is only saying yes to cleaning leftover feature TODOs and is not asking to sync, go to **B0.6 Cleanout** and stop. Do not open Step A. Do not run B0.
+
+> **Step B only.** On a sync, open this file **after** [`TEMPLATE_SYNC_A.md`](TEMPLATE_SYNC_A.md) finishes (or the user already refreshed `docs/templates/`). Do not open this file before the pack overwrite on a sync. The cleanout-only line above does not start a sync.
 
 Source of truth is **on disk** under `docs/templates/`. Do **not** re-fetch from upstream for each live file. Do **not** apply this checklist from a playbook you only read before Step A.
 
@@ -271,7 +273,7 @@ Run only when selected catch-up includes **2.7.27** and reshape is executing. Op
 
 ### Do not (Step B)
 
-- Open or follow this file before Step A / pack refresh completes
+- Open or follow this file before Step A / pack refresh completes, except **B0.6 Cleanout** when the user is only saying yes to cleaning leftover feature TODOs and is not asking to sync
 - Run Step B from a pre–Step A in-memory copy of any sync playbook
 - Capture versions before Step A overwrite
 - Scan every live Understanding / Spec unless `content-templates` or (`optional-live-reshape` and executing) or (the assumption-tidy tag and executing) or the **2.7.25 standing relocate** one-shot (then only the **one** destination a misplaced standing bullet names - Workflow Section 0.2 standing relocate) or the **2.7.27 footer pass** (then every in-scope stem's spec, and Understanding when present).

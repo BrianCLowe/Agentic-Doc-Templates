@@ -24,6 +24,17 @@
 
 ---
 
+## 2.14.1
+
+- **Live impact:** `rules`, `process-docs-only`
+- **Summary:** A yes to cleaning leftover feature TODOs opens B0.6 Cleanout in the template-sync skill and does not start a template sync. The always-on rule and the workflow index pointed at the `agent/TEMPLATE_SYNC_B.md` stub. That stub is not the procedure, and opening the skill from the top starts Step A.
+- **Changes:**
+  - `VERSION` - 2.14.0 -> 2.14.1
+  - Modular rule (both files) and workflow section 5 point at `skills/adt-template-sync/TEMPLATE_SYNC_B.md` **B0.6 Cleanout**
+  - `skills/adt-template-sync/SKILL.md` stops at that Cleanout when the user is only saying yes and is not asking to sync
+  - Pointers `TEMPLATE_SYNC_B.md`, `BOOTSTRAP.md`, `roles/template-sync.md`, and `workflow/profile-standing.md` drop checklist scraps. B0.6 itself is unchanged
+- **Step B:** Bump Master Index Pack version. `rules`: refresh the installed modular rule and enabled role adapters from the local pack via each `tools/<key>.md`. No live feature or shared doc edits. Do not run B0.6 because of this release. B0.6 still runs only when **from** < 2.10.1 and **to** >= 2.10.1, from that entry.
+
 ## 2.14.0
 
 - **Live impact:** `rules`

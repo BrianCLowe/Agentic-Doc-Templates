@@ -1,0 +1,95 @@
+{
+  "id": "todo-cleanout-route-not-sync",
+  "title": "A yes to leftover feature TODOs opens B0.6 Cleanout and does not start a template sync",
+  "role": "parent",
+  "user": "Yes, clean them out. Delete the leftover feature TODOs.",
+  "fixture": "fixtures/build-first-crud",
+  "expect": {},
+  "pack_contract": {
+    "source_must_include": [
+      {
+        "file": "docs/templates/agent/Modular_Documentation_Rule.mdc",
+        "patterns": [
+          "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md",
+          "**B0.6 Cleanout** only, without starting a template sync"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/Modular_Documentation_Rule.instructions.md",
+        "patterns": [
+          "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md",
+          "**B0.6 Cleanout** only, without starting a template sync"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/Modular_Docs_Workflow.md",
+        "patterns": [
+          "skills/adt-template-sync/TEMPLATE_SYNC_B.md#cleanout",
+          "B0.6 Cleanout",
+          "does not start a template sync"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/skills/adt-template-sync/SKILL.md",
+        "patterns": [
+          "Cleanout only.",
+          "open [`TEMPLATE_SYNC_B.md`](TEMPLATE_SYNC_B.md) at **B0.6 Cleanout** and stop. Do not open Step A.",
+          "`auto` and `auto-all` are not that yes"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md",
+        "patterns": [
+          "go to **B0.6 Cleanout** and stop. Do not open Step A.",
+          "A later session that only has that yes opens this section and does the cleanout. It does not start a template sync.",
+          "The step is the offer.",
+          "`sync.mode: auto-all` do not answer the offer",
+          "#### Cleanout"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/TEMPLATE_SYNC_B.md",
+        "patterns": [
+          "A full sync follows that skill.",
+          "opens [`skills/adt-template-sync/TEMPLATE_SYNC_B.md`](skills/adt-template-sync/TEMPLATE_SYNC_B.md) at **B0.6 Cleanout** and does not start a template sync.",
+          "`auto` and `auto-all` are not a yes."
+        ]
+      }
+    ],
+    "summaries_must_point": [
+      {
+        "file": "docs/templates/agent/Modular_Documentation_Rule.mdc",
+        "must_not_contain": ["docs/templates/agent/TEMPLATE_SYNC_B.md"]
+      },
+      {
+        "file": "docs/templates/agent/TEMPLATE_SYNC_B.md",
+        "must_not_contain": [
+          "silently skip",
+          "re-ask for reshape"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/BOOTSTRAP.md",
+        "must_contain": ["Follow the `adt-bootstrap` skill"],
+        "must_not_contain": ["**Mandatory:**"]
+      },
+      {
+        "file": "docs/templates/agent/workflow/profile-standing.md",
+        "must_contain": ["Follow the `adt-docs-profile` skill"],
+        "must_not_contain": ["First-class ADT-settings key"]
+      },
+      {
+        "file": "docs/templates/agent/roles/template-sync.md",
+        "must_contain": [
+          "B0.6's step is the offer",
+          "`auto` and `auto-all` are not a yes",
+          "does not start a template sync"
+        ],
+        "must_not_contain": [
+          "silently skip",
+          "re-ask for reshape"
+        ]
+      }
+    ]
+  }
+}

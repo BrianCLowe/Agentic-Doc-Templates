@@ -83,15 +83,12 @@
         "patterns": ["2.7.27 Instruction-footer strip", "help/SCAFFOLDS.md", "do **not** relocate into the spec", "including stems with no Understanding", "not gated on reshape"]
       },
       {
-        "file": "docs/templates/agent/TEMPLATE_SYNC_B.md",
-        "patterns": ["Do not create or edit `*-TODO.md` in this step"]
-      },
-      {
         "file": "docs/templates/agent/skills/adt-template-sync/SKILL.md",
         "patterns": [
           "instruction-footer strip",
           "including stems with no Understanding",
-          "even if reshape is declined"
+          "even if reshape is declined",
+          "did not create or edit `*-TODO.md`"
         ]
       },
       {

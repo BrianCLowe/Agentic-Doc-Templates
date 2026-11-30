@@ -18,7 +18,7 @@ This pack **creates and updates documentation**, and **syncs the pack**.
 |----------|------|---------|
 | bootstrap / init modular docs / “Bootstrap the doc templates” / “Bootstrap modular docs” | **parent only** → `docs/templates/agent/BOOTSTRAP.md` (do **not** spawn a bootstrap subagent) | — |
 | update / sync doc templates / “Please update ADT” / “update ADT” / “sync ADT” / “sync the doc templates” | `docs/templates/agent/TEMPLATE_SYNC.md` | `docs-template-sync.md` |
-| yes to cleaning out leftover feature TODOs / "clean them out" / "delete the leftover feature TODOs" | `docs/templates/agent/TEMPLATE_SYNC_B.md` **B0.6 Cleanout** only, without starting a template sync | - |
+| yes to cleaning out leftover feature TODOs / "clean them out" / "delete the leftover feature TODOs" | `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` **B0.6 Cleanout** only, without starting a template sync | - |
 | check for template updates / “check for ADT updates” | `docs/templates/agent/TEMPLATE_UPDATE_CHECK.md` | — |
 | install agent rules | `docs/templates/agent/RULE_INSTALL.md` -> the playbook `docs/templates/agent/tools/<key>.md` for each declared tool | - |
 | regenerate role adapters / sync cursor\|grok agents from adapter-src | `docs/templates/agent/GENERATE_ROLE_ADAPTERS.md` | — |

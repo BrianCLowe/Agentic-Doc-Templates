@@ -115,8 +115,8 @@
       },
       {
         "file": "docs/templates/agent/BOOTSTRAP.md",
-        "must_contain": ["Do not create `*-TODO.md`."],
-        "must_not_contain": ["team_inbox", "Team_Roster"]
+        "must_contain": ["Follow the `adt-bootstrap` skill"],
+        "must_not_contain": ["team_inbox", "Team_Roster", "Do not create `*-TODO.md`."]
       }
     ]
   }
