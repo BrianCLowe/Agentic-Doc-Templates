@@ -3,7 +3,7 @@ name: adt-template-sync
 description: Refresh the ADT pack and catch live docs up. Use when the user says update or sync the doc templates, update the doc templates, update ADT, or sync ADT. If the user is only saying yes to cleaning leftover feature TODOs and is not asking to sync, open TEMPLATE_SYNC_B.md at B0.6 Cleanout and stop. Do not open Step A.
 ---
 
-**Cleanout only.** If the user is only saying yes to cleaning leftover feature TODOs and is not asking to sync, open [`TEMPLATE_SYNC_B.md`](TEMPLATE_SYNC_B.md) at **B0.6 Cleanout** and stop. Do not open Step A. `auto` and `auto-all` are not that yes.
+**Cleanout only.** If the user is only saying yes to cleaning leftover feature TODOs and is not asking to sync, open [`TEMPLATE_SYNC_B.md`](TEMPLATE_SYNC_B.md) at **B0.6 Cleanout** and stop. Do not open Step A. `auto` and `auto-all` are not that yes. Cleanout builds the **B0.6 list** first (paths only), then deletes those paths.
 
 > Use when the user asks to sync, migrate, or **update the doc templates**. Typical ask: *"Update the doc templates from Agentic Doc Templates and sync our live docs."*
 

@@ -42,6 +42,8 @@
         "patterns": [
           "go to **B0.6 Cleanout** and stop. Do not open Step A.",
           "A later session that only has that yes opens this section and does the cleanout. It does not start a template sync.",
+          "Before step 1, build the **B0.6 list**",
+          "It does not re-check **from** / **to**.",
           "The step is the offer.",
           "`sync.mode: auto-all` do not answer the offer",
           "#### Cleanout"
