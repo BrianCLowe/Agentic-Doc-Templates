@@ -95,7 +95,7 @@ Full procedure (incl. **de-confirm gate** + **lock gate**): [`workflow/understan
 
 ### 5. Feature TODO files on sync
 
-A sync that crosses 2.10.1 offers to delete feature and shared `*-TODO.md` files and says why ([`TEMPLATE_SYNC_B.md`](TEMPLATE_SYNC_B.md) B0.6). That offer is the step: the files are deleted only after the user says yes, and `auto-all` is not a yes. `Human-TODO.md` stays.
+A sync that crosses 2.10.1 offers to delete feature and shared `*-TODO.md` files and says why ([`TEMPLATE_SYNC_B.md`](skills/adt-template-sync/TEMPLATE_SYNC_B.md#cleanout) B0.6 Cleanout). That offer is the step: the files are deleted only after the user says yes, and `auto-all` is not a yes. `Human-TODO.md` stays. A later yes opens that Cleanout, builds the B0.6 list, then deletes those paths, and does not start a template sync.
 
 ### 7.1 Catalog companions *(list-heavy content)*
 

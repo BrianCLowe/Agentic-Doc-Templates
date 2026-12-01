@@ -77,12 +77,15 @@
       },
       {
         "file": "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md",
-        "must_contain": ["Product-Vision.md", "create if missing (**all** profiles"],
+        "must_contain": [
+          "Product-Vision.md",
+          "create if missing (**all** profiles",
+          "peek `docs/reference/` first",
+          "not a gate",
+          "do **not** rebuild from the map",
+          "Do **not** draft that picture from the Document Map"
+        ],
         "must_not_contain": ["**`build-first`:** do **not** create `Product-Vision.md`"]
-      },
-      {
-        "file": "docs/templates/agent/TEMPLATE_SYNC_B.md",
-        "must_contain": ["**not a gate**", "Peek `docs/reference/` first", "Do not** build the picture by summarizing"]
       },
       {
         "file": "DECISIONS.md",

@@ -1,6 +1,8 @@
 # Template Sync B — Update live docs
 
-> **Step B only.** Open this file **after** [`TEMPLATE_SYNC_A.md`](TEMPLATE_SYNC_A.md) finishes (or the user already refreshed `docs/templates/`). Do not open this file before the pack overwrite.
+> **Cleanout only.** If the user is only saying yes to cleaning leftover feature TODOs and is not asking to sync, go to **B0.6 Cleanout** and stop. Do not open Step A. Do not run the B0 scope gate or the rest of Step B. Cleanout builds the **B0.6 list** first, then deletes those paths.
+
+> **Step B only.** On a sync, open this file **after** [`TEMPLATE_SYNC_A.md`](TEMPLATE_SYNC_A.md) finishes (or the user already refreshed `docs/templates/`). Do not open this file before the pack overwrite on a sync. The cleanout-only line above does not start a sync.
 
 Source of truth is **on disk** under `docs/templates/`. Do **not** re-fetch from upstream for each live file. Do **not** apply this checklist from a playbook you only read before Step A.
 
@@ -153,7 +155,7 @@ Send the offer in its own sentences. Do not attach it to the sync-mode question.
 
 Run only after an explicit yes to **this** offer. A bare yes answers this offer only when the previous assistant message was the offer. “Clean them out” or “delete the leftover feature TODOs” answers it whenever the user says that. A yes to the sync-mode question does not. `auto` and `auto-all` do not.
 
-A later session that only has that yes opens this section and does the cleanout. It does not start a template sync.
+A later session that only has that yes opens this section and does the cleanout. It does not start a template sync. It does not re-check **from** / **to**. The yes already accepted the offer. Before step 1, build the **B0.6 list** (the paragraph above). Paths only. Do not open the files. Do not list `docs/Human-TODO.md`. If that list is empty, stop.
 
 1. Delete each path from the list. No other file.
 2. In `docs/Master_Index.md`, delete link text that points at a deleted file. Keep the stem’s row and its other cells.
@@ -271,7 +273,7 @@ Run only when selected catch-up includes **2.7.27** and reshape is executing. Op
 
 ### Do not (Step B)
 
-- Open or follow this file before Step A / pack refresh completes
+- Open or follow this file before Step A / pack refresh completes, except **B0.6 Cleanout** when the user is only saying yes to cleaning leftover feature TODOs and is not asking to sync
 - Run Step B from a pre–Step A in-memory copy of any sync playbook
 - Capture versions before Step A overwrite
 - Scan every live Understanding / Spec unless `content-templates` or (`optional-live-reshape` and executing) or (the assumption-tidy tag and executing) or the **2.7.25 standing relocate** one-shot (then only the **one** destination a misplaced standing bullet names - Workflow Section 0.2 standing relocate) or the **2.7.27 footer pass** (then every in-scope stem's spec, and Understanding when present).

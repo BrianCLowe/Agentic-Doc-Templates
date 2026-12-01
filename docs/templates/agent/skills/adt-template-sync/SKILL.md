@@ -1,19 +1,20 @@
 ---
 name: adt-template-sync
-description: Refresh the ADT pack and catch live docs up. Use when the user says update or sync the doc templates, update the doc templates, update ADT, or sync ADT.
+description: Refresh the ADT pack and catch live docs up. Use when the user says update or sync the doc templates, update the doc templates, update ADT, or sync ADT. If the user is only saying yes to cleaning leftover feature TODOs and is not asking to sync, open TEMPLATE_SYNC_B.md at B0.6 Cleanout and stop. Do not open Step A.
 ---
 
+**Cleanout only.** If the user is only saying yes to cleaning leftover feature TODOs and is not asking to sync, open [`TEMPLATE_SYNC_B.md`](TEMPLATE_SYNC_B.md) at **B0.6 Cleanout** and stop. Do not open Step A. `auto` and `auto-all` are not that yes. Cleanout builds the **B0.6 list** first (paths only), then deletes those paths.
 
 > Use when the user asks to sync, migrate, or **update the doc templates**. Typical ask: *"Update the doc templates from Agentic Doc Templates and sync our live docs."*
 
-**Do not read Step B here** — it lives in a separate file so you do not load live-doc procedure before the pack overwrite.
+**On a sync, do not read Step B here** — it lives in a separate file so you do not load live-doc procedure before the pack overwrite. The cleanout-only path above is the exception: open B at **B0.6 Cleanout** only.
 
 | Order | Open only | What |
 |-------|-----------|------|
 | 1 | [`TEMPLATE_SYNC_A.md`](TEMPLATE_SYNC_A.md) | Download / replace `docs/templates/` |
 | 2 | [`TEMPLATE_SYNC_B.md`](TEMPLATE_SYNC_B.md) | **After** A finishes (or pack already refreshed) — changelog-gated live updates |
 
-**Stop after opening A.** Follow A to the end; A tells you when to open B from disk. Never open B “for context” before A completes.
+**On a sync, stop after opening A.** Follow A to the end; A tells you when to open B from disk. Never open B for context before A completes. The cleanout-only path above does not open A.
 ## Sync checklist
 
 
@@ -58,7 +59,7 @@ description: Refresh the ADT pack and catch live docs up. Use when the user says
 
 ## Do not
 
-- Open `TEMPLATE_SYNC_B.md` before Step A finishes
+- Open `TEMPLATE_SYNC_B.md` before Step A finishes, except the cleanout-only path above (**B0.6 Cleanout**, then stop)
 - Run Step B from a pre–Step A in-memory playbook
 - Invent a broader audit than the unioned catch-up tags + skimmed Step B one-shots
 - Read **only the top** changelog entry when jumping versions — union all entries with **from** < version ≤ **to**
