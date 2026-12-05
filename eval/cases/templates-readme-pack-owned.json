@@ -70,6 +70,20 @@
         "must_not_contain": [
           "docs-bootstrap.md`, `docs-template-sync.md`"
         ]
+      },
+      {
+        "file": "docs/templates/agent/tools/antigravity.md",
+        "must_contain": [
+          "read_file",
+          "edit_file",
+          "write_file",
+          "run_command",
+          "manage_task",
+          "send_message"
+        ],
+        "must_not_contain": [
+          "Omit `tools:` (do not guess tool names)"
+        ]
       }
     ]
   }

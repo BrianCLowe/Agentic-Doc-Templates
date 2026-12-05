@@ -39,8 +39,36 @@ Only if `optional_rules.doc-roles.status` is `enabled`. Antigravity workspace cu
 |--|--|
 | **Adapter source** | `docs/templates/agent/roles/cursor/*.md` (`understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-reconcile.md`, `docs-template-sync.md`) |
 | **Install to** | `.agents/agents/` (same filenames) |
-| **Frontmatter transform** | Keep `name`, `description`, and `model: inherit`, and add `subagent: true` and `mainAgent: false` so the roles act only as delegated subagents and do not clutter `/agents` primary selection. Omit `tools:` (do not guess tool names). |
+| **Frontmatter transform** | Keep `name`, `description`, and `model: inherit`; add `subagent: true`, `mainAgent: false`, and an explicit `tools:` list (below). **Never omit `tools:`** — Antigravity defaults omitted `tools:` to read-only, which blocks doc edits and template sync. Use only exact verified tool names (unmapped names can hang subagents). |
 | **Parent delegates** | If `.agents/agents/<name>.md` exists → delegate via `invoke_subagent` with a self-contained prompt; else follow the matching skill in-session |
+
+Required `tools:` frontmatter for `.agents/agents/*.md`:
+
+- **Doc roles** (`understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-reconcile.md`):
+
+```yaml
+subagent: true
+mainAgent: false
+tools:
+  - read_file
+  - edit_file
+  - write_file
+  - send_message
+```
+
+- **Template sync** (`docs-template-sync.md` — needs shell tools for Step A ZIP/copy refresh):
+
+```yaml
+subagent: true
+mainAgent: false
+tools:
+  - read_file
+  - edit_file
+  - write_file
+  - run_command
+  - manage_task
+  - send_message
+```
 
 **Do not** install a `docs-bootstrap` adapter — bootstrap runs in the **parent** session (`docs/templates/agent/skills/adt-bootstrap/SKILL.md`).
 
@@ -52,7 +80,7 @@ Copy each pack skill folder `docs/templates/agent/skills/<name>/` (every `adt-*`
 
 - `.agents/rules/modular-documentation.md` exists with `trigger: always_on` frontmatter (or `AGENTS.md` has `## Documentation workflow`)
 - All 11 `adt-*` folders under `.agents/skills/`, each with `SKILL.md`
-- If doc-roles enabled: five files under `.agents/agents/` (`understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-reconcile.md`, `docs-template-sync.md`) with `subagent: true` and `mainAgent: false`. No `docs-bootstrap` adapter
+- If doc-roles enabled: five files under `.agents/agents/` (`understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-reconcile.md`, `docs-template-sync.md`) with `subagent: true`, `mainAgent: false`, and explicit `tools:` (including `run_command` and `manage_task` on `docs-template-sync.md`). No `docs-bootstrap` adapter
 
 ## For humans
 
@@ -63,6 +91,7 @@ Inspect loaded workspace rules and skills in the Antigravity App under **Customi
 ## Do not
 
 - Leave Cursor `alwaysApply: true` frontmatter in `.agents/rules/*.md` (Antigravity ignores files without `trigger:`)
+- Omit `tools:` from `.agents/agents/*.md` (defaults to read-only) or invent unverified tool names
 - Install pack skills into deprecated `.agents/workflows/`
 - Paste full skill or role bodies into always-on `AGENTS.md` / `GEMINI.md`
 - Copy Grok-only frontmatter from `roles/grok/` into `.agents/agents/`

@@ -19,6 +19,17 @@
 
 ---
 
+## 2.16.1
+
+- **Live impact:** `rules`, `process-docs-only`
+- **Summary:** Fixed Google Antigravity custom doc-role subagents launching read-only (`.agents/agents/*.md` now specify explicit verified `tools:` frontmatter, including `run_command` and `manage_task` on `docs-template-sync.md`), and made automatic session-start template update checks stay silent when the pack is already current (explicit user checks still report current status).
+- **Changes:**
+  - `VERSION` — 2.16.0 → 2.16.1
+  - `agent/tools/antigravity.md`: added explicit Antigravity `tools:` frontmatter to `.agents/agents/*.md` (`read_file`, `edit_file`, `write_file`, `send_message` for the four doc roles; plus `run_command` and `manage_task` for `docs-template-sync.md`) because omitted `tools:` defaults to read-only in Antigravity
+  - `agent/Template_Update_Check_Rule.mdc`, `agent/Template_Update_Check_Rule.instructions.md`, `agent/skills/adt-template-update-check/SKILL.md`: stay silent on automatic session-start update checks when current or offline; only report when a newer pack is available or the user explicitly asked to check
+  - `eval/cases/templates-readme-pack-owned.json`: pinned Antigravity subagent `tools:` list
+- **Step B:** Bump Master Index Pack version. `rules`: refresh the optional update-check rule (if enabled), pack skills, and enabled Antigravity `.agents/agents/*.md` adapters via each `tools/<key>.md` (no ask unless `customized: true`). No live feature or shared doc edits.
+
 ## 2.16.0
 
 - **Live impact:** `rules`, `process-docs-only`
