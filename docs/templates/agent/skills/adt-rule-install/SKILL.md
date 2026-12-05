@@ -66,8 +66,6 @@ If `optional_rules.template-update-check` is missing: under **`sync.mode: auto-a
 
 If `optional_rules.doc-roles` is missing: under **`sync.mode: auto-all`** enable + install adapters for each `tools.*.status: installed` tool that supports them; otherwise ask once using bootstrap Step 3p **C** (include the slim-parent reason) for **any** rule-install or template-sync pass — not only when installing Antigravity/Cursor/Grok/Claude/Copilot. Explain what “yes” means for each installed tool (Antigravity → `.agents/agents/`; Cursor → `.cursor/agents/`; Grok → `.grok/agents/`; Claude → `.claude/agents/`; Copilot → `.github/agents/*.agent.md`; OpenClaw/Continue/Cline: no adapter files — parent follows `docs/templates/agent/skills/` in-session). Then record `enabled` or `declined`. Do **not** skip the ask because the current tool’s Install row is None.
 
-If `docs/ADT-settings.yaml` still has an `orchestrator:` key: **B0.5 removes that key**.
-
 ## Before asking
 
 1. Check whether `docs/Master_Index.md` exists (if not, follow `docs/templates/agent/skills/adt-bootstrap/SKILL.md` first — doc structure before rules).

@@ -20,7 +20,7 @@ The modular documentation **workflow is tool-agnostic**. What differs is **where
 | [Continue](https://continue.dev) | `continue` | [`../agent/tools/continue.md`](../agent/tools/continue.md) | `.continue/rules/` (skills via `AGENTS.md` `## Skills` or direct) |
 | [Cline](https://cline.bot) | `cline` | [`../agent/tools/cline.md`](../agent/tools/cline.md) | `.clinerules/` (skills via `AGENTS.md` `## Skills` or direct) |
 
-**No-project brainstorms:** export chat threads to markdown -> `docs/reference/` (do not attach a chat-only AGENT.md - that path is paused). See [`IDEA_CAPTURE_TIPS.md`](IDEA_CAPTURE_TIPS.md#recommended-export-idea-chats-into-docsreference).
+**No-project brainstorms:** export chat threads to markdown -> `docs/reference/`. See [`IDEA_CAPTURE_TIPS.md`](IDEA_CAPTURE_TIPS.md#recommended-export-idea-chats-into-docsreference).
 
 **Recommended:** `agents-md` (shared baseline) **plus** the tool-specific playbook for your daily harness.
 
@@ -32,15 +32,14 @@ The modular rule guards itself: *"If `docs/Master_Index.md` does not exist, igno
 
 | Extra | What | Where |
 |-------|------|--------|
-| **Project prefs (batch)** | Docs profile, update-check, doc-roles, sync mode - **one** bootstrap ask. Standing is set only when the user states an override | Bootstrap **Step 3p** / live keys in [`docs/ADT-settings.yaml`](../agent/ADT-settings.example.yaml) |
-| **Docs profile** | First-class choice: `build-first` (typed APIs / CRUD), `prevent` (editors / games / multi-surface; default if unset), `balanced` (Understanding when identity fuzzy), `post-release` (established / live apps: lazy baseline specs for shipped stems, `balanced` for net-new) | Workflow [§0.1](../agent/skills/adt-docs-profile/SKILL.md#01-docs-profile-ceremony-modes) · `docs_profile` |
-| **Product vision** | Whole-product end-state picture. **Always create** (lightweight to start on `balanced` / `build-first` / `post-release`; deepen when identity is fuzzy, there are multiple stems, or you ask to *lock product shape*). **`build-first` / `post-release`:** not a gate until *lock product shape*. Confirmed vision: features must not fight it | [`Product_Vision_Template.md`](../Product_Vision_Template.md) / [Section 4.5](../agent/skills/adt-product-vision/SKILL.md#45-product-vision) |
-| **Standing instructions** | Durable **ADT playbook overrides** when no first-class key exists. Lookout-capture only when they change how a pack playbook runs — **not** a notes pad | Workflow [§0.2](../agent/skills/adt-docs-profile/SKILL.md#02-standing-workflow-instructions-user-workflow-not-pack-enums) · `standing.instructions` |
+| **Project prefs (batch)** | Docs profile, update-check, doc-roles, sync mode - **one** bootstrap ask | Bootstrap **Step 3p** / live keys in [`docs/ADT-settings.yaml`](../agent/ADT-settings.example.yaml) |
+| **Docs profile** | First-class choice: `build-first` (typed APIs / CRUD), `prevent` (editors / games / multi-surface; default if unset), `balanced` (Understanding when identity fuzzy), `post-release` (established / live apps: lazy baseline specs for shipped stems, `balanced` for net-new) | [`adt-docs-profile`](../agent/skills/adt-docs-profile/SKILL.md#01-docs-profile-ceremony-modes) · `docs_profile` |
+| **Product vision** | Whole-product end-state picture. **Always create** (lightweight to start on `balanced` / `build-first` / `post-release`; deepen when identity is fuzzy, there are multiple stems, or you ask to *lock product shape*). **`build-first` / `post-release`:** not a gate until *lock product shape*. Confirmed vision: features must not fight it | [`Product_Vision_Template.md`](../Product_Vision_Template.md) / [`adt-product-vision`](../agent/skills/adt-product-vision/SKILL.md#45-product-vision) |
 | Template update check | Upstream `VERSION` ping — default every session, no settings write; interval optional (then `last_checked`) | Step 3p · [`skills/adt-template-update-check/SKILL.md`](../agent/skills/adt-template-update-check/SKILL.md) |
 | Doc roles | Understanding author, doc graduate, baseline author, doc reconcile, template sync | Step 3p · [`../agent/roles/README.md`](../agent/roles/README.md) — Antigravity → `.agents/agents/`; Cursor → `.cursor/agents/`; Grok Build → `.grok/agents/`; Copilot → `.github/agents/` |
 | Sync mode | `auto` applies tagged docs updates; `auto-all` also enables unset pack optionals; `choose` asks once per tagged pass | Step 3p - `sync.mode` |
 
-Parent agents delegate a doc role when an ask matches. Role playbooks stay under `skills/` (with redirects in `roles/*.md`) - never paste them into always-on rules. Settings live in **`docs/ADT-settings.yaml`** (docs profile, **standing.instructions**, tools, optionals, sync mode, upstream stamps).
+Parent agents delegate a doc role when an ask matches. Role playbooks stay under `skills/` (with redirects in `roles/*.md`) - never paste them into always-on rules. Settings live in **`docs/ADT-settings.yaml`** (docs profile, tools, optionals, sync mode, upstream stamps). For custom project conventions or tweaks to how you work with ADT, add your own harness rule (always-on) or Agent Skill (on-demand) instead of editing `docs/templates/` or pack-managed `modular-documentation` / `adt-*` copies (which sync overwrites).
 
 ## Antigravity note
 
@@ -68,7 +67,6 @@ OpenClaw loads workspace bootstrap files (especially `AGENTS.md`), not `.cursor/
 |-------------|---------|
 | Agent always reads Master_Index first | Usually, if the rule is loaded - not guaranteed. |
 | Preference polish sticks across sessions | Rule captures lasting UI choices into spec **Decisions** same turn (no wrap-up ask needed) |
-| Playbook overrides stick | Agents lookout-capture into `standing.instructions` (or first-class keys) same turn — only when they **override an ADT playbook**, not random notes — Workflow §0.2 |
 | Same behavior across tools | Similar, not identical |
 | Rules affect inline autocomplete | Generally **no** — chat/agent sessions only |
 

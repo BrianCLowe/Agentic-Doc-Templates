@@ -55,7 +55,7 @@ docs/
 ├── Tooling.md                   ← machine tools, services, external contracts & guardrails
 ├── Product-Vision.md            ← whole-product end-state (all profiles; build-first / post-release = destination, not a gate)
 |-- Human-TODO.md                <- human inbox (procure, decide, waiting)
-├── ADT-settings.yaml            ← pack prefs (profile, standing playbook overrides, tools, optionals, sync, upstream)
+├── ADT-settings.yaml            ← pack prefs (profile, tools, optionals, sync, upstream)
 ├── reference/                   ← design docs, chat exports, PRDs, legacy specs
 │   └── visuals/                 ← optional inspiration screenshots
 ├── _shared/ + assets/

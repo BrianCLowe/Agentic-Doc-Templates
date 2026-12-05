@@ -147,7 +147,7 @@ On execute (chosen stems that **have** Understanding):
 
 ## Inputs
 
-1. `docs/Master_Index.md` Sections 1–3 (Document Map + overview). `docs/Product-Vision.md` if it exists — if missing, draft a lightweight file to start (`docs/templates/agent/skills/adt-product-vision/SKILL.md` Section 4.5); deepen when identity is fuzzy, there are multiple stems, or the user asks to *lock product shape*. Under **build-first**, a `draft` vision is destination-only (not a gate). Document only the product the docs confirm.
+1. `docs/Master_Index.md` Sections 1–3 (Document Map + overview) and `docs/ADT-settings.yaml` (`docs_profile.mode`; if unset on first build-from-reference, suggest once per `docs/templates/agent/skills/adt-docs-profile/SKILL.md` §0.1). `docs/Product-Vision.md` if it exists — if missing, draft a lightweight file to start (`docs/templates/agent/skills/adt-product-vision/SKILL.md` Section 4.5); deepen when identity is fuzzy, there are multiple stems, or the user asks to *lock product shape*. Under **build-first**, a `draft` vision is destination-only (not a gate). Document only the product the docs confirm.
 2. Named feature/shared row paths — or create the default file set per `docs/templates/agent/workflow/naming-layout.md` (§0) and `docs/templates/agent/skills/adt-docs-profile/SKILL.md` (§0.1) for each **new** stem you identify.
 3. Source the user pointed at: this conversation, and/or files under `docs/reference/` (all named exports, or the folder when they said “from reference”).
 4. Existing `-Understanding.md` for each stem you touch (if any).

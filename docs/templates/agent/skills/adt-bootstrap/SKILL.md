@@ -34,7 +34,7 @@ Reorganize without losing content. Target: **everything meta** lives under `docs
 | `docs/templates/Modular_Documentation_Rule.mdc`, `Modular_Documentation_Rule.instructions.md` (flat in templates) | `docs/templates/agent/` |
 | `docs/USING_WITH_AGENTS.md` (at `docs/` root) | `docs/templates/help/USING_WITH_AGENTS.md` |
 
-Fix internal links after moving (including Master Index links to the workflow). **Keep at `docs/templates/` root:** `VERSION`, `CHANGELOG.md`, `Master_Index_Template.md`, `Feature_*_Template.md`, `Baseline_Spec_Template.md`, `Decision_Template.md`, Tooling/Human_TODO/Product_Vision/Project_README templates. **Keep in `docs/templates/agent/`:** `Modular_Docs_Workflow.md` (index), `skills/`, `tools/`, `workflow/` modules, `roles/` (incl. `adapter-src/`), rule templates (`.mdc`, `.instructions.md`), legacy stubs (`BOOTSTRAP.md`, `RULE_INSTALL.md`, `TEMPLATE_SYNC*.md`, `TEMPLATE_UPDATE_CHECK.md`, `GENERATE_ROLE_ADAPTERS.md`), and `ADT-settings.example.yaml`. (`chat-ui/` may exist as a paused stub — not a live path.)
+Fix internal links after moving (including Master Index links to the workflow). **Keep at `docs/templates/` root:** `VERSION`, `CHANGELOG.md`, `Master_Index_Template.md`, `Feature_*_Template.md`, `Baseline_Spec_Template.md`, `Decision_Template.md`, Tooling/Human_TODO/Product_Vision/Project_README templates. **Keep in `docs/templates/agent/`:** `Modular_Docs_Workflow.md` (index), `skills/`, `tools/`, `workflow/` modules, `roles/` (incl. `adapter-src/`), rule templates (`.mdc`, `.instructions.md`), legacy stubs (`BOOTSTRAP.md`, `RULE_INSTALL.md`, `TEMPLATE_SYNC*.md`, `TEMPLATE_UPDATE_CHECK.md`, `GENERATE_ROLE_ADAPTERS.md`), and `ADT-settings.example.yaml`.
 
 ## Step 1 — Relocate upstream README, LICENSE, and CONTRIBUTING *(auto-move when clearly this pack)*
 
@@ -207,7 +207,7 @@ If a project-owned root `README.md` exists → **do not overwrite**. Do not add 
 
 ## Step 3p — Project preferences *(one batch ask — before Step 3v / 3d)*
 
-**Mandatory:** Present **and explain** every still-unset preference below in **one** user-facing message. Do **not** drip-feed separate quizzes across later steps for the same keys. Skip only keys already set in `docs/ADT-settings.yaml`. Create/update that file from `docs/templates/agent/ADT-settings.example.yaml` when recording. Do **not** copy a `standing:` key from the example — omit it unless they already stated a playbook override.
+**Mandatory:** Present **and explain** every still-unset preference below in **one** user-facing message. Do **not** drip-feed separate quizzes across later steps for the same keys. Skip only keys already set in `docs/ADT-settings.yaml`. Create/update that file from `docs/templates/agent/ADT-settings.example.yaml` when recording.
 
 **You must include** (when unset):
 
@@ -248,11 +248,7 @@ Explain: optional `understanding-author`, `doc-graduate`, `baseline-author`, `do
 | **`auto-all`** | Same + enable/install unset pack optionals (never re-enable declined) |
 | **`choose`** | Ask about live optionals each sync |
 
-### Standing — do not quiz
-
-Do **not** ask “any standing notes?” after A–D. Missing `standing:` is correct. Write `standing.instructions` only if they **already** stated a playbook override this conversation and no first-class key fits (`docs/templates/agent/skills/adt-docs-profile/SKILL.md` §0.2). Do **not** invent bullets or a new settings enum for a docs or sync override.
-
-Explicit later (any preference): *Set docs profile to …* / *Set sync to …* / *Add standing note: …* / enable-decline optionals.
+Explicit later (any preference): *Set docs profile to …* / *Set sync to …* / enable-decline optionals.
 
 ## Step 3v — Create live Product-Vision.md *(whole-product end-state)*
 
@@ -271,7 +267,7 @@ If the file already exists → do not overwrite; offer to update the picture / m
 
 ## Step 3d — Create files for every Document Map row *(mandatory)*
 
-**A Document Map row is not documentation.** Under `prevent`, `balanced`, and `build-first` (and for **net-new** stems under `post-release`), if you put a feature or shared component in §3.1 / §3.2, you **must** create the **profile default file set** in the same session (`docs/templates/agent/Modular_Docs_Workflow.md` §0 / `docs/templates/agent/skills/adt-docs-profile/SKILL.md` §0.1). Under **`post-release`**, confirmed **existing shipped stems** copy `docs/templates/Baseline_Spec_Template.md` to `docs/features/<Stem>.md` (or `docs/_shared/<Stem>.md`) now *only* for stems the user asked to seed immediately, and record the rest in `docs/Master_Index.md` §3.2 with their primary code path and `Spec: — *(baseline when touched)*` (`Understanding: —`) — no hollow mass backfill. Read `docs_profile.mode` (unset → **prevent**).
+**A Document Map row is not documentation.** Under `prevent`, `balanced`, and `build-first` (and for **net-new** stems under `post-release`), if you put a feature or shared component in §3.1 / §3.2, you **must** create the **profile default file set** in the same session (`docs/templates/agent/workflow/naming-layout.md` / `docs/templates/agent/skills/adt-docs-profile/SKILL.md` §0.1). Under **`post-release`**, confirmed **existing shipped stems** copy `docs/templates/Baseline_Spec_Template.md` to `docs/features/<Stem>.md` (or `docs/_shared/<Stem>.md`) now *only* for stems the user asked to seed immediately, and record the rest in `docs/Master_Index.md` §3.2 with their primary code path and `Spec: — *(baseline when touched)*` (`Understanding: —`) — no hollow mass backfill. Read `docs_profile.mode` (unset → **prevent**).
 
 | File | `prevent` | `balanced` | `build-first` | `post-release` |
 |------|-----------|------------|--------------|----------------|
@@ -331,7 +327,6 @@ After 3d: fill **How the map fits** from the confirmed map rows (one line each, 
 - Put a human errand anywhere but `docs/Human-TODO.md` (`docs/templates/agent/workflow/human-todo.md` §13).
 - Drip-feed preference quizzes when Step 3p already covers them — **one batch**.
 - Silent-default `sync.mode`, or skip Step 3p (or stay silent about unset prefs) because the user did not ask — present and explain; record decisions.
-- Keep writing `docs/rule-install-status.yaml` / `docs/upstream-status.yaml` on new projects — use `docs/ADT-settings.yaml` only.
 
 ## Example user prompts
 

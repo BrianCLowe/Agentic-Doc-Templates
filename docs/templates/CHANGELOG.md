@@ -19,6 +19,21 @@
 
 ---
 
+## 2.16.0
+
+- **Live impact:** `rules`, `process-docs-only`
+- **Summary:** Slimmed always-on rules by >60% (removing the hardcoded `Route by ask` / `User ask` prompt-phrase table, skill-authoring duplication, sync-migration residue, and retired-feature ghosts), removed `standing.instructions` altogether in favor of harness-native rules and Agent Skills (with `TEMPLATE_SYNC_B` **B0.7** migrating existing consumer `standing:` bullets), reduced normal-turn hop depth across rules/workflow/templates, retired `docs/templates/chat-ui/`, and guarded against direct edits to pack-owned files.
+- **Changes:**
+  - `VERSION` — 2.15.0 → 2.16.0
+  - `agent/Modular_Documentation_Rule.mdc`, `agent/Modular_Documentation_Rule.instructions.md`: slimmed from 73 lines / 9.8 KB to 30 lines / 3.8 KB; removed `Route by ask` / `User ask` prompt table (relying on `skills/README.md` + compact 5-adapter `Adapter` line), removed `standing` lookout, moved setup/migration/authoring details to owning skills/workflow modules, replaced stale `Workflow §X` double-hops with direct paths, batched normal-turn reads (`ADT-settings.yaml` + `Master_Index.md` → target stem; `Product-Vision.md` when adding/scoping/reshaping), and steered custom project tweaks to user-owned harness rules or skills
+  - `agent/Template_Update_Check_Rule.mdc`, `agent/Template_Update_Check_Rule.instructions.md`: trimmed token-cost rationale prose and legacy `upstream-status.yaml` note (23 → 14 lines)
+  - `agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md`: added **B0.7** to remove any `standing:` key from `docs/ADT-settings.yaml` and ask once whether to migrate each non-empty bullet into a harness-native **Rule** (always-on constraint), **Skill** (on-demand procedure), or **Drop** (`auto` and `auto-all` are not a yes); dropped obsolete 2.7.25 standing-relocate pointers
+  - `agent/skills/adt-docs-profile/SKILL.md`, `agent/skills/README.md`, `agent/tools/agents-md.md`, `agent/workflow/{README,profile-standing,decisions}.md`, `agent/ADT-settings.example.yaml`, `agent/skills/adt-bootstrap/SKILL.md`, `Master_Index_Template.md`, `help/{USING_WITH_AGENTS,USAGE,SETUP}.md`, `README.md`, `VISION.md`: removed `standing.instructions` (`§0.2`, lookout, settings key, bootstrap quiz note) and slimmed `ADT-settings.example.yaml` (143 → 54 lines)
+  - `agent/Modular_Docs_Workflow.md`, `Feature_Understanding_Template.md`, `agent/skills/{adt-understanding,adt-product-vision,adt-rule-install}/SKILL.md`, `agent/roles/adapter-src/bodies/understanding-author.md` (+ regenerated adapters), `agent/tools/{agents-md,grok-build,openclaw}.md`, `docs/templates/README.md`: removed duplicate 60-line `Compatibility anchors` block, added direct first-time orientation map to `docs/templates/README.md`, closed unset `docs_profile` first-build-from-reference pointer in `adt-understanding`, and removed retired `orchestrator:` / legacy filename ghosts
+  - Deleted `docs/templates/chat-ui/README.md` and removed paused chat-only `AGENT.md` notes across `workflow/naming-layout.md`, `help/`, `tools/`, and `adt-bootstrap`
+  - Maintainer repo: superseded D6 and recorded **D44**–**D45** in `DECISIONS.md`; updated `eval/cases/` (`standing-playbook-override-only`, `doc-reconcile-drift-check`, `lock-obvious-assumptions`, `todo-cleanout-route-not-sync`, `templates-readme-pack-owned`)
+- **Step B:** Bump Master Index Pack version. `rules`: refresh the installed modular rule, optional update-check rule (if enabled), pack skills, and enabled role adapters from the local pack via each `tools/<key>.md` (no ask unless `customized: true`). Run **B0.7**: if `docs/ADT-settings.yaml` has a `standing:` key, remove it and offer Rule / Skill / Drop migration for any non-empty bullets (`auto` and `auto-all` are not a yes to create files). A catch-up that includes 2.7.25 skips its standing-relocate one-shot (superseded by B0.7). No other live feature or shared doc edits.
+
 ## 2.15.0
 
 - **Live impact:** `rules`, `process-docs-only`

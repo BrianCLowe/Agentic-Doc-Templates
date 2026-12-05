@@ -11,7 +11,7 @@
 
 **Humans:** Confirm **shape** only (is / is not + real-fork Assumptions). How to review: [`help/SCAFFOLDS.md`](../templates/help/SCAFFOLDS.md). Interview prompts: [`help/IDEA_CAPTURE_TIPS.md`](../templates/help/IDEA_CAPTURE_TIPS.md).
 
-**Agents:** This file is fill-in blanks — not a tutorial. If context is thin (new session, compaction, memory loss), re-open [`skills/adt-understanding/SKILL.md`](../templates/agent/skills/adt-understanding/SKILL.md) before drafting or editing. Category enabler: lock the enabler in is / is not (Workflow §4). Index: [`agent/Modular_Docs_Workflow.md`](../templates/agent/Modular_Docs_Workflow.md).
+**Agents:** This file is fill-in blanks — not a tutorial. If context is thin (new session, compaction, memory loss), re-open [`skills/adt-understanding/SKILL.md`](../templates/agent/skills/adt-understanding/SKILL.md) before drafting or editing. Category enabler: lock the enabler in is / is not (see skill). Index: [`agent/Modular_Docs_Workflow.md`](../templates/agent/Modular_Docs_Workflow.md).
 
 ---
 

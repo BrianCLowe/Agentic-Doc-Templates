@@ -63,7 +63,7 @@ Compare semver `X.Y.Z` numerically (major, minor, patch).
    - **Do not** invent `check_mode` or `check_mode_recorded` here — B0.3 asks (legacy weekly days are a hint only).
    - If `sync.mode` missing → leave unset (B0.2 will ask).
    - Write `ADT-settings.yaml`, then **delete** the old status file(s). Note migration in the end summary.
-3. Else → create `ADT-settings.yaml` from the example when first recording a tool/optional/sync decision (do not invent installs). Do **not** copy a `standing:` key from the example — omit it unless the user already stated a playbook override.
+3. Else → create `ADT-settings.yaml` from the example when first recording a tool/optional/sync decision (do not invent installs).
 
 ### B0.1b — Docs profile rename *(every sync)*
 
@@ -125,8 +125,6 @@ Under **`sync.mode: auto-all`:** if unset, set **`prevent`** + `recorded` today 
 
 If `docs/ADT-settings.yaml` contains an `orchestrator:` key, **remove that key** (B0.5).
 
-Standing stays playbook overrides only. Do not quiz for standing on this sync. Do not invent a settings enum for a docs or sync override.
-
 ### B0.6 - Offer leftover feature TODOs *(when crossing 2.10.1)*
 
 **When this step runs:** **from** < 2.10.1 and **to** ≥ 2.10.1. When **from** ≥ 2.10.1 (including a same-version re-sync), skip this step and do not offer again.
@@ -152,6 +150,18 @@ A later session that only has that yes opens this section and does the cleanout.
 3. In that stem’s spec, `-Understanding.md`, and Catalog file, delete a line that only links the deleted TODO (`Related TODO`). Leave every other line. Skip a file that is not there.
 4. Leave `docs/Human-TODO.md` in place.
 5. Stop. Do not create a replacement list. Do not open other docs.
+
+### B0.7 - Remove `standing` key & offer rule/skill migration
+
+If `docs/ADT-settings.yaml` contains a `standing:` key:
+
+1. Read any non-empty bullets under `standing.instructions` (ignore empty or comment-only blocks).
+2. **Remove the `standing:` key** from `docs/ADT-settings.yaml`. If it was empty or comment-only, note the removal in the sync summary and stop.
+3. For each removed non-empty bullet, recommend the better harness-native home and **ask once** in the sync summary whether the user wants to turn it into a rule, a skill, or drop it:
+   - **Rule** (always-on harness rule, e.g. `.agents/rules/`, `.cursor/rules/`, `.claude/rules/`, `.github/instructions/`, or `AGENTS.md`) — recommend when it is a short, every-turn constraint or guardrail.
+   - **Skill** (on-demand Agent Skill, e.g. `.agents/skills/`, `.cursor/skills/`, `.claude/skills/`, `.github/skills/`, `.grok/skills/`) — recommend when it is a task-specific procedure, checklist, or workflow only needed for certain asks.
+   - **Drop** — when no longer needed or already covered by a first-class `ADT-settings.yaml` key (`docs_profile`, `sync.mode`, `optional_rules`).
+4. Do **not** silently create rule or skill files before the user confirms (`auto` and `auto-all` are not a yes). Create only what the user approves, in the paths for their installed harness(es).
 
 ### Reference — local template → live file *(only when tagged)*
 
@@ -207,6 +217,7 @@ Versions:
    - of those **unioned** optional live passes: executed / offered / declined (`choose`)
    - settings migration if any
    - any `orchestrator:` key removed (B0.5)
+   - any `standing:` key removed and rule/skill migration offer for its bullets (B0.7)
 
    **Do not** name optional tags that were **not** in the union as “skipped.” They were not this jump’s instructions — listing them sounds like missed work. The tag table is a lasting catalog; a tag fires only when selected changelog entries tag it.
 
@@ -226,6 +237,7 @@ Versions:
 13. If `docs_profile.mode` is still unset → run **B0.4** before stopping (`auto-all` defaults `prevent` there).
 14. If `docs/ADT-settings.yaml` still contains an `orchestrator:` key → run **B0.5** and **remove that key**.
 15. If **from** < 2.10.1 and **to** >= 2.10.1 → run **B0.6** (the step is the offer; `auto` and `auto-all` are not a yes). If **from** >= 2.10.1, skip B0.6.
+16. If `docs/ADT-settings.yaml` still contains a `standing:` key → run **B0.7** (remove `standing:` and offer harness-native rule vs. skill migration for any non-empty bullets; `auto` and `auto-all` are not a yes to create files).
 
 ### 2.7.27 Instruction-footer strip *(optional-live-reshape one-shot)*
 
@@ -247,8 +259,8 @@ Run only when selected catch-up includes **2.7.27** and reshape is executing. Op
 - Diff or cherry-pick inside `docs/templates/` on Step A — **always overwrite the whole folder** (see `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_A.md`), and never capture versions before the overwrite or re-fetch from upstream for each live file.
 - Read **only the top** changelog entry when **from** < **to** and intermediate `##` entries exist — **union** those entries, apply the checklist once, bump Pack version once to **to**, and never let a newer entry's `process-docs-only` cancel `content-templates`, `optional-live-reshape`, or `optional-assumption-cleanout` from skipped releases.
 - Blindly replace `docs/Master_Index.md`, copy workflow prose into it, remove project-only Document Map entries unless asked, invent §3.0 exceptions, or put project feature content into `docs/templates/`.
-- Scan live Understandings / Specs unless `content-templates`, executing `optional-live-reshape`, executing `optional-assumption-cleanout`, the 2.7.25 standing-relocate one-shot (then only the **one** destination named — `docs/templates/agent/skills/adt-docs-profile/SKILL.md` §0.2), or the 2.7.27 footer pass requires it.
-- Open Workflow, help guides, or the whole pack catalog during sync (open `docs/templates/agent/skills/adt-understanding/SKILL.md` §4 only while executing reshape or assumption clean-out; `docs/templates/agent/skills/adt-docs-profile/SKILL.md` §0.2 only for the 2.7.25 standing-relocate one-shot).
+- Scan live Understandings / Specs unless `content-templates`, executing `optional-live-reshape`, executing `optional-assumption-cleanout`, or the 2.7.27 footer pass requires it.
+- Open Workflow, help guides, or the whole pack catalog during sync (open `docs/templates/agent/skills/adt-understanding/SKILL.md` §4 only while executing reshape or assumption clean-out).
 - Treat `content-templates` as permission to trim/remove sections or reconstruct section history when templates are unchanged.
 - Under **`choose`:** omit reshape / assumption clean-out asks when tagged. Under **`auto` / `auto-all`:** re-ask for reshape / assumption clean-out / rules refresh when tagged.
 - Ask before refreshing installed rules/skills unless `customized: true`.
@@ -259,6 +271,7 @@ Run only when selected catch-up includes **2.7.27** and reshape is executing. Op
 - Under no interval (`always` or unset `check_mode`): write `last_checked`, `update_available`, or `upstream_pack_version` on the upstream stamp (remove them if present); never silent-set `check_mode` from legacy `check_interval_days` without B0.3 (except `auto-all` defaulting `always`).
 - Name catalog optional tags that were **not** in the union as “skipped,” or treat `auto-all` as license to run every pass in the Live impact tag table.
 - Treat `sync.mode: auto` or `sync.mode: auto-all` as a yes to the B0.6 offer, delete or edit leftover feature `*-TODO.md` files in the offer step, include `docs/Human-TODO.md` in that offer, turn B0.6 into a Live impact tag, or offer again when **from** >= 2.10.1.
+- Silently create rule or skill files during B0.7 before the user confirms (`auto` and `auto-all` are not a yes), or re-add a `standing:` key to `docs/ADT-settings.yaml`.
 
 ## Example user prompts
 

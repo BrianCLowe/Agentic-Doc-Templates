@@ -1,11 +1,11 @@
 ---
 name: adt-docs-profile
-description: Suggest, record, or change the docs profile, and apply standing playbook overrides that need a full procedure. Use when docs_profile is unset, the user says set docs profile, or standing instructions need a cleanout or an upgrade.
+description: Suggest, record, or change the docs profile. Use when docs_profile is unset or the user says set docs profile.
 ---
 
-> **Workflow module.** Open from `docs/templates/agent/Modular_Docs_Workflow.md` when docs profile or standing-instructions procedure is needed. Start here; read another module if the ask needs it.
+> **Workflow module.** Open from `docs/templates/agent/Modular_Docs_Workflow.md` when docs profile procedure is needed. Start here; read another module if the ask needs it.
 
-# Docs profile & standing instructions
+# Docs profile
 
 ## 0.1 Docs profile *(ceremony modes)*
 
@@ -53,83 +53,3 @@ The profile chooses **which docs to write**. It is not a coding gate. A `draft` 
 | → **build-first** | Stop requiring Understanding / confirm; **do not delete** existing `-Understanding.md` files |
 | → **post-release** | Keep existing specs and `-Understanding.md` files on disk (**never** delete confirmed history); stop requiring `-Understanding.md` on shipped stems; net-new or reshaped stems follow `balanced`; existing build-time specs may reshape to `docs/templates/Baseline_Spec_Template.md` lazily when touched or via `docs/templates/agent/skills/adt-baseline/SKILL.md` |
 | *Lock shape for [Stem]* (any mode) | Draft/update that stem’s Understanding for **that stem** |
-
----
-
-## 0.2 Standing workflow instructions *(user workflow, not pack enums)*
-
-**Live setting:** `docs/ADT-settings.yaml` → `standing.instructions` (YAML multi-line string). Example: `docs/templates/agent/ADT-settings.example.yaml`.
-
-**Why:** Pack enums (`docs_profile`, `sync.mode`, …) cover known forks. Standing is the escape hatch when the user wants to **override an ADT playbook** (documentation or sync) and no first-class key exists yet. It is **not a scratch pad** for random notes. Do **not** quiz for standing. A docs or sync override the enums do not cover is one standing bullet; do not invent a new settings enum for it.
-
-| Prefer | Use for |
-|--------|---------|
-| **First-class ADT-settings key** | When an enum/key already exists - set `docs_profile` / `sync.mode` / optionals (do **not** only put it in standing). |
-| **`standing.instructions`** | Lasting **overrides of this pack’s playbooks** (docs ceremony, sync, re-ask, file-create) that no key expresses |
-| **Spec Decisions (§10)** | Product/UI/interaction prefs for **one stem** (could be “improved away”) |
-| **This-turn only** | One-off overrides the user does **not** want durable — apply now; **do not** write standing |
-| **Do not write** | Session asides, product thoughts, chat flavor |
-
-**Precedence (highest wins):**
-
-1. **This-turn** explicit user instruction
-2. **`standing.instructions`** (when non-empty)
-3. Structured ADT-settings enums + pack defaults
-
-**Read:** On documentation and sync paths, if `standing.instructions` is present and non-empty (ignore comment-only example lines), treat bullets as durable **playbook overrides**. Empty / missing = no ceremony — do not invent content.
-
-### LOOKOUT — same-turn capture *(mandatory, playbook overrides only)*
-
-Be on the lookout every turn. Capture **only** when the user is **overriding an ADT playbook** for future sessions — how *this pack* should run docs ceremony, sync, re-ask, or file-create. Same turn:
-
-1. If a **first-class key** fits → update that key in `docs/ADT-settings.yaml` (`recorded` today, `source: user`).
-2. Else → **append** one short bullet under `standing.instructions` (create `standing:` if missing). Keep bullets imperative and durable. Do **not** create the key just to have a block.
-3. Tell the user in one line that you saved it (path + paraphrase). Do **not** wait for session wrap or “remember that?”
-4. Apply it for the rest of the session (and future sessions via the file).
-
-**Also capture** when they correct **pack playbook behavior** mid-run without the word “always” if the intent is durable (“stop asking the docs profile every sync” → the key is already set, so skip the ask).
-
-**Skip** *(do not write standing)*:
-
-- **Do not jot random notes** — session asides, “remember this,” product thoughts, or a dump of chat flavor
-- **How to prompt** another model / API / third-party product (xAI, Grok.com, ChatGPT, ...) unless they are changing how an **ADT playbook** in this project should run
-- One-off this-run scope ("just this run", "for today only") unless they also say to keep it
-- Product/UI polish for a stem → **Decisions** (§10), not standing
-- Correcting how you just worked on **product/code** (unless the correction is “stop following playbook X that way”)
-- Pure spacing / ephemeral chat flavor
-- Inventing standing notes from “vibes” or agent taste
-- Duplicating a preference already encoded in a first-class key (update the key; drop redundant standing bullets if obvious)
-
-
-**Promotion:** When a standing note becomes a common pack feature, upstream may add an enum; users can set the key and delete the standing bullet. Standing remains the escape hatch for playbook overrides.
-
-**Bootstrap:** Do **not** quiz for standing. Skip unless they already stated a playbook override this conversation. Capture-as-you-go is the only path. Missing `standing:` is correct.
-
-**Explicit later:** *Add standing note: …* / *Clear standing instructions* / edit `docs/ADT-settings.yaml` directly. *Add standing note* still means a **playbook override** — do not file prompt-engineering or other-product API style just because they said “remember.”
-
-### Sync relocate *(2.7.25 one-shot — misplaced standing → live docs)*
-
-Run only when the selected changelog catch-up includes **2.7.25** (TEMPLATE_SYNC_B Step B one-shot). Skip if `standing.instructions` is missing, empty, or comment-only examples.
-
-**Open only:** `docs/ADT-settings.yaml` → `standing.instructions`, then **only** the one destination file a misplaced bullet names (below). Do **not** scan the Document Map or live feature/shared folder.
-
-For **each** standing bullet:
-
-1. **Keep** if it **overrides an ADT playbook** (docs ceremony / sync / re-ask / file-create) and no first-class key fits. Sync deletes an `orchestrator:` key (B0.5).
-2. **Promote** if a first-class key fits **and that key is unset or already matches** -> **unset:** set that key (`recorded` today, `source: user`) and **delete** the standing bullet. **Already matches:** **delete** the standing bullet (do **not** restamp). If the key is already set to a **different** value -> **keep** the standing bullet; do **not** overwrite `docs_profile` / `sync.mode` or stamp `source: user`.
-3. **Move then delete** anything else — do not leave a copy in standing:
-
-| Misplaced bullet | Destination *(create the section/row if missing; do not invent a stem)* |
-|------------------|------------------------------------------------------------------------|
-| Product/UI / interaction for a **named** Document Map stem | That stem’s spec **Decisions** (1-line row). Fix stale Behavior / Acceptance / Visual in the **same edit** if they still state the old contract |
-| How to prompt / call a **named** product API that is a map stem | That stem’s spec **Decisions** (or **Behavior** if that section already holds the call contract) |
-| Machine / host tool command that is not pack ceremony | `docs/Tooling.md` |
-| Cross-cutting product choice and `docs/decisions/` already exists for it | That decision file (do **not** create a new ADR for a prompt-style aside) |
-
-4. **No named home** (bullet names nothing on the Document Map / Tooling / an existing decision) -> **delete from standing** and list the dropped text in the sync summary. Do **not** invent a map row, Understanding, spec, or `docs/decisions/` file.
-5. Tell the user one line per relocated or dropped bullet (old paraphrase → new path, or “dropped, no home”).
-
-**Do not:** invent standing; rewrite playbook-override bullets that already belong; open every spec “just in case”; treat `process-docs-only` as a ban on this one-shot (it bans a live scan, not the named destination).
-
-
----

@@ -138,7 +138,7 @@ docs/
 ├── Product-Vision.md            ← whole-product end-state (all profiles; build-first / post-release = destination, not a gate)
 ├── Tooling.md                   ← machine tools, services, external contracts & guardrails
 ├── Human-TODO.md                ← human inbox (procure, decide, waiting)
-├── ADT-settings.yaml            ← pack prefs (profile, standing playbook overrides, tools, optionals, sync, upstream)
+├── ADT-settings.yaml            ← pack prefs (profile, tools, optionals, sync, upstream)
 ├── reference/                   ← design docs, chat exports, PRDs, legacy specs
 │   └── visuals/                 ← optional inspiration screenshots
 ├── _shared/                     ← reusable components (same note types as features)
@@ -149,7 +149,7 @@ docs/
 └── templates/                   ← this pack (overwrite on sync; not live content)
 ```
 
-Flat sibling files per feature/shared component. Naming: [`Modular_Docs_Workflow.md` §0](docs/templates/agent/Modular_Docs_Workflow.md#0-naming--file-layout-read-before-creating-files).
+Flat sibling files per feature/shared component. Naming: [`workflow/naming-layout.md`](docs/templates/agent/workflow/naming-layout.md).
 
 ---
 
@@ -162,7 +162,7 @@ Flat sibling files per feature/shared component. Naming: [`Modular_Docs_Workflow
 - **Modular map** — Small files + Document Map; not one giant spec.
 - **Focused** - Start from the named stem and the matching playbook.
 - **One folder to copy** — `docs/templates/` holds setup, workflow, and rules so your `docs/` root stays yours.
-- **User workflow wins where safe** — first-class settings where the pack has enums; **standing** when you override a playbook and no key exists (not a notes pad).
+- **Harness-native customization** — Pack choices live as first-class keys in `ADT-settings.yaml`; custom durable guidelines belong in your harness's own rules or Agent Skills.
 
 Deeper day-to-day patterns: [`docs/templates/help/USAGE.md`](docs/templates/help/USAGE.md).
 

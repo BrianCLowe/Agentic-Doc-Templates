@@ -13,13 +13,15 @@
           "do not edit",
           "replaces it in full",
           "Edits here vanish",
-          "Project-owned"
+          "Project-owned",
+          "your own harness rule"
         ]
       },
       {
         "file": "docs/templates/agent/Modular_Documentation_Rule.mdc",
         "patterns": [
-          "Do **not** edit `docs/templates/`"
+          "Do **not** edit `docs/templates/`",
+          "your own harness rule"
         ]
       }
     ],

@@ -14,7 +14,7 @@ Many harnesses read [`AGENTS.md`](https://agents.md/) (Grok Build, Codex, Cline,
 |--|--|
 | **Source** | Rule body from `docs/templates/agent/Modular_Documentation_Rule.mdc` (**strip** Cursor YAML frontmatter) |
 | **Install to** | Root `AGENTS.md` — section titled `## Documentation workflow` |
-| **Notes** | Append if the file already has content; do not delete unrelated sections. Include the **Route by ask** and **Adapter** sections so parents that only load `AGENTS.md` still know to delegate/spawn. |
+| **Notes** | Append if the file already has content; do not delete unrelated sections. Include the **Adapter** section so parents that only load `AGENTS.md` still know to delegate/spawn. |
 
 ## Optional — Template update check
 
@@ -51,7 +51,7 @@ Do not paste skill bodies into AGENTS.md.
 | adt-understanding | `docs/templates/agent/skills/adt-understanding/SKILL.md` | Use when the user says draft or revise Understanding, new idea, capture intent, correct What this is / is not, or build live docs from docs/reference/. |
 | adt-doc-graduate | `docs/templates/agent/skills/adt-doc-graduate/SKILL.md` | Use when the user says graduate a confirmed Understanding to a spec. |
 | adt-product-vision | `docs/templates/agent/skills/adt-product-vision/SKILL.md` | Use when the user says lock product shape, draft Product-Vision, or the product vision is missing or fights a feature. |
-| adt-docs-profile | `docs/templates/agent/skills/adt-docs-profile/SKILL.md` | Use when docs_profile is unset, the user says set docs profile, or standing instructions need a cleanout or an upgrade. |
+| adt-docs-profile | `docs/templates/agent/skills/adt-docs-profile/SKILL.md` | Use when docs_profile is unset or the user says set docs profile. |
 | adt-baseline | `docs/templates/agent/skills/adt-baseline/SKILL.md` | Use when the user says baseline X, draft a baseline spec for X, document existing stem X, or when non-trivial domain work touches an unbaselined post-release stem. |
 | adt-reconcile | `docs/templates/agent/skills/adt-reconcile/SKILL.md` | Use when the user says reconcile docs for X, check doc drift, or audit baseline invariants after a release or refactor. |
 

@@ -8,20 +8,6 @@
   "pack_contract": {
     "source_must_include": [
       {
-        "file": "docs/templates/agent/Modular_Documentation_Rule.mdc",
-        "patterns": [
-          "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md",
-          "**B0.6 Cleanout** only, without starting a template sync"
-        ]
-      },
-      {
-        "file": "docs/templates/agent/Modular_Documentation_Rule.instructions.md",
-        "patterns": [
-          "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md",
-          "**B0.6 Cleanout** only, without starting a template sync"
-        ]
-      },
-      {
         "file": "docs/templates/agent/Modular_Docs_Workflow.md",
         "patterns": [
           "skills/adt-template-sync/TEMPLATE_SYNC_B.md#cleanout",

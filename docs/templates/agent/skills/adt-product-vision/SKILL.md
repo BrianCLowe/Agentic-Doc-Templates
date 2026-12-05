@@ -35,7 +35,7 @@ The feature map is **what exists**, not **what the product is**. Building the en
 **When drafting or filling a missing `Product-Vision.md` (TEMPLATE_SYNC Step B, bootstrap Step 3v, first live-docs, *lock product shape*):**
 
 1. **Peek `docs/reference/` first** if that folder has files. List names. Open **idea / identity** sources - chat exports, PRDs, "what this is" notes. If there are many files, prefer the newest identity / idea sources (or ones the user pointed at); skip vendor and API dumps unless they define the product. On **`post-release`** (established apps), also peek `README.md`, `docs/decisions/`, and migration/architecture notes on disk. Do **not** skip `docs/reference/` because the map looks complete. Do **not** inventory the whole project.
-2. Draft **What this product is / is NOT** + **End-state picture** from those files + this-turn conversation. Lock obvious defaults. Examples in `reference/` are **not** the target unless the user clearly set them as the target (Workflow §4). Empty Assumptions is success.
+2. Draft **What this product is / is NOT** + **End-state picture** from those files + this-turn conversation. Lock obvious defaults. Examples in `reference/` are **not** the target unless the user clearly set them as the target (`docs/templates/agent/skills/adt-understanding/SKILL.md`). Empty Assumptions is success.
 3. **Then** fill **How the map fits** from **existing** Document Map rows only (one line each). The map is the **fit** table, not the source of the picture. Do not invent stems.
 
 **Do not:** Reconstruct the vision from Master Index §3 + `*-Understanding.md` + specs alone. Do not write a feature-checklist “end-state.” Do not skip `reference/` when it has idea threads.
@@ -63,7 +63,7 @@ Under `docs_profile.mode: post-release`, keep the exact headings in `docs/templa
 
 ### Status & confirm
 
-- A `draft` Understanding is not a coding gate (Workflow §0.1). Product vision `draft` does **not** add a second hard coding gate.
+- A `draft` Understanding is not a coding gate (`docs/templates/agent/skills/adt-docs-profile/SKILL.md`). Product vision `draft` does **not** add a second hard coding gate.
 - **`build-first`:** a `draft` vision is destination-only; the spec is the contract and no confirm is pending.
 - **`post-release`:** a `draft` vision is destination and trajectory context (not a gate until *lock product shape* + confirm). Once **confirmed**, net-new or existing changes that fight system-of-record boundaries, reverse the *Moving From → To* trajectory, or extend sunset surfaces are flagged in the docs.
 - **`confirmed` product vision** (after *lock product shape* + user confirm, or prevent's confirm): the whole-product shape is settled. A feature (or a feature Understanding) that **fights** it is a shape fight to resolve in the docs first: update the feature, or de-confirm the vision if the **whole product** changed.

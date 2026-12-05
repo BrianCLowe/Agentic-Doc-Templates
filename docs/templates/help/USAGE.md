@@ -31,8 +31,6 @@ Short asks are enough. Prefer full messy exports over a cleaned summary when you
 
 > Build or update the live docs from `docs/reference/`.
 
-Do **not** attach a chat-only `AGENT.md` in the web UI for this pack right now — that path is paused; export is the supported route ([`IDEA_CAPTURE_TIPS.md`](IDEA_CAPTURE_TIPS.md#recommended-export-idea-chats-into-docsreference)).
-
 With an IDE already open on the project, you can also say:
 
 > Using `docs/templates/`, create project documentation from our conversation so far. Do not invent features we did not talk about.
@@ -151,7 +149,6 @@ The agent compares baseline invariants, tombstones, and couplings against code o
 | Update-check cadence | *Check for template updates every session.* / *Only check every week.* |
 | Optional role — intent | *Draft Understanding for [Feature] from what I said — I’ll review.* (main agent delegates if subagents installed) |
 | Docs | *Draft Understanding for X.* / *Update the spec for X.* |
-| Standing playbook override | *Add standing note: ask each sync before reshaping live docs.* / *From now on, present the docs-profile menu before recording my choice.* *(agent should save without being asked twice - only playbook overrides, not random notes)* |
 | Optional role — graduate | *Understanding confirmed — graduate to the spec.* |
 | Force a subagent | `/understanding-author` … *(optional; usually unnecessary)* |
 | Human TODO | *What's left on the human TODO?* / *Done [item].* / *Decided [item] - [choice].* |

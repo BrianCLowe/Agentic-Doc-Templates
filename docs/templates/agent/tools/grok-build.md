@@ -13,7 +13,7 @@
 |--|--|
 | **Source** | Rule body from `docs/templates/agent/Modular_Documentation_Rule.mdc` (**strip** Cursor YAML frontmatter) |
 | **Install to** | Root `AGENTS.md` section `## Documentation workflow` *(preferred)* **and/or** `.grok/rules/modular-documentation.md` |
-| **Notes** | Parent must load orchestration text (Route by ask / Adapter section) so it can spawn named types when present. Prefer `AGENTS.md` so other tools can share the baseline. Never overwrite custom `AGENTS.md` sections without asking — append/merge. |
+| **Notes** | Parent must load orchestration text (the **Adapter** section) so it can spawn named types when present. Prefer `AGENTS.md` so other tools can share the baseline. Never overwrite custom `AGENTS.md` sections without asking — append/merge. |
 
 Also consider status key `agents-md` for the same `AGENTS.md` — do not duplicate the section twice.
 
@@ -58,7 +58,7 @@ Copy each pack skill folder `docs/templates/agent/skills/<name>/` (every adt-* f
 
 ## For humans
 
-No-project brainstorms: export chats -> `docs/reference/` - [`../../help/IDEA_CAPTURE_TIPS.md`](../../help/IDEA_CAPTURE_TIPS.md#recommended-export-idea-chats-into-docsreference) (chat-only AGENT.md path is paused).
+No-project brainstorms: export chats -> `docs/reference/` - [`../../help/IDEA_CAPTURE_TIPS.md`](../../help/IDEA_CAPTURE_TIPS.md#recommended-export-idea-chats-into-docsreference).
 
 ## Do not
 

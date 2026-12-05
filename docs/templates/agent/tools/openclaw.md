@@ -20,7 +20,7 @@ Record the chosen workspace path under `tools.openclaw.path` / `note` in `docs/A
 |--|--|
 | **Source** | Rule body from `docs/templates/agent/Modular_Documentation_Rule.mdc` (**strip** Cursor YAML frontmatter) |
 | **Install to** | Workspace `AGENTS.md` — section titled `## Documentation workflow` |
-| **Notes** | OpenClaw injects workspace `AGENTS.md` every session. **Append/merge** — never wipe SOUL/USER/IDENTITY content or the user’s existing operating rules. Include the **Route by ask** / **Adapter** section. Keep the section lean (bootstrap files have size limits). |
+| **Notes** | OpenClaw injects workspace `AGENTS.md` every session. **Append/merge** — never wipe SOUL/USER/IDENTITY content or the user’s existing operating rules. Include the **Adapter** section. Keep the section lean (bootstrap files have size limits). |
 
 If the project also uses status key `agents-md` for the same `AGENTS.md`, do **not** duplicate the section — one `## Documentation workflow` is enough; mark both tools `installed` with a shared path note if useful.
 
@@ -70,7 +70,7 @@ OpenClaw has no pack-supported skills loader for `adt-*` skill folders. Install 
 
 - Setup: `openclaw setup` / `openclaw onboard` seeds missing workspace bootstrap files without overwriting existing ones
 - Treat the OpenClaw workspace as private memory if it is not the project folder
-- No-project brainstorms: export chats -> `docs/reference/` - [`../../help/IDEA_CAPTURE_TIPS.md`](../../help/IDEA_CAPTURE_TIPS.md#recommended-export-idea-chats-into-docsreference) (chat-only AGENT.md path is paused)
+- No-project brainstorms: export chats -> `docs/reference/` - [`../../help/IDEA_CAPTURE_TIPS.md`](../../help/IDEA_CAPTURE_TIPS.md#recommended-export-idea-chats-into-docsreference)
 
 ## Do not
 

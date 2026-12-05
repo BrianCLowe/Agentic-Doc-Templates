@@ -6,7 +6,7 @@ Procedures that run on demand are skills: [`skills/README.md`](../skills/README.
 
 | Module | Covers | Open when |
 |--------|--------|-----------|
-| [`../skills/adt-docs-profile/SKILL.md`](../skills/adt-docs-profile/SKILL.md) *(redirects from [`profile-standing.md`](profile-standing.md))* | §0.1 docs profile · §0.2 standing | Profile unset / standing capture |
+| [`../skills/adt-docs-profile/SKILL.md`](../skills/adt-docs-profile/SKILL.md) *(redirects from [`profile-standing.md`](profile-standing.md))* | §0.1 docs profile | Profile unset / change profile |
 | [`naming-layout.md`](naming-layout.md) | §0 naming & file set | Creating files / map rows |
 | [`shared-components.md`](shared-components.md) | §1 shared vs feature | `_shared/` decisions |
 | [`../skills/adt-understanding/SKILL.md`](../skills/adt-understanding/SKILL.md) *(redirects from [`understanding.md`](understanding.md))* | §4 Understanding + **de-confirm gate** + **lock gate** | Shape work / additive vs shape / obvious vs fork |

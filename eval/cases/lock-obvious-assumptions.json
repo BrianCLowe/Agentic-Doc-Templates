@@ -99,13 +99,6 @@
         "must_contain": ["ask once, clearly", "real forks"]
       },
       {
-        "file": "docs/templates/agent/Modular_Documentation_Rule.mdc",
-        "must_contain": [
-          "real forks only",
-          "clearly set as the target"
-        ]
-      },
-      {
         "file": "docs/templates/CHANGELOG.md",
         "must_contain": [
           "2.7.28",

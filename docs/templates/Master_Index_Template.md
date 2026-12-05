@@ -19,7 +19,7 @@
 | **Project type** | e.g. game (Unreal) \| web app \| API \| mixed |
 | **Stack notes** | e.g. game (Unreal) \| web app \| API |
 | **Engine / stack** | e.g. UE 5.4, Next.js, … |
-| **Catalog / game extensions** | Use Workflow §7 when list-heavy \| Skip |
+| **Catalog / game extensions** | Use [`workflow/extensions.md`](templates/agent/workflow/extensions.md) when list-heavy \| Skip |
 
 The Document Map lists specs. Do not add a TODO column.
 
@@ -42,7 +42,7 @@ The Document Map lists specs. Do not add a TODO column.
 | `docs/Human-TODO.md` | Human inbox - procure, decide, waiting (agent cannot close from assumptions) ([`Human_TODO_Template.md`](templates/Human_TODO_Template.md)) |
 | `docs/decisions/` | Optional cross-cutting decisions ([`Decision_Template.md`](templates/Decision_Template.md)) |
 | `docs/templates/` | Upstream template pack — **pack-owned; do not edit; full overwrite on sync** ([`README.md`](templates/README.md)). Scaffolds, `help/`, `agent/` (incl. [`Modular_Docs_Workflow.md`](templates/agent/Modular_Docs_Workflow.md) index, [`skills/`](templates/agent/skills/README.md), [`workflow/`](templates/agent/workflow/README.md), optional [`roles/`](templates/agent/roles/README.md), per-tool [`tools/`](templates/agent/tools/README.md)); also [`VERSION`](templates/VERSION) and [`CHANGELOG.md`](templates/CHANGELOG.md) (Step B scope after sync) |
-| `docs/ADT-settings.yaml` | Pack preferences — **docs profile**, **standing.instructions** (playbook overrides, not a notes pad), sync mode, tools, optionals, upstream stamps ([`ADT-settings.example.yaml`](templates/agent/ADT-settings.example.yaml); Workflow [§0.1](templates/agent/skills/adt-docs-profile/SKILL.md#01-docs-profile-ceremony-modes) · [§0.2](templates/agent/skills/adt-docs-profile/SKILL.md#02-standing-workflow-instructions-user-workflow-not-pack-enums)) |
+| `docs/ADT-settings.yaml` | Pack preferences — **docs profile**, sync mode, tools, optionals, upstream stamps ([`ADT-settings.example.yaml`](templates/agent/ADT-settings.example.yaml); [`adt-docs-profile`](templates/agent/skills/adt-docs-profile/SKILL.md#01-docs-profile-ceremony-modes)) |
 | `src/` / `backend/` / `frontend/` | Actual code (reference only) |
 
 ### 2.2 At a Glance *(pointers — full rules in the workflow)*
@@ -111,8 +111,6 @@ Leave this table **empty** (or with a single “*(none yet)*” note) unless a p
 
 ## 4. Quick Start
 
-1. Read this file; find the feature or shared component in **Section 3 Document Map**.
-2. Follow **[`templates/agent/Modular_Docs_Workflow.md`](templates/agent/Modular_Docs_Workflow.md)** (paved path) — Which docs in [`workflow/implement.md`](templates/agent/workflow/implement.md) when needed.
-3. If this session changed shape or contract, update the Understanding and/or spec.
-
-**Agents:** The installed modular documentation rule is a short checklist; procedure is the workflow **index**, then the matching skill or module under `templates/agent/skills/` or `templates/agent/workflow/`; read another if the ask needs it.
+1. Read this file (+ `docs/ADT-settings.yaml` for `docs_profile`); find the stem in **Section 3 Document Map**.
+2. Open that stem's spec (and `-Understanding.md` if any). Open [`Product-Vision.md`](Product-Vision.md) when adding, scoping, or reshaping features.
+3. Update only docs this session changed; open [`templates/agent/Modular_Docs_Workflow.md`](templates/agent/Modular_Docs_Workflow.md) or the matching skill/module under `templates/agent/skills/` or `templates/agent/workflow/` when you need procedure.

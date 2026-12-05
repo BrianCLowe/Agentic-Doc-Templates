@@ -13,7 +13,7 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 | D3 | `build-first` is first-class for typed APIs / CRUD; `prevent` for identity-risky | accepted | 2.7.27 |
 | D4 | This root `DECISIONS.md` is the pack’s own decision log | accepted | 2.7.27 |
 | D5 | Integrity eval (incl. fail-snapshots) stays in pack-checks | accepted | 2.7.27 |
-| D6 | Standing is playbook overrides only; omit the key when empty | accepted | 2.7.25 |
+| D6 | Standing is playbook overrides only; omit the key when empty | superseded | 2.7.25 |
 | D7 | Host worktrees are not a settings key; pack does not create trees | superseded | 2.7.24 |
 | D8 | `milestone-pr` is a multi-TODO cut, not one-TODO serial PRs | superseded | 2.7.21 |
 | D9 | Do not migrate an already-set `orchestrator.git.mode` | superseded | 2.7.20 |
@@ -51,6 +51,8 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 | D41 | `post-release` profile is asymmetric: existing shipped stems get baseline specs (lazy `— *(baseline when touched)*` allowed, no Understanding); net-new / reshaped stems follow `balanced` | accepted | 2.15.0 |
 | D42 | `Baseline_Spec_Template.md` and `adt-baseline` enforce anti-code-parroting (link entry points; record only whys, load-bearing invariants, couplings, tombstones, and blast radius + Why-Check) | accepted | 2.15.0 |
 | D43 | Brownfield bootstrap assimilates existing repo docs/skills without renaming or duplicating into `Tooling.md`, and `adt-reconcile` audits drift on disk without requiring version control (D38) | accepted | 2.15.0 |
+| D44 | Always-on rules hold routing + runtime invariants only; delete retired features outright instead of leaving tombstone notes outside `CHANGELOG.md` / `DECISIONS.md` / `TEMPLATE_SYNC_B.md` | accepted | 2.16.0 |
+| D45 | Remove `standing.instructions` altogether; `TEMPLATE_SYNC_B` B0.7 removes `standing:` and asks whether to migrate bullets into harness-native rules or Agent Skills | accepted | 2.16.0 |
 
 ---
 
@@ -84,7 +86,9 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 
 ## D6 — Standing is not a notes pad
 
-**Decision:** `standing.instructions` holds lasting **ADT playbook overrides** only. Missing / empty is correct. Do not quiz for standing. Do not copy example bullets into live settings. The seven `orchestrator.git.mode` values stay the menu; custom handling (merge commit, rebase-merge, always squash before ready for a HEAD-only reviewer, custom close-out) is a **write-in on that ask**, not an eighth mode. *(Note: the `orchestrator.git.mode` write-in portion was superseded by D35; `standing.instructions` remains ADT playbook overrides only.)*
+**Status:** superseded by **D45**. `standing.instructions` removed altogether; `TEMPLATE_SYNC_B` B0.7 removes `standing:` and offers rule/skill migration.
+
+**Decision:** `standing.instructions` holds lasting **ADT playbook overrides** only. Missing / empty is correct. Do not quiz for standing. Do not copy example bullets into live settings. The seven `orchestrator.git.mode` values stay the menu; custom handling (merge commit, rebase-merge, always squash before ready for a HEAD-only reviewer, custom close-out) is a **write-in on that ask**, not an eighth mode. *(Note: the `orchestrator.git.mode` write-in portion was superseded by D35; `standing.instructions` was removed in D45.)*
 
 
 ## D7 — Host worktrees are playbook-only
@@ -359,6 +363,22 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 **Decision:** Onboarding an established repo (`adt-bootstrap` “Assimilate & Map”) indexes existing `docs/decisions/` (preserving non-date-prefixed filenames), `docs/plans/`, `docs/releases/`, external-systems docs, and harness instructions/skills (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, skills) by linking them from `Master_Index.md` / `Tooling.md` rather than renaming files or duplicating operational runbooks and build/test scripts into `Tooling.md`. `Tooling_Template.md` adds optional `External consumers & shared contracts` and `Environment & test safety rails` sections for couplings and guardrails not already owned elsewhere. `adt-reconcile` audits named stems against current code and tests on disk and stamps `Last reconciled with code` without requiring `git`, `gh`, commits, or dirty-tree gates (D38); local history or `docs/releases/` is optional context only. When code contradicts a documented load-bearing invariant, tombstone ban, or confirmed boundary, `adt-reconcile` flags the conflict and asks once whether policy changed or code regressed instead of silently overwriting the invariant.
 
 **Do not:** Rename existing ADR files or copy existing build/test/deploy runbooks into `Tooling.md`. Do not require `git` in `adt-reconcile` or run unprompted project-wide reconcile scans at session start. Do not silently overwrite a violated baseline invariant to match broken code.
+
+---
+
+## D44 — Lean always-on rules and no ghosts of retired features
+
+**Decision:** Always-on rules (`Modular_Documentation_Rule.*`, `Template_Update_Check_Rule.*`) stay strictly scoped to: bailout, `skills/README.md` pointer + compact `Adapter` delegation, `Docs profile` summary, runtime-only session invariants, and direct paths to skills/workflow modules (avoiding stale `Workflow §X` double-hops). Do not keep a hardcoded `Route by ask` / `User ask` prompt-phrase table in the always-on rule — agents match asks against `docs/templates/agent/skills/` directly. Setup/bootstrap/sync migration logic, skill-authoring pedagogy (e.g. Understanding lock gate, `Tooling.md` schema, `_shared/` rules), and pack-maintainer-only skills (`adt-generate-role-adapters`) stay in their owning skill or workflow module rather than riding on every turn. When a pack feature or setting is retired, **delete its references outright** from always-on rules, templates, settings examples, and non-sync playbooks instead of leaving "do not use old X anymore" tombstone notes — history lives in `CHANGELOG.md` and `DECISIONS.md`, and live migration for older consumer repos lives exclusively in `adt-template-sync` (`TEMPLATE_SYNC_B.md`).
+
+**Do not:** Re-inflate `Modular_Documentation_Rule.*` with a `User ask` prompt-phrase table, skill procedures, bootstrap/sync edge cases, or maintainer routes. Do not leave "removed/paused/legacy X" warnings in consumer-facing rules or templates when simply deleting X prevents agents from ever considering it.
+
+---
+
+## D45 — Remove `standing.instructions`; migrate existing bullets to harness-native rules or skills on sync
+
+**Decision:** Remove `standing.instructions` (`§0.2`, always-on lookout, settings example key, bootstrap/workflow/help mentions) completely (supersedes D6). Pack preferences use first-class keys in `docs/ADT-settings.yaml` (`docs_profile`, `sync.mode`, `optional_rules`), while custom durable conventions or tweaks belong in a user-owned harness rule (always-on constraint) or Agent Skill (on-demand procedure) — not edits to `docs/templates/` or pack-managed rule/skill copies that sync overwrites. On sync, `TEMPLATE_SYNC_B.md` **B0.7** removes any remaining `standing:` key from `docs/ADT-settings.yaml` and asks once for each non-empty bullet whether to turn it into a rule, a skill (recommending whichever fits better), or drop it — never silently creating files before confirmation (`auto` and `auto-all` are not a yes).
+
+**Do not:** Re-introduce `standing.instructions` or an every-turn standing lookout into always-on rules, `adt-docs-profile`, `ADT-settings.example.yaml`, or bootstrap. Do not silently create rule or skill files during B0.7 without user confirmation, and do not satisfy custom project tweaks by editing pack-owned files under `docs/templates/` or installed `adt-*` copies.
 
 ---
 

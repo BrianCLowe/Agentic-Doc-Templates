@@ -76,8 +76,13 @@
       {
         "file": "docs/templates/agent/Modular_Documentation_Rule.mdc",
         "must_contain": [
-          "docs/templates/agent/skills/adt-reconcile/SKILL.md",
           "`doc-reconcile.md`"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/skills/README.md",
+        "must_contain": [
+          "docs/templates/agent/skills/adt-reconcile/SKILL.md"
         ]
       }
     ]
