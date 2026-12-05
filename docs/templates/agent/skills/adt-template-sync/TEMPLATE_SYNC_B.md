@@ -4,7 +4,7 @@
 
 > **Step B only.** On a sync, open this file **after** `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_A.md` finishes (or the user already refreshed `docs/templates/`). Do not open this file before the pack overwrite on a sync. The cleanout-only line above does not start a sync.
 
-Source of truth is **on disk** under `docs/templates/`. Do **not** re-fetch from upstream for each live file. Do **not** apply this checklist from a playbook you only read before Step A or from an installed copy under `.cursor/skills/`, `.claude/skills/`, `.github/skills/`, or `.grok/skills/`.
+Source of truth is **on disk** under `docs/templates/`. Do **not** re-fetch from upstream for each live file. Do **not** apply this checklist from a playbook you only read before Step A or from an installed copy under `.agents/skills/`, `.cursor/skills/`, `.claude/skills/`, `.github/skills/`, or `.grok/skills/`.
 
 ---
 
@@ -243,7 +243,7 @@ Run only when selected catch-up includes **2.7.27** and reshape is executing. Op
 ## Do not
 
 - Open or follow this file before Step A / pack refresh completes, except **B0.6 Cleanout** when the user is only saying yes to cleaning leftover feature TODOs and is not asking to sync.
-- Run Step B from a pre–Step A in-memory copy or from an installed copy under `.cursor/skills/`, `.claude/skills/`, `.github/skills/`, or `.grok/skills/`.
+- Run Step B from a pre–Step A in-memory copy or from an installed copy under `.agents/skills/`, `.cursor/skills/`, `.claude/skills/`, `.github/skills/`, or `.grok/skills/`.
 - Diff or cherry-pick inside `docs/templates/` on Step A — **always overwrite the whole folder** (see `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_A.md`), and never capture versions before the overwrite or re-fetch from upstream for each live file.
 - Read **only the top** changelog entry when **from** < **to** and intermediate `##` entries exist — **union** those entries, apply the checklist once, bump Pack version once to **to**, and never let a newer entry's `process-docs-only` cancel `content-templates`, `optional-live-reshape`, or `optional-assumption-cleanout` from skipped releases.
 - Blindly replace `docs/Master_Index.md`, copy workflow prose into it, remove project-only Document Map entries unless asked, invent §3.0 exceptions, or put project feature content into `docs/templates/`.
