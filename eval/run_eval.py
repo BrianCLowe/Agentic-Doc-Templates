@@ -160,6 +160,23 @@ SCAFFOLD_CHECKS = (
         "label": "Spec",
     },
     {
+        "path": "docs/templates/Baseline_Spec_Template.md",
+        "sermons": (
+            "## Instructions for AI Agents",
+            "If a fact is visible from type signatures",
+            "Contract completeness here",
+            "## Acceptance",
+            "- **In progress**:",
+        ),
+        "must": (
+            "skills/adt-baseline/SKILL.md",
+            "skills/adt-reconcile/SKILL.md",
+            "help/SCAFFOLDS.md",
+            "Invariants & Load-Bearing Quirks",
+        ),
+        "label": "Baseline Spec",
+    },
+    {
         "path": "docs/templates/Master_Index_Template.md",
         "sermons": (
             "**Simplicity:** users give",
@@ -552,8 +569,12 @@ def prepare(case_id: str, out: Path, quiet: bool = False) -> int:
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    # copy fixture docs
+    # copy fixture docs (plus optional src/ and root AGENTS.md for brownfield fixtures)
     shutil.copytree(fixture / "docs", out / "docs")
+    if (fixture / "src").is_dir():
+        shutil.copytree(fixture / "src", out / "src")
+    if (fixture / "AGENTS.md").is_file():
+        shutil.copy2(fixture / "AGENTS.md", out / "AGENTS.md")
     # symlink or copy pack templates so agents can open workflow modules
     templates_src = ROOT / "docs/templates"
     dest = out / "docs/templates"

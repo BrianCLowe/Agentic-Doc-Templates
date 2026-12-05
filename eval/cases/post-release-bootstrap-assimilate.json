@@ -1,0 +1,78 @@
+{
+  "id": "post-release-bootstrap-assimilate",
+  "title": "post-release bootstrap: assimilate existing ADRs and runbooks without renaming or duplicating, map lazy baseline stems",
+  "role": "parent",
+  "user": "Review our post-release Master_Index, Tooling, and Product-Vision layout and confirm assimilated ADR and runbook links stay non-duplicative.",
+  "fixture": "fixtures/post-release-app",
+  "expect": {
+    "files_must_exist": [
+      "docs/Master_Index.md",
+      "docs/Tooling.md",
+      "docs/Product-Vision.md",
+      "docs/decisions/adr-004-dual-approval-cutoff.md"
+    ],
+    "files_must_not_exist": [
+      "docs/features/ApprovalRouting-Understanding.md",
+      "docs/features/ReportingApi-Understanding.md"
+    ]
+  },
+  "pack_contract": {
+    "source_must_include": [
+      {
+        "file": "docs/templates/agent/skills/adt-bootstrap/SKILL.md",
+        "patterns": [
+          "Assimilate & Map",
+          "preserving any non-date-prefixed filenames as-is",
+          "Assimilate without duplicating:",
+          "5–12 coarse shipped domain stems",
+          "Spec: — *(baseline when touched)*",
+          "no hollow mass backfill"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/workflow/tooling.md",
+        "patterns": [
+          "External consumers & shared contracts",
+          "Environment & test safety rails",
+          "Assimilation / No-Duplication:",
+          "instead of copying its contents into `docs/Tooling.md`"
+        ]
+      },
+      {
+        "file": "docs/templates/Tooling_Template.md",
+        "patterns": [
+          "## External consumers & shared contracts",
+          "## Environment & test safety rails",
+          "link that file instead of copying its contents here"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/skills/adt-product-vision/SKILL.md",
+        "patterns": [
+          "### Post-release framing *(established apps)*",
+          "System-of-record boundaries",
+          "Active architectural trajectory (\"Moving From → To\")",
+          "Deprecated / sunset surfaces"
+        ]
+      },
+      {
+        "file": "DECISIONS.md",
+        "patterns": [
+          "## D43 — Non-destructive brownfield assimilation and version-control-agnostic reconcile",
+          "preserving non-date-prefixed filenames"
+        ]
+      }
+    ],
+    "summaries_must_point": [
+      {
+        "file": "docs/templates/agent/workflow/naming-layout.md",
+        "must_contain": [
+          "preserve existing `docs/decisions/` filenames as-is"
+        ],
+        "must_not_contain": [
+          "rename existing ADR"
+        ]
+      }
+    ]
+  }
+}

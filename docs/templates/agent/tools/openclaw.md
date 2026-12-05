@@ -48,7 +48,7 @@ OpenClaw has **no** pack-supported `.openclaw/agents/` (or `.cursor/agents/`) in
 
 ## Skills
 
-OpenClaw has no pack-supported skills loader for `adt-*` skill folders. Install the `## Skills` table from [`agents-md.md`](agents-md.md) into the chosen workspace `AGENTS.md` (create the section if missing, add or refresh the 9 pack rows matched by the Skill column, and preserve every existing non-pack row and line). Do not paste skill bodies into `AGENTS.md`. If `agents-md` already installed `## Skills` into the same `AGENTS.md`, do not duplicate it.
+OpenClaw has no pack-supported skills loader for `adt-*` skill folders. Install the `## Skills` table from [`agents-md.md`](agents-md.md) into the chosen workspace `AGENTS.md` (create the section if missing, add or refresh the 11 pack rows matched by the Skill column, and preserve every existing non-pack row and line). Do not paste skill bodies into `AGENTS.md`. If `agents-md` already installed `## Skills` into the same `AGENTS.md`, do not duplicate it.
 
 ## Conflicts / naming traps
 
@@ -61,7 +61,7 @@ OpenClaw has no pack-supported skills loader for `adt-*` skill folders. Install 
 ## Verify
 
 - Chosen workspace `AGENTS.md` contains `## Documentation workflow`
-- Chosen workspace `AGENTS.md` has `## Skills` with all 9 pack skill rows, and every non-pack row that was there before is still there
+- Chosen workspace `AGENTS.md` has `## Skills` with all 11 pack skill rows, and every non-pack row that was there before is still there
 - If workspace is the project root: `docs/Master_Index.md` is reachable as a relative path
 - If workspace is `~/.openclaw/workspace`: user confirmed they understand path/cwd limits
 - Status yaml records `openclaw` with `path` = that `AGENTS.md`

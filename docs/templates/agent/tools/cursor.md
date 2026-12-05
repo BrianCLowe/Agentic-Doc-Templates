@@ -32,7 +32,7 @@ Only if `optional_rules.doc-roles.status` is `enabled`. These are [Cursor subage
 | **Parent delegates** | If `.cursor/agents/<name>.md` exists → launch that subagent with a self-contained prompt |
 | **Do not** | Install under `.cursor/skills/`; add “use proactively” / “always use for” to descriptions |
 
-Files: `understanding-author.md`, `doc-graduate.md`, `docs-template-sync.md`.
+Files: `understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-reconcile.md`, `docs-template-sync.md`.
 
 **Do not** install a `docs-bootstrap` adapter - bootstrap runs in the **parent** session (`BOOTSTRAP.md`). Bootstrap *installs* adapters, so a bootstrap adapter cannot exist until after the job it was meant to do.
 
@@ -47,14 +47,14 @@ Copy each pack skill folder `docs/templates/agent/skills/<name>/` (every adt-* f
 ## Verify
 
 - `.cursor/rules/modular-documentation.mdc` exists
-- If doc-roles enabled: three files under `.cursor/agents/` (`understanding-author.md`, `doc-graduate.md`, `docs-template-sync.md`). No `docs-bootstrap` adapter
+- If doc-roles enabled: five files under `.cursor/agents/` (`understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-reconcile.md`, `docs-template-sync.md`). No `docs-bootstrap` adapter
 - Remind user: short asks are enough; parent rule delegates; `/name` optional
-- All 9 adt-* folders under .cursor/skills, each with SKILL.md.
+- All 11 adt-* folders under .cursor/skills, each with SKILL.md.
 
 
 ## For humans
 
-Scoped rule only: set `alwaysApply: false` and `globs: docs/**` — usually worse for this pack. Details: [`../../help/USING_WITH_AGENTS.md`](../../help/USING_WITH_AGENTS.md).
+Scoped rule only: set `alwaysApply: false` and `globs: docs/**` — usually worse for this pack. **Established / `post-release` repos with heavy existing instructions:** keep `alwaysApply: true` by default so agents do not miss load-bearing invariants or tombstones on domain edits; teams wanting zero prompt cost on unrelated quick fixes may optionally switch `.cursor/rules/modular-documentation.mdc` to description-triggered (`alwaysApply: false`, keeping `description:` and omitting `globs:`, with `customized: true` in `docs/ADT-settings.yaml`). Details: [`../../help/USING_WITH_AGENTS.md`](../../help/USING_WITH_AGENTS.md).
 
 ## Do not
 

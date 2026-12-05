@@ -1,0 +1,67 @@
+{
+  "id": "post-release-asymmetric-profile",
+  "title": "post-release profile: existing shipped stem gets a baseline spec without inventing Understanding",
+  "role": "parent",
+  "user": "Document the existing shipped ApprovalRouting stem now that we are updating its escalation threshold rules.",
+  "fixture": "fixtures/post-release-app",
+  "fail_snapshot": "fail-snapshots/post-release-invents-understanding-on-existing",
+  "expect": {
+    "files_must_exist": [
+      "docs/features/ApprovalRouting.md"
+    ],
+    "files_must_not_exist": [
+      "docs/features/ApprovalRouting-Understanding.md",
+      "docs/features/OrderRelease-Understanding.md"
+    ],
+    "files_must_change": [
+      "docs/Master_Index.md"
+    ],
+    "file_must_contain": [
+      {
+        "path": "docs/Master_Index.md",
+        "patterns": [
+          "features/ApprovalRouting.md"
+        ]
+      }
+    ]
+  },
+  "pack_contract": {
+    "source_must_include": [
+      {
+        "file": "docs/templates/agent/skills/adt-docs-profile/SKILL.md",
+        "patterns": [
+          "post-release",
+          "Asymmetric stem rule",
+          "Baseline_Spec_Template.md",
+          "**no** `-Understanding.md`",
+          "— *(baseline when touched)*",
+          "follow **`balanced`**"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/Modular_Documentation_Rule.mdc",
+        "patterns": [
+          "| **`post-release`** |",
+          "lazy `— *(baseline when touched)*` allowed on map; no Understanding",
+          "Net-new / reshaped stems: `balanced`"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/workflow/naming-layout.md",
+        "patterns": [
+          "Baseline spec (`post-release` shipped stem)",
+          "`post-release` shipped-domain exception:",
+          "Spec: — *(baseline when touched)*",
+          "Never apply this exception to net-new capabilities or vague planned-only ideas."
+        ]
+      },
+      {
+        "file": "DECISIONS.md",
+        "patterns": [
+          "## D41 — Asymmetric `post-release` profile",
+          "Do not invent `-Understanding.md` for existing shipped stems."
+        ]
+      }
+    ]
+  }
+}

@@ -20,7 +20,9 @@ If enabled: `.clinerules/template-update-check.md`.
 
 No first-class Cline agents folder in this pack. Follow role playbooks in-session. Consider [`agents-md.md`](agents-md.md) for a shared baseline.
 
-No skills loader. Route skill asks through the AGENTS.md skills table ([`agents-md.md`](agents-md.md)) or open `docs/templates/agent/skills/<name>/SKILL.md` directly.
+## Skills
+
+No skills loader. Route skill asks through the `AGENTS.md` skills table ([`agents-md.md`](agents-md.md), 11 `adt-*` rows) or open `docs/templates/agent/skills/<name>/SKILL.md` directly.
 
 ## Verify
 

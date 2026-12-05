@@ -38,7 +38,9 @@
         "must_contain": [
           "docs-template-sync",
           "understanding-author",
-          "doc-graduate"
+          "doc-graduate",
+          "baseline-author",
+          "doc-reconcile"
         ],
         "must_not_contain": [
           "feature-implementer",
@@ -58,7 +60,9 @@
       {
         "file": "docs/templates/agent/tools/cursor.md",
         "must_contain": [
-          "three files",
+          "five files",
+          "baseline-author",
+          "doc-reconcile",
           "docs-bootstrap"
         ],
         "must_not_contain": [

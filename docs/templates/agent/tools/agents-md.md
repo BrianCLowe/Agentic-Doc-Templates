@@ -37,7 +37,7 @@ Only if `optional_rules.template-update-check.status` is `enabled`.
 
 ## Skills
 
-Install to: root `AGENTS.md`, section `## Skills` (create it if missing). Add or refresh the 9 pack rows below, matched by the Skill column. Keep every other row and line already in that section.
+Install to: root `AGENTS.md`, section `## Skills` (create it if missing). Add or refresh the 11 pack rows below, matched by the Skill column. Keep every other row and line already in that section.
 
 Do not paste skill bodies into AGENTS.md.
 
@@ -52,12 +52,14 @@ Do not paste skill bodies into AGENTS.md.
 | adt-doc-graduate | `docs/templates/agent/skills/adt-doc-graduate/SKILL.md` | Use when the user says graduate a confirmed Understanding to a spec. |
 | adt-product-vision | `docs/templates/agent/skills/adt-product-vision/SKILL.md` | Use when the user says lock product shape, draft Product-Vision, or the product vision is missing or fights a feature. |
 | adt-docs-profile | `docs/templates/agent/skills/adt-docs-profile/SKILL.md` | Use when docs_profile is unset, the user says set docs profile, or standing instructions need a cleanout or an upgrade. |
+| adt-baseline | `docs/templates/agent/skills/adt-baseline/SKILL.md` | Use when the user says baseline X, draft a baseline spec for X, document existing stem X, or when non-trivial domain work touches an unbaselined post-release stem. |
+| adt-reconcile | `docs/templates/agent/skills/adt-reconcile/SKILL.md` | Use when the user says reconcile docs for X, check doc drift, or audit baseline invariants after a release or refactor. |
 
 ## Verify
 
 - `AGENTS.md` contains `## Documentation workflow`
 - Section still points at `docs/Master_Index.md` + Workflow / roles paths
-- Root `AGENTS.md` has `## Skills` with all 9 pack skill rows, and every non-pack row that was there before is still there.
+- Root `AGENTS.md` has `## Skills` with all 11 pack skill rows, and every non-pack row that was there before is still there.
 
 ## For humans
 

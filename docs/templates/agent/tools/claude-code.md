@@ -32,7 +32,7 @@ Only if `optional_rules.doc-roles.status` is `enabled`. Claude project subagents
 | **Parent delegates** | If `.claude/agents/<name>.md` exists → Task/delegate to that subagent with a self-contained prompt; else role playbook fallback |
 | **Note** | User-scope `~/.claude/agents/` is personal — prefer project `.claude/agents/` for this pack |
 
-Copy the three `roles/cursor/*.md` adapters (`understanding-author.md`, `doc-graduate.md`, `docs-template-sync.md`). **Do not** invent a `docs-bootstrap` adapter - bootstrap is parent-only.
+Copy the five `roles/cursor/*.md` adapters (`understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-reconcile.md`, `docs-template-sync.md`). **Do not** invent a `docs-bootstrap` adapter - bootstrap is parent-only.
 
 ## Skills
 
@@ -42,8 +42,8 @@ Copy each pack skill folder `docs/templates/agent/skills/<name>/` (every adt-* f
 
 - Modular rule file or `CLAUDE.md` section exists
 - Optional: `/memory` shows the modular docs section
-- If doc-roles enabled: three files under `.claude/agents/` (`understanding-author.md`, `doc-graduate.md`, `docs-template-sync.md`). No `docs-bootstrap` adapter
-- All 9 adt-* folders under .claude/skills, each with SKILL.md.
+- If doc-roles enabled: five files under `.claude/agents/` (`understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-reconcile.md`, `docs-template-sync.md`). No `docs-bootstrap` adapter
+- All 11 adt-* folders under .claude/skills, each with SKILL.md.
 
 
 ## For humans

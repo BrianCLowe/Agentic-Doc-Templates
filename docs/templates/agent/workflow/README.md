@@ -11,6 +11,8 @@ Procedures that run on demand are skills: [`skills/README.md`](../skills/README.
 | [`shared-components.md`](shared-components.md) | §1 shared vs feature | `_shared/` decisions |
 | [`../skills/adt-understanding/SKILL.md`](../skills/adt-understanding/SKILL.md) *(redirects from [`understanding.md`](understanding.md))* | §4 Understanding + **de-confirm gate** + **lock gate** | Shape work / additive vs shape / obvious vs fork |
 | [`../skills/adt-doc-graduate/SKILL.md`](../skills/adt-doc-graduate/SKILL.md) | §2 Understanding → Spec graduation | Graduating confirmed shape to spec |
+| [`../skills/adt-baseline/SKILL.md`](../skills/adt-baseline/SKILL.md) | Baseline specs + anti-code-parroting + Why-Check | Documenting existing shipped stems (`post-release`) |
+| [`../skills/adt-reconcile/SKILL.md`](../skills/adt-reconcile/SKILL.md) | Reconcile specs & baseline invariants vs. code | Drift check / post-release or post-refactor audit |
 | [`../skills/adt-product-vision/SKILL.md`](../skills/adt-product-vision/SKILL.md) *(redirects from [`product-vision.md`](product-vision.md))* | §4.5 whole-product end-state | Product vision / map-vs-whole / *lock product shape* |
 | [`implement.md`](implement.md) | §3 which docs to open | Which files for this stem |
 | [`decisions.md`](decisions.md) | §10 Decisions | Product/UI preference capture |

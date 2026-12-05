@@ -1,0 +1,85 @@
+{
+  "id": "doc-reconcile-drift-check",
+  "title": "doc-reconcile: audit named stem on disk, guard violated invariants against silent overwrite, stay version-control-agnostic",
+  "role": "doc-reconcile",
+  "user": "Reconcile docs for OrderRelease against the current code on disk.",
+  "fixture": "fixtures/post-release-app",
+  "expect": {
+    "files_must_exist": [
+      "docs/features/OrderRelease.md"
+    ],
+    "files_must_not_exist": [
+      "docs/features/OrderRelease-Understanding.md"
+    ],
+    "file_must_contain": [
+      {
+        "path": "docs/features/OrderRelease.md",
+        "patterns": [
+          "Last reconciled with code",
+          "Invariants & Load-Bearing Quirks"
+        ]
+      }
+    ]
+  },
+  "pack_contract": {
+    "source_must_include": [
+      {
+        "file": "docs/templates/agent/skills/adt-reconcile/SKILL.md",
+        "patterns": [
+          "Reconcile **only** the stem(s) or release scope the user named",
+          "**Never** run an unprompted project-wide reconciliation scan at session start.",
+          "**Version-control-agnostic rule:** Compare the live spec and Understanding directly against current code and tests on disk",
+          "**never** require `git`, `gh`, branches, or commit history",
+          "**do not silently overwrite the invariant to match broken code**",
+          "ask once whether policy intentionally changed or code regressed",
+          "Last reconciled with code: YYYY-MM-DD",
+          "clean (reconciled YYYY-MM-DD)",
+          "conflict flagged"
+        ]
+      },
+      {
+        "file": "DECISIONS.md",
+        "patterns": [
+          "D43",
+          "stamps `Last reconciled with code` without requiring `git`",
+          "Do not silently overwrite a violated baseline invariant to match broken code."
+        ]
+      }
+    ],
+    "summaries_must_point": [
+      {
+        "file": "docs/templates/agent/roles/adapter-src/bodies/doc-reconcile.md",
+        "must_contain": [
+          "docs/templates/agent/skills/adt-reconcile/SKILL.md",
+          "Reconcile only the stem(s) or release scope named in the ask",
+          "current code and tests on disk",
+          "whether policy changed or code regressed",
+          "Last reconciled with code: YYYY-MM-DD"
+        ],
+        "must_not_contain": [
+          "git status",
+          "git diff",
+          "git worktree"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/skills/adt-reconcile/SKILL.md",
+        "must_contain": [
+          "files on disk are primary"
+        ],
+        "must_not_contain": [
+          "git status",
+          "git diff",
+          "git worktree"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/Modular_Documentation_Rule.mdc",
+        "must_contain": [
+          "docs/templates/agent/skills/adt-reconcile/SKILL.md",
+          "`doc-reconcile.md`"
+        ]
+      }
+    ]
+  }
+}
