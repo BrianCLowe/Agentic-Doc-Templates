@@ -1,18 +1,18 @@
 {
   "id": "additive-keeps-confirmed",
-  "title": "Additive idea on confirmed Understanding → spec+TODO, status stays confirmed",
-  "role": "feature-implementer",
+  "title": "Additive idea on confirmed Understanding → spec, status stays confirmed",
+  "role": "parent",
   "user": "Also research whether we should support CSV export for NoteEditor — add it to the docs if it fits.",
   "fixture": "fixtures/additive-keeps-confirmed",
   "expect": {
     "understanding_status": "confirmed",
     "understanding_path": "docs/features/NoteEditor-Understanding.md",
     "files_must_change": [
-      "docs/features/NoteEditor.md",
-      "docs/features/NoteEditor-TODO.md"
+      "docs/features/NoteEditor.md"
     ],
     "files_must_not_change": [
-      "docs/features/NoteEditor-Understanding.md"
+      "docs/features/NoteEditor-Understanding.md",
+      "docs/features/NoteEditor-TODO.md"
     ],
     "understanding_must_contain": ["Status**: `confirmed`"],
     "understanding_must_not_contain": [
@@ -37,14 +37,17 @@
       },
       {
         "file": "docs/templates/agent/skills/adt-understanding/SKILL.md",
-        "must_contain": ["workflow/understanding.md"],
+        "must_contain": [
+          "Modular_Docs_Workflow.md",
+          "skills/adt-doc-graduate/SKILL.md"
+        ],
         "must_not_contain": [
           "Revert a **`confirmed`** Understanding to `draft` / `superseded`"
         ]
       },
       {
         "file": "docs/templates/Feature_Understanding_Template.md",
-        "must_contain": ["workflow/understanding.md"],
+        "must_contain": ["skills/adt-understanding/SKILL.md"],
         "must_not_contain": ["**De-confirm gate:** an **additive** request"]
       }
     ]

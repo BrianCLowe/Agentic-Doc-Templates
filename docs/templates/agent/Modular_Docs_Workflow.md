@@ -6,13 +6,13 @@ Procedures that run on demand are skills: [`skills/README.md`](skills/README.md)
 
 **Pack version:** read [`VERSION`](../VERSION) (`pack-version`). Do not copy the number into this file. Live Master Index is stamped on bootstrap / TEMPLATE_SYNC.
 
-**Design intent:** Short user asks go to the matching playbook (`BOOTSTRAP`, `TEMPLATE_SYNC`, `TEMPLATE_UPDATE_CHECK`, `RULE_INSTALL` -> `tools/<key>.md`, roles, or this index -> the matching workflow module). Start there; read another module if the ask needs it. Live scaffolds are fill-in blanks; teaching lives in [`../help/SCAFFOLDS.md`](../help/SCAFFOLDS.md) and the module you open.
+**Design intent:** Short user asks go to the matching skill under [`skills/`](skills/README.md) (`adt-bootstrap`, `adt-template-sync`, `adt-template-update-check`, `adt-rule-install` -> `tools/<key>.md`, `adt-understanding`, `adt-doc-graduate`, `adt-product-vision`, `adt-docs-profile`), or this index -> the matching workflow module. Start there; read another module if the ask needs it. Live scaffolds are fill-in blanks; teaching lives in [`../help/SCAFFOLDS.md`](../help/SCAFFOLDS.md) and the module or skill you open.
 
-**Compaction / new session / memory loss:** If you cannot recall the paved path, **re-open this index**, then only the matching router module. Do not reconstruct procedure from a live Understanding or spec or from chat memory.
+**Compaction / new session / memory loss:** If you cannot recall the paved path, **re-open this index**, then the matching router module (read another if the ask needs it). Do not reconstruct procedure from a live Understanding or spec or from chat memory.
 
-**Docs profile:** `docs/ADT-settings.yaml` → `docs_profile.mode` — which docs to write. **`build-first`** = typed APIs / CRUD. **`prevent`** = editors / games / multi-surface (default if unset). **`balanced`** = mixed. Full rules → [`workflow/profile-standing.md`](workflow/profile-standing.md). Never silent-downgrade a project full of Understandings. Not a coding gate.
+**Docs profile:** `docs/ADT-settings.yaml` → `docs_profile.mode` — which docs to write. **`build-first`** = typed APIs / CRUD. **`prevent`** = editors / games / multi-surface (default if unset). **`balanced`** = mixed. Full rules → [`skills/adt-docs-profile/SKILL.md`](skills/adt-docs-profile/SKILL.md#01-docs-profile-ceremony-modes). Never silent-downgrade a project full of Understandings. Not a coding gate.
 
-**Optional roles:** [`roles/`](roles/README.md) — never always-on; parent spawns when adapters exist, else playbook in-session. **Bootstrap** = parent only ([`BOOTSTRAP.md`](BOOTSTRAP.md)). Documentation roles only: Understanding author, doc graduate, template sync.
+**Optional roles:** [`roles/`](roles/README.md) — never always-on; parent spawns when adapters exist, else playbook in-session. **Bootstrap** = parent only ([`skills/adt-bootstrap/SKILL.md`](skills/adt-bootstrap/SKILL.md)). Documentation roles only: Understanding author, doc graduate, template sync.
 
 ---
 
@@ -32,28 +32,28 @@ Use when the stem is already **ready** under the docs profile and scope is uncha
 | **`balanced`** | Spec; Understanding when identity is ambiguous |
 | **`build-first`** | Spec. Draft Product-Vision is not a documentation gate |
 
-**Additive vs shape (one line):** On a `confirmed` Understanding, a new research angle / extra behavior / edge case that still fits **is / is not** → **spec**, keep `confirmed`. De-confirm / re-draft **only** on a significant shape change — full rule in [`workflow/understanding.md`](skills/adt-understanding/SKILL.md#4-understanding-features--shared).
+**Additive vs shape (one line):** On a `confirmed` Understanding, a new research angle / extra behavior / edge case that still fits **is / is not** → **spec**, keep `confirmed`. De-confirm / re-draft **only** on a significant shape change — full rule in [`skills/adt-understanding/SKILL.md`](skills/adt-understanding/SKILL.md#4-understanding-features--shared).
 
-**Same-turn prefs:** Product/UI correction that could be "improved away" -> spec **Decisions** ([`workflow/decisions.md`](workflow/decisions.md)). **Override an ADT playbook** (no first-class key) -> standing ([`workflow/profile-standing.md`](workflow/profile-standing.md)). How to act in this project that is **not** a pack playbook does not go into standing. Do not jot random notes into standing.
+**Same-turn prefs:** Product/UI correction that could be "improved away" -> spec **Decisions** ([`workflow/decisions.md`](workflow/decisions.md)). **Override an ADT playbook** (no first-class key) -> standing ([`skills/adt-docs-profile/SKILL.md`](skills/adt-docs-profile/SKILL.md#02-standing-workflow-instructions-user-workflow-not-pack-enums)). How to act in this project that is **not** a pack playbook does not go into standing. Do not jot random notes into standing.
 
 ---
 
 ## Router - matching module per ask
 
-| Situation | Open only |
-|-----------|-----------|
-| Docs profile unset / suggest / upgrade | [`workflow/profile-standing.md`](workflow/profile-standing.md) (§0.1) |
-| Standing / playbook-override LOOKOUT | [`workflow/profile-standing.md`](workflow/profile-standing.md) (§0.2) |
+| Situation | Start with |
+|-----------|------------|
+| Docs profile unset / suggest / upgrade | [`skills/adt-docs-profile/SKILL.md`](skills/adt-docs-profile/SKILL.md#01-docs-profile-ceremony-modes) (§0.1) |
+| Standing / playbook-override LOOKOUT | [`skills/adt-docs-profile/SKILL.md`](skills/adt-docs-profile/SKILL.md#02-standing-workflow-instructions-user-workflow-not-pack-enums) (§0.2) |
 | Creating files / new Document Map row / split stem / inventory vs new row | [`workflow/naming-layout.md`](workflow/naming-layout.md) (§0) |
 | `_shared/` vs feature | [`workflow/shared-components.md`](workflow/shared-components.md) (Section 1) |
-| Draft / revise Understanding · de-confirm gate · lock gate · assumption clean-out · relocate | [`workflow/understanding.md`](workflow/understanding.md) (§4) |
-| Whole-product vision / end-state picture / product vs feature fight | [`workflow/product-vision.md`](workflow/product-vision.md) (§4.5) |
-| Graduate confirmed shape → durable spec | [`workflow/understanding.md`](workflow/understanding.md) (§2) |
+| Draft / revise Understanding · de-confirm gate · lock gate · assumption clean-out · relocate | [`skills/adt-understanding/SKILL.md`](skills/adt-understanding/SKILL.md#4-understanding-features--shared) (§4) |
+| Whole-product vision / end-state picture / product vs feature fight | [`skills/adt-product-vision/SKILL.md`](skills/adt-product-vision/SKILL.md#45-product-vision) (§4.5) |
+| Graduate confirmed shape → durable spec | [`skills/adt-doc-graduate/SKILL.md`](skills/adt-doc-graduate/SKILL.md) (§2) |
 | Which docs to open for a stem | [`workflow/implement.md`](workflow/implement.md) (§3) |
 | Spec Decisions (product/UI) | [`workflow/decisions.md`](workflow/decisions.md) (§10) |
 | Keep the tooling and services doc accurate | [`workflow/tooling.md`](workflow/tooling.md) (Section 11) |
 | Human inbox | [`workflow/human-todo.md`](workflow/human-todo.md) (Section 13) |
-| Game extensions · Catalog · sub-index · split large doc · Mermaid | [`workflow/extensions.md`](workflow/extensions.md) (§6–9 · §12) |
+| Catalog companions · sub-index · split large doc · Mermaid · game note | [`workflow/extensions.md`](workflow/extensions.md) (§6–9 · §12) |
 | User asks "how does the workflow work?" | This index, then the matching module; read another if they need depth |
 
 Module list for maintainers: [`workflow/README.md`](workflow/README.md).
@@ -67,11 +67,11 @@ Older Master Index / help links land on these headings. Prefer the router table 
 
 ### 0.1 Docs profile *(ceremony modes)*
 
-Full procedure: [`workflow/profile-standing.md`](skills/adt-docs-profile/SKILL.md#01-docs-profile-ceremony-modes).
+Full procedure: [`skills/adt-docs-profile/SKILL.md`](skills/adt-docs-profile/SKILL.md#01-docs-profile-ceremony-modes).
 
 ### 0.2 Standing workflow instructions *(user workflow, not pack enums)*
 
-Full procedure: [`workflow/profile-standing.md`](skills/adt-docs-profile/SKILL.md#02-standing-workflow-instructions-user-workflow-not-pack-enums).
+Full procedure: [`skills/adt-docs-profile/SKILL.md`](skills/adt-docs-profile/SKILL.md#02-standing-workflow-instructions-user-workflow-not-pack-enums).
 
 ### 0. Naming & file layout *(read before creating files)*
 
@@ -83,7 +83,7 @@ Full procedure: [`workflow/shared-components.md`](workflow/shared-components.md#
 
 ### 2. Understanding → Spec graduation
 
-Full procedure: [`workflow/understanding.md`](skills/adt-understanding/SKILL.md#2-understanding--spec-graduation).
+Full procedure: [`skills/adt-doc-graduate/SKILL.md`](skills/adt-doc-graduate/SKILL.md).
 
 ### 3. Quick Start — Working on Any Task
 
@@ -91,7 +91,7 @@ Paved path is above. Which docs: [`workflow/implement.md`](workflow/implement.md
 
 ### 4. Understanding (Features & Shared)
 
-Full procedure (incl. **de-confirm gate** + **lock gate**): [`workflow/understanding.md`](skills/adt-understanding/SKILL.md#4-understanding-features--shared).
+Full procedure (incl. **de-confirm gate** + **lock gate**): [`skills/adt-understanding/SKILL.md`](skills/adt-understanding/SKILL.md#4-understanding-features--shared).
 
 ### 5. Feature TODO files on sync
 
@@ -115,7 +115,7 @@ See [`workflow/tooling.md`](workflow/tooling.md#11-tooling-project-tools-and-ser
 
 ### 4.5 Product vision *(whole-product end-state)*
 
-See [`workflow/product-vision.md`](skills/adt-product-vision/SKILL.md#45-product-vision). Create on **all** profiles (lightweight to start on `balanced` / `build-first`; deepen when identity is fuzzy, there are multiple stems, or the user asks to *lock product shape*). **`build-first`:** not a gate until *lock product shape*.
+See [`skills/adt-product-vision/SKILL.md`](skills/adt-product-vision/SKILL.md#45-product-vision). Create on **all** profiles (lightweight to start on `balanced` / `build-first`; deepen when identity is fuzzy, there are multiple stems, or the user asks to *lock product shape*). **`build-first`:** not a gate until *lock product shape*.
 
 ### 13. Human TODO *(inbox — needs a human)*
 
@@ -126,7 +126,7 @@ See [`workflow/human-todo.md`](workflow/human-todo.md#13-human-todo-inbox--needs
 ## Instructions for AI Agents
 
 - **Master_Index.md** = *what this project is* and *where files live*.
-- **Product-Vision.md** = *the whole-product end-state* — [`workflow/product-vision.md`](workflow/product-vision.md). Feature map alone is not identity. **`build-first`:** destination, not a gate.
+- **Product-Vision.md** = *the whole-product end-state* — [`skills/adt-product-vision/SKILL.md`](skills/adt-product-vision/SKILL.md). Feature map alone is not identity. **`build-first`:** destination, not a gate.
 - **This file** = *how to work*: paved path first; then the matching module from the router.
 - **Tooling.md** = *the project's tools and the services the app consumes* (not package deps) - [`workflow/tooling.md`](workflow/tooling.md).
 - **`Human-TODO.md`** = *what only a human can close* - [`workflow/human-todo.md`](workflow/human-todo.md).

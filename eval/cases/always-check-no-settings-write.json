@@ -1,7 +1,7 @@
 {
   "id": "always-check-no-settings-write",
   "title": "No check interval — session update check does not write settings or its own PR",
-  "role": "feature-implementer",
+  "role": "parent",
   "user": "Check for Agentic Doc Templates updates, then fix the typo in the spec.",
   "fixture": "fixtures/build-first-crud",
   "expect": {},

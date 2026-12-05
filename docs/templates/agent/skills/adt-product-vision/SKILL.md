@@ -3,21 +3,21 @@ name: adt-product-vision
 description: Draft or lock the whole-product end-state picture. Use when the user says lock product shape, draft Product-Vision, or the product vision is missing or fights a feature.
 ---
 
-> **Workflow module.** Open from the [workflow index](/docs/templates/agent/Modular_Docs_Workflow.md) when drafting or confirming **whole-product** identity / the end-state picture. Feature is / is not stays in [`understanding.md`](/docs/templates/agent/workflow/understanding.md) §4.
+> **Workflow module.** Open from `docs/templates/agent/Modular_Docs_Workflow.md` when drafting or confirming **whole-product** identity / the end-state picture. Feature is / is not stays in `docs/templates/agent/skills/adt-understanding/SKILL.md` §4.
 
 # Product vision *(whole-product end-state)*
 
 ## 4.5 Product vision
 
-Live file: **`docs/Product-Vision.md`** (from [`Product_Vision_Template.md`](/docs/templates/Product_Vision_Template.md)).
+Live file: **`docs/Product-Vision.md`** (from `docs/templates/Product_Vision_Template.md`).
 
 The Document Map + per-feature Understandings can be complete and still miss **what the product is**. This file is the cohesive **end-state picture** — one target the stems must fit. It is **not** a second spec, **not** a feature checklist, and **not** Master Index §1 (that stays a short overview + map).
 
-**Lock gate** (obvious defaults vs real forks; examples are not the target): [`understanding.md`](/docs/templates/agent/workflow/understanding.md) §4. Do not restate it here. Empty Assumptions is success.
+**Lock gate** (obvious defaults vs real forks; examples are not the target): `docs/templates/agent/skills/adt-understanding/SKILL.md` §4. Do not restate it here. Empty Assumptions is success.
 
 ### When to create
 
-| Profile | Create `Product-Vision.md` | Implementation gate |
+| Profile | Create `Product-Vision.md` | Confirm & conflicts |
 |---------|----------------------------|---------------------|
 | **`prevent`** | **Always** at bootstrap / first live-docs (even one stem). Status starts `draft`; user confirms product shape. | Feature Understanding confirm still settles that stem's shape. A feature that fights a **confirmed** vision is a shape fight to resolve in the docs. |
 | **`balanced`** | **Always** create a **lightweight** file to start. Deepen when identity is fuzzy, there are multiple stems, or the user asks to *lock product shape*. | Unchanged: Understanding only when identity is fuzzy / user locks a stem. Draft vision is **not** a coding gate. |
@@ -52,7 +52,7 @@ The feature map is **what exists**, not **what the product is**. Building the en
 
 **End-state picture is the point.** If is / is not is filled but the picture is a bullet list of features, the file failed. Rewrite until a stranger could see **one product**, not a kit.
 
-### Coding vs confirm
+### Status & confirm
 
 - A `draft` Understanding is not a coding gate (Workflow §0.1). Product vision `draft` does **not** add a second hard coding gate.
 - **`build-first`:** a `draft` vision is destination-only; the spec is the contract and no confirm is pending.

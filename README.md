@@ -5,10 +5,10 @@
 </p>
 
 > **Stop coding agents from losing intent or building the wrong product shape.**  
-> Modular Understanding and spec docs plus tool-agnostic agent playbooks — so Cursor, Grok Build, Claude Code, Copilot, OpenClaw, and friends stay aligned across chats, not just one clever session.
+> Modular Understanding and spec docs plus tool-agnostic Agent Skills (`agent/skills/`) and workflow playbooks — so Antigravity, Cursor, Grok Build, Claude Code, Copilot, OpenClaw, and friends stay aligned across chats, not just one clever session.
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-![Built for](https://img.shields.io/badge/Built%20for-Cursor%20%7C%20Grok%20Build%20%7C%20Copilot%20%7C%20Claude%20Code%20%7C%20OpenClaw-5865F2)
+![Built for](https://img.shields.io/badge/Built%20for-Antigravity%20%7C%20Cursor%20%7C%20Grok%20Build%20%7C%20Copilot%20%7C%20Claude%20Code%20%7C%20OpenClaw-5865F2)
 
 ---
 
@@ -20,8 +20,8 @@ Use this pack when any of these keep happening:
 - It **builds a different product** than you meant (wrong architecture, wrong surfaces, “helpful” scope creep)  
 - Intent lives only in **Grok.com / ChatGPT / Discord threads** and never becomes durable project docs  
 - **`AGENTS.md` or always-on rules** grew into a second codebase and still don’t fix drift  
-- The spec says the product is done, but a person still cannot exercise it  
-- You jump between **Cursor, Grok Build, Claude, OpenClaw** and want the **same** docs workflow  
+- Assumptions turn into **invented quizzes**, or sample walkthroughs get locked in as the product target  
+- You jump between **Antigravity, Cursor, Grok Build, Claude, OpenClaw** and want the **same** docs workflow  
 
 ---
 
@@ -29,9 +29,9 @@ Use this pack when any of these keep happening:
 
 | This **is** | This is **not** |
 |-------------|-----------------|
-| Repo-owned **modular docs** + short **agent playbooks** agents open on demand | Another **coding agent runtime** (not a Cursor/Claude/Prime-Agent replacement) |
+| Repo-owned **modular docs** + on-demand **Agent Skills** (`agent/skills/`) and short workflow playbooks | Another **coding agent runtime** (not a Cursor/Claude/Prime-Agent replacement) |
 | A small `docs/` map: Master Index, features, Understandings, specs, Human-TODO | Notion / Linear / a hosted PM product |
-| Tool-agnostic install (Cursor rules, Grok agents, Claude, Copilot, `AGENTS.md`, …) | One mega always-on rule file that tries to be the whole process |
+| Tool-agnostic install (Antigravity, Cursor, Grok Build, Claude, Copilot, `AGENTS.md`, …) | One mega always-on rule file that tries to be the whole process |
 | **Docs profiles** (`prevent` · `build-first` · `balanced`) — which docs to write | A memory OS, vector DB, or self-improving harness product |
 
 You still pick your agent. This pack is what that agent **reads and updates** so intent survives the next session.
@@ -61,7 +61,7 @@ AI coding agents drift when intent lives only in chat. This pack gives them a sm
 3. Under **prevent**, the agent writes Understanding and you confirm shape (is / is *not* + Assumptions). Under **build-first**, the spec is the contract; *lock shape* anytime identity gets sharp. Draft Understanding is not a coding gate.
 4. Record a gap the confirmed spec or Understanding already makes obvious on the spec when it is contract.
 
-Short asks are enough: *bootstrap*, *draft Understanding for X*, *update the doc templates*. The agent routes to the matching playbook inside `docs/templates/`. Tips: [`docs/templates/help/IDEA_CAPTURE_TIPS.md`](docs/templates/help/IDEA_CAPTURE_TIPS.md). Scaffolds vs teaching: [`docs/templates/help/SCAFFOLDS.md`](docs/templates/help/SCAFFOLDS.md).
+Short asks are enough: *bootstrap*, *draft Understanding for X*, *update the doc templates*. The agent routes to the matching skill or playbook inside `docs/templates/`. Tips: [`docs/templates/help/IDEA_CAPTURE_TIPS.md`](docs/templates/help/IDEA_CAPTURE_TIPS.md). Scaffolds vs teaching: [`docs/templates/help/SCAFFOLDS.md`](docs/templates/help/SCAFFOLDS.md).
 
 ---
 
@@ -78,22 +78,22 @@ Goal: get **`docs/templates/`** into your project, then let the agent create liv
 | **Use this template** | Brand-new GitHub repo | Click **Use this template** (green button), clone your new repo. You get the whole pack tree; bootstrap will clean pack-owned root files |
 | **Clone → rename → change remote** | New local app starting from this repo | `git clone` this repo, rename the folder to your app name, `git remote set-url origin <your-repo-url>` (create the empty GitHub repo first if needed). Same whole-repo layout as the template path — bootstrap cleans pack root / Agentic-only `.github/` |
 
-After any method you should have **`docs/templates/`** (with `agent/BOOTSTRAP.md` inside). Prefer **copy `docs/templates/` only** into an existing app when you can.
+After any method you should have **`docs/templates/`** (with `agent/skills/` and `agent/BOOTSTRAP.md` inside). Prefer **copy `docs/templates/` only** into an existing app when you can.
 
 ### 2. Bootstrap *(first install)*
 
-Ask your agent:
+Ask your agent ([`adt-bootstrap`](docs/templates/agent/skills/adt-bootstrap/SKILL.md)):
 
 > Bootstrap modular docs using `docs/templates/agent/BOOTSTRAP.md`.
 
-That creates the live `docs/` layout (Master Index, `reference/`, feature folders, …). On whole-repo / template installs it also auto-moves this pack’s root README/LICENSE/CONTRIBUTING into `docs/templates/agent/upstream/` when those files are clearly from Agentic Doc Templates, and **deletes pack-only leftovers** (issue forms, `FUNDING.yml`, `release.yml`, `pack-checks.yml`, `.cursor/environment.json`, `.cursor/skills/pack-release-tag/`, root `eval/`, `scripts/gen_role_adapters.py`, leftover `docs/templates/agent/scripts/*.py`, maintainer `DECISIONS.md`, maintainer `VISION.md`) — bootstrap Steps 1b–1d. Prefer **copy `docs/templates/` only** so those files never land in your app.
+That creates the live `docs/` layout (Master Index, `reference/`, feature folders, …). On whole-repo / template installs it also auto-moves this pack’s root README/LICENSE/CONTRIBUTING into `docs/templates/agent/upstream/` when those files are clearly from Agentic Doc Templates, and **deletes pack-only leftovers** (issue forms, `FUNDING.yml`, `release.yml`, `pack-checks.yml`, `.cursor/environment.json`, `.cursor/skills/pack-release-tag/`, root `eval/`, `scripts/gen_role_adapters.py`, leftover `docs/templates/agent/scripts/*.py`, maintainer `DECISIONS.md`, maintainer `VISION.md`, pack-owned `docs/Human-TODO.md`) — bootstrap Steps 1b–1d. Prefer **copy `docs/templates/` only** so those files never land in your app.
 
 ### 3. Build live docs from ideas
 
 1. Work ideas out in Grok.com / ChatGPT / etc. and **export** threads to markdown ([tips](docs/templates/help/IDEA_CAPTURE_TIPS.md#recommended-export-idea-chats-into-docsreference)).
 2. Drop exports (and any design docs) into **`docs/reference/`**.
 3. Ask: *Build or update the live docs from `docs/reference/`.*
-4. Review draft Understandings before coding. Skim `docs/Product-Vision.md` — one end-state picture the feature map must fit. Under **prevent**, confirm it. Under **build-first**, it does not block coding until you *lock product shape*.
+4. Review draft Understandings for shape. Skim `docs/Product-Vision.md` — one end-state picture the feature map must fit. Under **prevent**, confirm it. Under **build-first**, it is destination-only until you *lock product shape* (and no doc status is a coding gate).
 
 You can brainstorm before the repo exists — export now, drop into `reference/` after bootstrap.
 
@@ -103,7 +103,7 @@ When this pack improves, do **not** re-bootstrap. Ask:
 
 > Update the doc templates from Agentic Doc Templates and sync our live docs.
 
-The agent refreshes `docs/templates/`, then follows [`CHANGELOG.md`](docs/templates/CHANGELOG.md) for live-doc catch-up. Optional version ping: *Check for template updates.* — [`TEMPLATE_UPDATE_CHECK.md`](docs/templates/agent/TEMPLATE_UPDATE_CHECK.md).
+The agent refreshes `docs/templates/`, then follows [`CHANGELOG.md`](docs/templates/CHANGELOG.md) for live-doc catch-up ([`adt-template-sync`](docs/templates/agent/skills/adt-template-sync/SKILL.md)). Optional version ping: *Check for template updates.* — [`adt-template-update-check`](docs/templates/agent/skills/adt-template-update-check/SKILL.md).
 
 **One-time catch-up:** If your pack is from **before 1.2** (no `agent/TEMPLATE_SYNC.md`), replace `docs/templates/` once from a current release so sync playbooks exist locally.
 
@@ -121,7 +121,7 @@ Everything ships under **`docs/templates/`**. Live project docs stay at `docs/` 
 |------|------|
 | **Scaffolds** | Master Index, Product vision, Understanding, Spec, Tooling, Human-TODO, Decision templates |
 | **[`help/`](docs/templates/help/)** | Human guides — [SETUP](docs/templates/help/SETUP.md), [USAGE](docs/templates/help/USAGE.md), [SCAFFOLDS](docs/templates/help/SCAFFOLDS.md), [IDEA_CAPTURE_TIPS](docs/templates/help/IDEA_CAPTURE_TIPS.md), [USING_WITH_AGENTS](docs/templates/help/USING_WITH_AGENTS.md) |
-| **[`agent/`](docs/templates/agent/)** | [`Modular_Docs_Workflow.md`](docs/templates/agent/Modular_Docs_Workflow.md), bootstrap, [`RULE_INSTALL`](docs/templates/agent/RULE_INSTALL.md) → per-tool [`tools/`](docs/templates/agent/tools/README.md), template sync; optional [`roles/`](docs/templates/agent/roles/README.md) (Cursor/Grok/Copilot adapters shipped 2.7.23+ — never always-on) |
+| **[`agent/`](docs/templates/agent/)** | [`Modular_Docs_Workflow.md`](docs/templates/agent/Modular_Docs_Workflow.md), on-demand [`skills/`](docs/templates/agent/skills/README.md) (bootstrap, [`adt-rule-install`](docs/templates/agent/skills/adt-rule-install/SKILL.md) → per-tool [`tools/`](docs/templates/agent/tools/README.md), template sync, understanding, vision, profile), [`workflow/`](docs/templates/agent/workflow/README.md); optional [`roles/`](docs/templates/agent/roles/README.md) (Cursor/Grok/Copilot adapters — never always-on) |
 | **[`VERSION`](docs/templates/VERSION)** / **[`CHANGELOG.md`](docs/templates/CHANGELOG.md)** | Cheap upstream compare + sync scope after a pack refresh |
 
 ---
@@ -135,7 +135,7 @@ docs/
 ├── Master_Index.md              ← project map (you maintain)
 ├── Product-Vision.md            ← whole-product end-state (all profiles; build-first = destination, not a gate)
 ├── Tooling.md                   ← machine tools (not package deps)
-├── Human-TODO.md                ← human inbox (procure, playtest, decide, waiting)
+├── Human-TODO.md                ← human inbox (procure, decide, waiting)
 ├── ADT-settings.yaml            ← pack prefs (profile, standing playbook overrides, tools, optionals, sync, upstream)
 ├── reference/                   ← design docs, chat exports, PRDs, legacy specs
 │   └── visuals/                 ← optional inspiration screenshots

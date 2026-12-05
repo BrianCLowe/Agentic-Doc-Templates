@@ -4,24 +4,23 @@ description: Regenerate Cursor, Grok, and Copilot role adapters from adapter-src
 ---
 
 
-> **Maintainers / pack editors.** Use when editing [`roles/adapter-src/`](/docs/templates/agent/roles/adapter-src/README.md) or when cursor/grok/copilot adapters drift. **No Python required** — write the markdown files directly. Do not invent a local script.
+> **Maintainers / pack editors.** Use when editing `docs/templates/agent/roles/adapter-src/` (see `docs/templates/agent/roles/adapter-src/README.md`) or when cursor/grok/copilot adapters drift. **No Python required** — write the markdown files directly. Do not invent a local script.
 
 ## Goal
 
-Regenerate every harness adapter under `roles/cursor/`, `roles/grok/`, and `roles/copilot/` from the single source in `roles/adapter-src/`, then stop.
+Regenerate every harness adapter under `docs/templates/agent/roles/cursor/`, `docs/templates/agent/roles/grok/`, and `docs/templates/agent/roles/copilot/` from the single source in `docs/templates/agent/roles/adapter-src/`, then stop.
 
 ## Inputs
 
-1. [`roles/adapter-src/manifest.json`](/docs/templates/agent/roles/adapter-src/manifest.json) — role list, descriptions, per-harness frontmatter, optional `grok_extra_hard_rules`
-2. [`roles/adapter-src/bodies/<role>.md`](/docs/templates/agent/roles/adapter-src/bodies) — shared body (intro + Hard rules) for each role in the manifest
-3. Existing `roles/cursor/*.md`, `roles/grok/*.md`, and `roles/copilot/*.agent.md` only to overwrite
-
+1. `docs/templates/agent/roles/adapter-src/manifest.json` — role list, descriptions, per-harness frontmatter, optional `grok_extra_hard_rules`
+2. `docs/templates/agent/roles/adapter-src/bodies/<role>.md` — shared body (intro + Hard rules) for each role in the manifest
+3. Existing `docs/templates/agent/roles/cursor/*.md`, `docs/templates/agent/roles/grok/*.md`, and `docs/templates/agent/roles/copilot/*.agent.md` only to overwrite
 
 ## Steps
 
 For **each** role name in `manifest.json` → `roles`:
 
-### 1. Cursor adapter → `roles/cursor/<role>.md`
+### 1. Cursor adapter → `docs/templates/agent/roles/cursor/<role>.md`
 
 Write the file as:
 
@@ -43,7 +42,7 @@ Rules:
 - Emit every key in `roles.<role>.cursor` after the description (typical: `model: inherit`). Booleans as `true` / `false`.
 - Body = full text of `adapter-src/bodies/<body>` from the manifest `body` field — **no edits**.
 
-### 2. Grok adapter → `roles/grok/<role>.md`
+### 2. Grok adapter → `docs/templates/agent/roles/grok/<role>.md`
 
 Same as Cursor, but:
 
@@ -56,7 +55,7 @@ Same as Cursor, but:
 
 Append them at the end of the existing `Hard rules:` list (do not create a second Hard rules section).
 
-### 3. Copilot adapter → `roles/copilot/<role>.agent.md`
+### 3. Copilot adapter → `docs/templates/agent/roles/copilot/<role>.agent.md`
 
 Same as Cursor, but:
 
@@ -68,7 +67,7 @@ Same as Cursor, but:
 
 - Write **all three** harnesses for every role in the manifest.
 - Delete `roles/cursor/<name>.md`, `roles/grok/<name>.md`, or `roles/copilot/<name>.agent.md` only if that role was **removed** from the manifest (ask before deleting if unsure).
-- `orchestrator` and `docs-bootstrap` are parent-only and get no adapter.
+- Bootstrap is parent-only and gets no `docs-bootstrap` adapter.
 
 ## Stop when
 
@@ -81,9 +80,9 @@ Same as Cursor, but:
 - Require or invent Python / shell generators for this pack — this playbook **is** the generator
 - Hand-edit `cursor/`, `grok/`, or `copilot/` as the source of truth — edit `adapter-src/` then re-run this playbook
 - Restate full Workflow gates in adapter bodies (pointers only)
-- Install adapters into `.cursor/agents/` / `.grok/agents/` / `.github/agents/` here — that is [`RULE_INSTALL.md`](/docs/templates/agent/RULE_INSTALL.md) / `tools/<key>.md`
+- Install adapters into `.cursor/agents/` / `.grok/agents/` / `.github/agents/` here — that is `docs/templates/agent/skills/adt-rule-install/SKILL.md` / `docs/templates/agent/tools/<key>.md`
 
 ## Related
 
-- Source layout: [`roles/adapter-src/README.md`](/docs/templates/agent/roles/adapter-src/README.md)
-- Optional roles overview: [`roles/README.md`](/docs/templates/agent/roles/README.md)
+- Source layout: `docs/templates/agent/roles/adapter-src/README.md`
+- Optional roles overview: `docs/templates/agent/roles/README.md`

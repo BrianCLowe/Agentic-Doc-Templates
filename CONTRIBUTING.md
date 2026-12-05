@@ -17,7 +17,7 @@ Here are the most helpful ways to contribute:
 - **Discussions** — Open-ended ideas and “how do I…?” questions are still welcome.
 - **Pull Requests** — Welcome for small, focused improvements to existing templates. Please keep changes aligned with the current lightweight, modular style.
 
-**Note for people who copy this repo into an app:** pack-only leftovers belong to *this* template project only — `.github/ISSUE_TEMPLATE/`, `.github/FUNDING.yml`, `.github/workflows/release.yml` / `pack-checks.yml`, `.cursor/environment.json`, `.cursor/skills/pack-release-tag/`, root `eval/`, `scripts/gen_role_adapters.py`, leftover `docs/templates/agent/scripts/*.py`, maintainer `DECISIONS.md`, and maintainer `VISION.md`. If they appear in your app after a whole-repo copy, delete them (bootstrap Steps 1b–1d). Prefer copying only `docs/templates/`.
+**Note for people who copy this repo into an app:** pack-only leftovers belong to *this* template project only — `.github/ISSUE_TEMPLATE/`, `.github/FUNDING.yml`, `.github/workflows/release.yml` / `pack-checks.yml`, `.cursor/environment.json`, `.cursor/skills/pack-release-tag/`, root `eval/`, `scripts/gen_role_adapters.py`, leftover `docs/templates/agent/scripts/*.py`, maintainer `DECISIONS.md`, maintainer `VISION.md`, and pack-owned `docs/Human-TODO.md`. If they appear in your app after a whole-repo copy, delete them (bootstrap Steps 1b–1d). Prefer copying only `docs/templates/`.
 
 ## What I'm Looking For
 
@@ -52,8 +52,8 @@ Checklist when changing `docs/templates/agent/` or workflow rules:
 
 - Name the file that holds the procedure
 - Put the common case first (minimal path); park rare migrations behind a clear trigger
-- Keep [`Modular_Docs_Workflow.md`](docs/templates/agent/Modular_Docs_Workflow.md) as a short **index** (paved path + router); put each procedure in its own [`workflow/`](docs/templates/agent/workflow/README.md) module; do not re-inflate the monolith
-- Edit harness adapters only under [`adapter-src/`](docs/templates/agent/roles/adapter-src/README.md), then follow [`GENERATE_ROLE_ADAPTERS.md`](docs/templates/agent/GENERATE_ROLE_ADAPTERS.md) (markdown playbook — **no Python** in the pack). Upstream CI may run root `scripts/gen_role_adapters.py --check`
+- Keep [`Modular_Docs_Workflow.md`](docs/templates/agent/Modular_Docs_Workflow.md) as a short **index** (paved path + router); put each procedure in its own [`skills/`](docs/templates/agent/skills/README.md) skill or [`workflow/`](docs/templates/agent/workflow/README.md) module; do not re-inflate the monolith
+- Edit harness adapters only under [`adapter-src/`](docs/templates/agent/roles/adapter-src/README.md), then follow [`skills/adt-generate-role-adapters/SKILL.md`](docs/templates/agent/skills/adt-generate-role-adapters/SKILL.md) (markdown skill — **no Python** in the pack). Upstream CI may run root `scripts/gen_role_adapters.py --check`
 - De-confirm / additive-vs-shape and lock-gate / real-fork Assumptions: full prose only in [`skills/adt-understanding/SKILL.md`](docs/templates/agent/skills/adt-understanding/SKILL.md); elsewhere **one-line pointers**
 - Prefer a new root [`eval/`](eval/README.md) golden case (upstream repo only — not in the release zip) over more prose when fixing a field behavior bug; `python3 eval/run_eval.py` must stay green on this repo
 - If Step B / sync behavior changes, update [`CHANGELOG.md`](docs/templates/CHANGELOG.md) so consumers do not reverse-engineer the pack
@@ -81,6 +81,7 @@ Thanks again for helping make these templates better. I genuinely appreciate it.
 | `CONTRIBUTING.md` | Relocate → `docs/templates/agent/upstream/CONTRIBUTING.md` |
 | `DECISIONS.md` | **Delete** (pack-maintainer log — Step 1d) |
 | `VISION.md` | **Delete** (pack-maintainer vision — Step 1d) |
+| `docs/Human-TODO.md` | **Delete** if clearly this pack’s maintainer inbox (Step 1d); leave user-owned files alone |
 | `.github/ISSUE_TEMPLATE/` | **Delete** if pack forms (Step 1b) |
 | `.github/FUNDING.yml` | **Delete** if this pack’s (Step 1b) |
 | `.github/workflows/release.yml` | **Delete** if pack Release workflow (Step 1b) |
@@ -93,10 +94,10 @@ Thanks again for helping make these templates better. I genuinely appreciate it.
 
 That keeps your project root for **your** README and metadata. Attribution and upstream license text stay in `upstream/` inside the template pack.
 
-**Agent bootstrap:** Point your agent at [`docs/templates/agent/BOOTSTRAP.md`](docs/templates/agent/BOOTSTRAP.md) — Step 1 auto-moves clearly upstream root files (Agentic Doc Templates / Brian Lowe markers) to `docs/templates/agent/upstream/` without asking; asks only if ambiguous.
+**Agent bootstrap:** Point your agent at [`docs/templates/agent/skills/adt-bootstrap/SKILL.md`](docs/templates/agent/skills/adt-bootstrap/SKILL.md) — Step 1 auto-moves clearly upstream root files (Agentic Doc Templates / Brian Lowe markers) to `docs/templates/agent/upstream/` without asking; asks only if ambiguous.
 
 **Manual move:** Create `docs/templates/agent/upstream/` if needed, move the three files above, then write your own project `README.md` at the repo root.
 
 Do **not** put `CONTRIBUTING.md`, `LICENSE.md`, or the template pack README at `docs/` root — only under `docs/templates/agent/upstream/` when you need them for attribution.
 
-If a whole-repo copy left **`.github/ISSUE_TEMPLATE/`**, **`.github/FUNDING.yml`**, **`.github/workflows/release.yml`** / **`pack-checks.yml`**, pack **`.cursor/environment.json`**, **`.cursor/skills/pack-release-tag/`**, root **`eval/`**, **`scripts/gen_role_adapters.py`**, leftover **`docs/templates/agent/scripts/*.py`**, maintainer **`DECISIONS.md`**, or maintainer **`VISION.md`** in your app, delete them — those are for Agentic Doc Templates upstream, not for your product. Bootstrap Steps 1b–1d remove them automatically.
+If a whole-repo copy left **`.github/ISSUE_TEMPLATE/`**, **`.github/FUNDING.yml`**, **`.github/workflows/release.yml`** / **`pack-checks.yml`**, pack **`.cursor/environment.json`**, **`.cursor/skills/pack-release-tag/`**, root **`eval/`**, **`scripts/gen_role_adapters.py`**, leftover **`docs/templates/agent/scripts/*.py`**, maintainer **`DECISIONS.md`**, maintainer **`VISION.md`**, or pack-owned **`docs/Human-TODO.md`** in your app, delete them — those are for Agentic Doc Templates upstream, not for your product. Bootstrap Steps 1b–1d remove them automatically.

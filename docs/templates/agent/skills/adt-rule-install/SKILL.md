@@ -6,14 +6,14 @@ description: Install or refresh ADT agent rules and skills for the tools this pr
 
 > Use when the user asks to bootstrap modular docs, install the rule, or set up agent instructions. **Ask before writing rule files** — unless `docs/ADT-settings.yaml` already records a decision for that tool (see below).
 >
-> **Dispatcher:** After the user confirms a tool, open the playbook for that tool ([`tools/<key>.md`](/docs/templates/agent/tools/README.md)) and execute it. Do not keep a second copy of install paths in this file.
+> **Dispatcher:** After the user confirms a tool, open the playbook for that tool (`docs/templates/agent/tools/<key>.md`; index: `docs/templates/agent/tools/README.md`) and execute it. Do not keep a second copy of install paths in this file.
 
 ## Settings file — remember answers
 
 **Live file:** `docs/ADT-settings.yaml`  
-**Example schema:** [`ADT-settings.example.yaml`](/docs/templates/agent/ADT-settings.example.yaml)
+**Example schema:** `docs/templates/agent/ADT-settings.example.yaml`
 
-**Legacy:** If `docs/rule-install-status.yaml` exists and `ADT-settings.yaml` does not → migrate per [`TEMPLATE_SYNC_B.md`](/docs/templates/agent/TEMPLATE_SYNC_B.md) B0.1 first, then continue.
+**Legacy:** If `docs/rule-install-status.yaml` exists and `ADT-settings.yaml` does not → migrate per `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` B0.1 first, then continue.
 
 After the user answers for a **specific tool**, create or update `docs/ADT-settings.yaml` so future sessions do not re-ask for that tool.
 
@@ -21,14 +21,15 @@ After the user answers for a **specific tool**, create or update `docs/ADT-setti
 
 | Key | Tool | Playbook |
 |-----|------|----------|
-| `cursor` | Cursor | [`tools/cursor.md`](/docs/templates/agent/tools/cursor.md) |
-| `grok-build` | Grok Build | [`tools/grok-build.md`](/docs/templates/agent/tools/grok-build.md) |
-| `github-copilot` | GitHub Copilot (VS Code Chat, Agents window, CLI) | [`tools/github-copilot.md`](/docs/templates/agent/tools/github-copilot.md) |
-| `claude-code` | Claude Code | [`tools/claude-code.md`](/docs/templates/agent/tools/claude-code.md) |
-| `agents-md` | Root `AGENTS.md` (cross-tool) | [`tools/agents-md.md`](/docs/templates/agent/tools/agents-md.md) |
-| `openclaw` | OpenClaw | [`tools/openclaw.md`](/docs/templates/agent/tools/openclaw.md) |
-| `continue` | Continue.dev | [`tools/continue.md`](/docs/templates/agent/tools/continue.md) |
-| `cline` | Cline | [`tools/cline.md`](/docs/templates/agent/tools/cline.md) |
+| `antigravity` | Google Antigravity (App, IDE, CLI) | `docs/templates/agent/tools/antigravity.md` |
+| `cursor` | Cursor | `docs/templates/agent/tools/cursor.md` |
+| `grok-build` | Grok Build | `docs/templates/agent/tools/grok-build.md` |
+| `github-copilot` | GitHub Copilot (VS Code Chat, Agents window, CLI) | `docs/templates/agent/tools/github-copilot.md` |
+| `claude-code` | Claude Code | `docs/templates/agent/tools/claude-code.md` |
+| `agents-md` | Root `AGENTS.md` (cross-tool) | `docs/templates/agent/tools/agents-md.md` |
+| `openclaw` | OpenClaw | `docs/templates/agent/tools/openclaw.md` |
+| `continue` | Continue.dev | `docs/templates/agent/tools/continue.md` |
+| `cline` | Cline | `docs/templates/agent/tools/cline.md` |
 
 ### Status values
 
@@ -43,8 +44,8 @@ Optional fields: `recorded` (YYYY-MM-DD), `path`, `note`, `customized` (true onl
 
 | Key | Meaning |
 |-----|---------|
-| `template-update-check` | Ping for newer Agentic Doc Templates — see [`TEMPLATE_UPDATE_CHECK.md`](/docs/templates/agent/TEMPLATE_UPDATE_CHECK.md); default `upstream.check_mode: always` (interval optional) |
-| `doc-roles` | Optional playbook roles — see [`roles/README.md`](/docs/templates/agent/roles/README.md). **Not always-on.** Installed per tool file (`.cursor/agents/`, `.grok/agents/`, `.github/agents/`, …). |
+| `template-update-check` | Ping for newer Agentic Doc Templates — see `docs/templates/agent/skills/adt-template-update-check/SKILL.md`; default `upstream.check_mode: always` (interval optional) |
+| `doc-roles` | Optional playbook roles — see `docs/templates/agent/roles/README.md`. **Not always-on.** Installed per tool file (`.agents/agents/`, `.cursor/agents/`, `.grok/agents/`, `.github/agents/`, …). |
 
 | Status | Meaning |
 |--------|---------|
@@ -56,21 +57,20 @@ Optional fields: `recorded` (YYYY-MM-DD), `path`, `note`, `customized` (true onl
 
 | Mode | Meaning |
 |------|---------|
-| `auto` | Pack sync applies recommended live updates without mid-sync quizzes - see [`TEMPLATE_SYNC_B.md`](/docs/templates/agent/TEMPLATE_SYNC_B.md). Still asks once for brand-new unset `optional_rules.*`. |
+| `auto` | Pack sync applies recommended live updates without mid-sync quizzes — see `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md`. Still asks once for brand-new unset `optional_rules.*`. |
 | `auto-all` | Same as `auto`, and also enable + install unset `optional_rules.*` without asking (never re-enable `declined`) |
 | `choose` | Present optionals each sync |
 | *(missing / unset)* | Ask once (bootstrap Step 3p or first sync) — do not silent-default |
 
 If `optional_rules.template-update-check` is missing: under **`sync.mode: auto-all`** enable + install (default `check_mode: always`); otherwise bootstrap should have asked — if you are mid–rule-install (or finishing a template sync) and it is still unset, ask once using the Step 3p **B** wording, then record `enabled` or `declined`.
 
-If `optional_rules.doc-roles` is missing: under **`sync.mode: auto-all`** enable + install adapters for each `tools.*.status: installed` tool that supports them; otherwise ask once using bootstrap Step 3p **C** (include the slim-parent reason) for **any** rule-install or template-sync pass — not only when installing Cursor/Grok/Claude/Copilot. Explain what “yes” means for each installed tool (Cursor → `.cursor/agents/`; Grok → `.grok/agents/`; Claude → `.claude/agents/`; Copilot → `.github/agents/*.agent.md`; OpenClaw/Continue/Cline: no adapter files — parent follows `roles/*.md` in-session). Then record `enabled` or `declined`. Do **not** skip the ask because the current tool’s Install row is None.
-
+If `optional_rules.doc-roles` is missing: under **`sync.mode: auto-all`** enable + install adapters for each `tools.*.status: installed` tool that supports them; otherwise ask once using bootstrap Step 3p **C** (include the slim-parent reason) for **any** rule-install or template-sync pass — not only when installing Antigravity/Cursor/Grok/Claude/Copilot. Explain what “yes” means for each installed tool (Antigravity → `.agents/agents/`; Cursor → `.cursor/agents/`; Grok → `.grok/agents/`; Claude → `.claude/agents/`; Copilot → `.github/agents/*.agent.md`; OpenClaw/Continue/Cline: no adapter files — parent follows `docs/templates/agent/skills/` in-session). Then record `enabled` or `declined`. Do **not** skip the ask because the current tool’s Install row is None.
 
 If `docs/ADT-settings.yaml` still has an `orchestrator:` key: **B0.5 removes that key**.
 
 ## Before asking
 
-1. Check whether `docs/Master_Index.md` exists (if not, follow [`BOOTSTRAP.md`](/docs/templates/agent/BOOTSTRAP.md) first — doc structure before rules).
+1. Check whether `docs/Master_Index.md` exists (if not, follow `docs/templates/agent/skills/adt-bootstrap/SKILL.md` first — doc structure before rules).
 2. Read **`docs/ADT-settings.yaml`** if it exists (migrate legacy status files first if needed).
 3. For each tool you would prompt about, check its entry:
    - `installed` and install file still exists → skip; mention it is already set up.
@@ -89,7 +89,7 @@ Do not proceed until they confirm for each tool you are installing.
 ## Why ask first
 
 - You may **misidentify the current tool** (Cursor vs Copilot vs Grok Build, etc.).
-- The user may **use multiple tools** on the same project. Each tool uses a **different path** - they coexist without conflict.
+- The user may **use multiple tools** on the same project. Each tool uses a **different path** — they coexist without conflict.
 - Existing instruction files may already contain **custom content** you must not overwrite.
 
 ## Install / refresh (dispatch)
@@ -97,7 +97,7 @@ Do not proceed until they confirm for each tool you are installing.
 For **each** confirmed tool (or each `tools.*.status: installed` when refreshing on sync):
 
 1. Open the playbook for each declared installed tool: `docs/templates/agent/tools/<key>.md`.
-2. Execute that playbook end-to-end (modular rule -> pack skills -> optional update-check if enabled -> optional doc-roles if enabled and that tool supports them).
+2. Execute that playbook end-to-end (modular rule → pack skills → optional update-check if enabled → optional doc-roles if enabled and that tool supports them).
 3. Update `docs/ADT-settings.yaml` immediately (`status: installed`, `path`, `recorded`).
 4. Done for that tool. Do not treat install as a live-docs rewrite.
 
@@ -111,7 +111,7 @@ Set `status: declined`, `recorded`, optional `note`. Do not record tools you did
 
 Always honor direct requests, even when status is `declined`:
 
-- "Install the rule for Copilot" → open [`tools/github-copilot.md`](/docs/templates/agent/tools/github-copilot.md), install, set `installed`.
+- "Install the rule for Copilot" → open `docs/templates/agent/tools/github-copilot.md`, install, set `installed`.
 - "Reset rule install status" / "Ask me again about Cursor" → remove or update that tool's entry, then ask.
 - "Set sync to auto" / "Set sync to auto-all" / "Set sync to choose" → update `sync.mode` in `ADT-settings.yaml`.
 
@@ -126,9 +126,9 @@ Installing for one tool **does not remove or replace** another tool's files. Rec
 - **Never overwrite** an existing instructions file without showing what will change and getting confirmation — **except** template-sync refresh of pack-managed modular rule bodies for `installed` tools that are not `customized: true`.
 - If merging into `copilot-instructions.md`, `CLAUDE.md`, or `AGENTS.md`, **append** a clearly labeled section; do not delete existing sections. On refresh, replace only the pack-owned Documentation workflow section.
 - If the modular rule is **already present** at the target path, set status to `installed` if missing from yaml — do not re-install blindly.
-- Do not edit files under `docs/templates/` except when copying **from** them. The warning also lives at [`../README.md`](/docs/templates/README.md) (pack-owned; full overwrite on sync).
+- Do not edit files under `docs/templates/` except when copying **from** them. The warning also lives at `docs/templates/README.md` (pack-owned; full overwrite on sync).
 - After install, tell the user which file(s) were created or updated.
-- Optional artifacts (`template-update-check`, `doc-roles`) are installed **inside** each tool playbook when those optional_rules are `enabled` - not from a second global table in this file.
+- Optional artifacts (`template-update-check`, `doc-roles`) are installed **inside** each tool playbook when those `optional_rules` are `enabled` — not from a second global table in this file.
 
 ## Suggested prompt to the user
 
@@ -141,7 +141,7 @@ Installing for one tool **does not remove or replace** another tool's files. Rec
 > Optional doc roles: [enabled | declined | not asked — see bootstrap Step 3p].  
 >
 > Install the modular docs rule for **[tool]**? (I won't ask again for that tool after you answer.)  
-> If you also use other agents on this project, say which - each gets its own `tools/<key>.md` pass.
+> If you also use other agents on this project, say which — each gets its own `tools/<key>.md` pass.
 
 ## Example user prompts
 
@@ -151,10 +151,10 @@ Installing for one tool **does not remove or replace** another tool's files. Rec
 
 ## Related
 
-- Tool playbooks: [`tools/README.md`](/docs/templates/agent/tools/README.md)
-- Settings example: [`ADT-settings.example.yaml`](/docs/templates/agent/ADT-settings.example.yaml)
-- Optional doc roles: [`roles/README.md`](/docs/templates/agent/roles/README.md)
-- Doc structure bootstrap: [`BOOTSTRAP.md`](/docs/templates/agent/BOOTSTRAP.md)
-- Updating live docs from templates: [`TEMPLATE_SYNC.md`](/docs/templates/agent/TEMPLATE_SYNC.md)
-- Cheap update ping: [`TEMPLATE_UPDATE_CHECK.md`](/docs/templates/agent/TEMPLATE_UPDATE_CHECK.md)
-- Human TOC: [Using With AI Agents](/docs/templates/help/USING_WITH_AGENTS.md)
+- Tool playbooks: `docs/templates/agent/tools/README.md`
+- Settings example: `docs/templates/agent/ADT-settings.example.yaml`
+- Optional doc roles: `docs/templates/agent/roles/README.md`
+- Doc structure bootstrap: `docs/templates/agent/skills/adt-bootstrap/SKILL.md`
+- Updating live docs from templates: `docs/templates/agent/skills/adt-template-sync/SKILL.md`
+- Cheap update ping: `docs/templates/agent/skills/adt-template-update-check/SKILL.md`
+- Human TOC: `docs/templates/help/USING_WITH_AGENTS.md`

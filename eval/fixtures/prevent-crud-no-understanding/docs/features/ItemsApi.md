@@ -4,7 +4,7 @@
 
 ## Overview
 
-REST CRUD for items. Profile is **prevent** — Understanding is required before code.
+REST CRUD for items. Profile is **prevent** — Understanding is required for this feature.
 
 ## Acceptance
 

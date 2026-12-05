@@ -8,7 +8,7 @@ applyTo: "**"
 
 First, check if `docs/Master_Index.md` exists. If it does not exist, ignore this entire rule and work normally.
 
-This project uses a lean modular documentation system. `docs/Master_Index.md` is the single entry point for **project context and the Document Map**. Procedure lives in **`docs/templates/agent/Modular_Docs_Workflow.md`** (paved path plus router) and the named module under `docs/templates/agent/workflow/`. Start there for the current ask. Read another module if you need it. Do **not** edit `docs/templates/` (pack-owned; overwritten on sync; see `docs/templates/README.md`).
+This project uses a lean modular documentation system. `docs/Master_Index.md` is the single entry point for **project context and the Document Map**. Procedure lives in **`docs/templates/agent/Modular_Docs_Workflow.md`** (paved path plus router), the named module under `docs/templates/agent/workflow/`, and on-demand skills under `docs/templates/agent/skills/`. Start there for the current ask. Read another module if you need it. Do **not** edit `docs/templates/` (pack-owned; overwritten on sync; see `docs/templates/README.md`).
 
 This pack **creates and updates documentation**, and **syncs the pack**.
 
@@ -16,25 +16,21 @@ This pack **creates and updates documentation**, and **syncs the pack**.
 
 | User ask | Open | Adapter |
 |----------|------|---------|
-| bootstrap / init modular docs / “Bootstrap the doc templates” / “Bootstrap modular docs” | **parent only** → `docs/templates/agent/BOOTSTRAP.md` (do **not** spawn a bootstrap subagent) | — |
-| update / sync doc templates / “Please update ADT” / “update ADT” / “sync ADT” / “sync the doc templates” | `docs/templates/agent/TEMPLATE_SYNC.md` | `docs-template-sync.md` |
-| yes to cleaning out leftover feature TODOs / "clean them out" / "delete the leftover feature TODOs" | `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` **B0.6 Cleanout** only, without starting a template sync | - |
-| check for template updates / “check for ADT updates” | `docs/templates/agent/TEMPLATE_UPDATE_CHECK.md` | — |
-| install agent rules | `docs/templates/agent/RULE_INSTALL.md` -> the playbook `docs/templates/agent/tools/<key>.md` for each declared tool | - |
-| regenerate role adapters / sync cursor\|grok agents from adapter-src | `docs/templates/agent/GENERATE_ROLE_ADAPTERS.md` | — |
-| draft / revise Understanding, new idea, capture intent, correct What this is / is NOT, build/update live docs from `docs/reference/` or reference files | `docs/templates/agent/roles/understanding-author.md` | `understanding-author.md` |
-| graduate confirmed Understanding → spec | `docs/templates/agent/roles/doc-graduate.md` | `doc-graduate.md` |
+| bootstrap / init modular docs / “Bootstrap the doc templates” / “Bootstrap modular docs” | **parent only** → `docs/templates/agent/skills/adt-bootstrap/SKILL.md` (do **not** spawn a bootstrap subagent) | — |
+| update / sync doc templates / “Please update ADT” / “update ADT” / “sync ADT” / “sync the doc templates” | `docs/templates/agent/skills/adt-template-sync/SKILL.md` | `docs-template-sync.md` |
+| yes to cleaning out leftover feature TODOs / "clean them out" / "delete the leftover feature TODOs" | `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` **B0.6 Cleanout** only, without starting a template sync | — |
+| check for template updates / “check for ADT updates” | `docs/templates/agent/skills/adt-template-update-check/SKILL.md` | — |
+| install agent rules | `docs/templates/agent/skills/adt-rule-install/SKILL.md` -> `docs/templates/agent/tools/<key>.md` for each declared tool | — |
+| regenerate role adapters / sync cursor\|grok agents from adapter-src | `docs/templates/agent/skills/adt-generate-role-adapters/SKILL.md` | — |
+| draft / revise Understanding, new idea, capture intent, correct What this is / is NOT, build/update live docs from `docs/reference/` or reference files | `docs/templates/agent/skills/adt-understanding/SKILL.md` | `understanding-author.md` |
+| graduate confirmed Understanding → spec | `docs/templates/agent/skills/adt-doc-graduate/SKILL.md` | `doc-graduate.md` |
+| draft / lock product vision / lock product shape | `docs/templates/agent/skills/adt-product-vision/SKILL.md` | — |
 | feature / shared work (other) | `docs/Master_Index.md` + that stem’s spec and Understanding | — |
 
 **Adapter** *(when that column names a file — user need not type `/`; harness-agnostic)*:
-
-Look for `<name>.md` under `.cursor/agents/`, `.grok/agents/`, `.claude/agents/`, `.codex/agents/`, or `<name>.agent.md` under `.github/agents/` (Copilot CLI / Agents window / Chat custom agents).
-
-- If found → **delegate / spawn** that type with a self-contained prompt (feature/component name, paths, user’s ask). On Grok Build: `spawn_subagent` with `subagent_type: <name>` when `.grok/agents/<name>.md` exists. Do **not** treat `.cursor/agents/` as Grok types. On Copilot: delegate `.github/agents/<name>.agent.md` (CLI `/agent` or inference). Do **not** treat `.cursor/agents/` as Copilot types. User-global `~/.copilot/agents/` is personal — prefer project `.github/agents/`.
-- If missing → follow the **Open** playbook **in this session** (or spawn a generic child with that playbook path).
-- **Parent-only** rows have no adapter. Follow that Open path in this session. Run bootstrap in this session, not as an installed or spawned `docs-bootstrap` harness subagent type — bootstrap **installs** the adapters, so a bootstrap adapter cannot exist until after the job it was meant to do.
-
-**Do not** delegate every message - only when a row above matches. Stay in this session for tiny follow-ups, clarifying questions only, or when the user says to stay here / skip subagents. These must not replace this rule or compete like always-on skill packs. Roles: `docs/templates/agent/roles/README.md`. Tool install paths: `docs/templates/agent/tools/README.md`.
+- If this harness has an installed `<name>` agent adapter in its project agents folder, delegate with a self-contained prompt (feature/component name, paths, user’s ask); otherwise follow the **Open** path in this session.
+- **Parent-only** rows never spawn an adapter (including no `docs-bootstrap` adapter — bootstrap installs adapters, so run it in this session).
+- Only delegate when a row above matches (stay in this session for tiny follow-ups, clarifying questions, or when told to skip subagents). Roles: `docs/templates/agent/roles/README.md`. Tool install paths: `docs/templates/agent/tools/README.md`.
 
 **Docs profile** *(read `docs/ADT-settings.yaml` → `docs_profile.mode`; unset = **`prevent`** — Workflow §0.1. This chooses which docs to write. It is not a coding gate.)*:
 | Mode | New map-row files |

@@ -14,7 +14,7 @@ Many harnesses read [`AGENTS.md`](https://agents.md/) (Grok Build, Codex, Cline,
 |--|--|
 | **Source** | Rule body from `docs/templates/agent/Modular_Documentation_Rule.mdc` (**strip** Cursor YAML frontmatter) |
 | **Install to** | Root `AGENTS.md` — section titled `## Documentation workflow` |
-| **Notes** | Append if the file already has content; do not delete unrelated sections. Include the **Optional subagents** orchestration table so parents that only load `AGENTS.md` still know to delegate/spawn. |
+| **Notes** | Append if the file already has content; do not delete unrelated sections. Include the **Route by ask** and **Adapter** sections so parents that only load `AGENTS.md` still know to delegate/spawn. |
 
 ## Optional — Template update check
 
@@ -32,8 +32,8 @@ Only if `optional_rules.template-update-check.status` is `enabled`.
 | | |
 |--|--|
 | **Install** | **None** here |
-| **Runtime** | Orchestration text in the modular rule section tells the parent to look for harness agent folders (`.cursor/agents/`, `.grok/agents/`, `.github/agents/`, …) or fall back to role playbooks |
-| **Adapters** | Install via [`cursor.md`](cursor.md), [`grok-build.md`](grok-build.md), [`claude-code.md`](claude-code.md), or [`github-copilot.md`](github-copilot.md) when those tools are `installed` |
+| **Runtime** | Orchestration text in the modular rule section tells the parent to look for harness agent folders (`.agents/agents/`, `.cursor/agents/`, `.grok/agents/`, `.github/agents/`, …) or fall back to role playbooks |
+| **Adapters** | Install via [`antigravity.md`](antigravity.md), [`cursor.md`](cursor.md), [`grok-build.md`](grok-build.md), [`claude-code.md`](claude-code.md), or [`github-copilot.md`](github-copilot.md) when those tools are `installed` |
 
 ## Skills
 
@@ -44,7 +44,7 @@ Do not paste skill bodies into AGENTS.md.
 | Skill | Path | Use when |
 | --- | --- | --- |
 | adt-bootstrap | `docs/templates/agent/skills/adt-bootstrap/SKILL.md` | Use when the user says bootstrap, init modular docs, or Bootstrap the doc templates. Parent session only. |
-| adt-template-sync | `docs/templates/agent/skills/adt-template-sync/SKILL.md` | Use when the user says update or sync the doc templates, update the doc templates, update ADT, or sync ADT. |
+| adt-template-sync | `docs/templates/agent/skills/adt-template-sync/SKILL.md` | Use when the user says update or sync the doc templates, update the doc templates, update ADT, or sync ADT. If the user is only saying yes to cleaning leftover feature TODOs and is not asking to sync, open `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` at B0.6 Cleanout and stop. Do not open Step A. |
 | adt-template-update-check | `docs/templates/agent/skills/adt-template-update-check/SKILL.md` | Use when the user says check for template updates or check for ADT updates. |
 | adt-rule-install | `docs/templates/agent/skills/adt-rule-install/SKILL.md` | Use when the user says install agent rules, or install Cursor, Claude, or Grok rules. |
 | adt-generate-role-adapters | `docs/templates/agent/skills/adt-generate-role-adapters/SKILL.md` | Use when the user says regenerate role adapters, or sync cursor or grok agents from adapter-src. |

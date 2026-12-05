@@ -81,7 +81,7 @@ Copy `docs/templates/`, then:
 
 > Bootstrap modular docs using `docs/templates/agent/BOOTSTRAP.md`.
 
-Full copy-vs-whole-project notes and layout: [`SETUP.md`](SETUP.md). Optional rules: [`RULE_INSTALL.md`](../agent/RULE_INSTALL.md).
+Procedure: [`skills/adt-bootstrap/SKILL.md`](../agent/skills/adt-bootstrap/SKILL.md). Full copy-vs-whole-project notes and layout: [`SETUP.md`](SETUP.md). Optional rules & skills install: [`skills/adt-rule-install/SKILL.md`](../agent/skills/adt-rule-install/SKILL.md).
 
 ---
 
@@ -89,11 +89,11 @@ Full copy-vs-whole-project notes and layout: [`SETUP.md`](SETUP.md). Optional ru
 
 > Update the doc templates from Agentic Doc Templates and sync our live docs.
 
-Agent overwrites `docs/templates/` ([`TEMPLATE_SYNC_A.md`](../agent/TEMPLATE_SYNC_A.md)), then runs catch-up **from→to** via [`TEMPLATE_SYNC_B.md`](../agent/TEMPLATE_SYNC_B.md) — union Live impact tags across the jump (D18), not the top [`CHANGELOG.md`](../CHANGELOG.md) entry only. The sync summary lists **from→to** and the **unioned** tags that ran. Optional passes that sit in the tag table but were not tagged in this jump are not “skipped instructions.” `auto-all` means execute unioned tagged passes on all stems — not run every catalog row. Procedure and tagged optional passes: [`TEMPLATE_SYNC_B.md`](../agent/TEMPLATE_SYNC_B.md). Entry: [`TEMPLATE_SYNC.md`](../agent/TEMPLATE_SYNC.md) (in the pack since **1.2**; A/B split in **2.6.8**).
+Agent overwrites `docs/templates/` ([`TEMPLATE_SYNC_A.md`](../agent/skills/adt-template-sync/TEMPLATE_SYNC_A.md)), then runs catch-up **from→to** via [`TEMPLATE_SYNC_B.md`](../agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md) — union Live impact tags across the jump (D18), not the top [`CHANGELOG.md`](../CHANGELOG.md) entry only. The sync summary lists **from→to** and the **unioned** tags that ran. Optional passes that sit in the tag table but were not tagged in this jump are not “skipped instructions.” `auto-all` means execute unioned tagged passes on all stems — not run every catalog row. Procedure and tagged optional passes: [`TEMPLATE_SYNC_B.md`](../agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md). Entry: [`skills/adt-template-sync/SKILL.md`](../agent/skills/adt-template-sync/SKILL.md) (in the pack since **1.2**; A/B split in **2.6.8**).
 
 **Before 1.2:** If `docs/templates/agent/TEMPLATE_SYNC.md` is missing, copy/replace `docs/templates/` from the upstream pack once (or ask the agent to), then use the sync ask for later updates.
 
-Version check only: *Check for template updates.* — [`TEMPLATE_UPDATE_CHECK.md`](../agent/TEMPLATE_UPDATE_CHECK.md).
+Version check only: *Check for template updates.* — [`skills/adt-template-update-check/SKILL.md`](../agent/skills/adt-template-update-check/SKILL.md).
 
 ---
 
@@ -122,9 +122,9 @@ Anything only you can close → `docs/Human-TODO.md`: procure, decide/sign-off, 
 | Vague idea | *Interview me using IDEA_CAPTURE_TIPS.md, then draft [Feature]-Understanding.md.* |
 | Chat exports → docs | *Build or update the live docs from `docs/reference/`.* |
 | Design doc | *Convert `docs/reference/[file]` to modular docs; keep original (and any chat export) in reference/.* |
-| Bootstrap | *Bootstrap modular docs using `docs/templates/agent/BOOTSTRAP.md`.* |
-| Install rule | *Follow `docs/templates/agent/RULE_INSTALL.md` for [tool].* |
-| Sync pack | *Update the doc templates from Agentic Doc Templates and sync our live docs.* *(or run the `adt-template-sync` skill)* |
+| Bootstrap | *Bootstrap modular docs.* ([`adt-bootstrap`](../agent/skills/adt-bootstrap/SKILL.md)) |
+| Install rule | *Install the ADT rules for [tool].* ([`adt-rule-install`](../agent/skills/adt-rule-install/SKILL.md)) |
+| Sync pack | *Update the doc templates from Agentic Doc Templates and sync our live docs.* *(or run the [`adt-template-sync`](../agent/skills/adt-template-sync/SKILL.md) skill)* |
 | Sync mode | *Set sync to auto.* / *Set sync to auto-all.* / *Set sync to choose.* *(recorded in `docs/ADT-settings.yaml`)* |
 | Update-check cadence | *Check for template updates every session.* / *Only check every week.* |
 | Optional role — intent | *Draft Understanding for [Feature] from what I said — I’ll review.* (main agent delegates if subagents installed) |

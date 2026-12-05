@@ -1,10 +1,13 @@
-# Human TODO
+# Agentic Doc Templates — Maintainer Human TODO
 
-**Last Updated**: 2026-10-08
+> Maintainer file for **this** repo (not a user app inbox). Bootstrap **Step 1d deletes** this file from whole-repo user copies. Not in the release zip.
+
+**Last Updated**: 2026-12-04
 
 ## Open
 
-- [ ] **Where playtest and decide notes live** (`decide`) 2026-10-08
-  Assignee: human
-  Owner: docs/templates/agent/workflow/human-todo.md
-  Human-TODO playtest and decide rows used to point at a feature *-TODO.md for notes, but the playbook (workflow/human-todo.md, D35) no longer creates those files. Should the feel note and decision live on the Human-TODO row itself, on the spec, or somewhere else?
+*(none)*
+
+## Done
+
+- [x] **Where playtest and decide notes live** (`decide`) - 2026-12-04 - Resolved (D40): `playtest` removed; `decide` picks live on the spec Decisions table (`docs/templates/agent/workflow/human-todo.md`)

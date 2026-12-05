@@ -22,7 +22,7 @@
         "patterns": [
           "Same editing core",
           "one continuous manuscript",
-          "workflow/understanding.md",
+          "skills/adt-understanding/SKILL.md",
           "help/SCAFFOLDS.md"
         ]
       },
@@ -80,15 +80,33 @@
       },
       {
         "file": "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md",
-        "patterns": ["2.7.27 Instruction-footer strip", "help/SCAFFOLDS.md", "do **not** relocate into the spec", "including stems with no Understanding", "not gated on reshape"]
+        "patterns": [
+          "2.7.27 Instruction-footer strip",
+          "help/SCAFFOLDS.md",
+          "do **not** relocate into the spec",
+          "including stems with no Understanding",
+          "not gated on reshape"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/roles/adapter-src/bodies/docs-template-sync.md",
+        "patterns": [
+          "Do not create or edit `*-TODO.md`",
+          "from disk, **not** any pre-overwrite copy"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_A.md",
+        "patterns": [
+          "Open **`docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md`** from disk — the freshly overwritten pack copy.",
+          "Do **not** open a sibling `TEMPLATE_SYNC_B.md` inside `.agents/skills/`, `.cursor/skills/`"
+        ]
       },
       {
         "file": "docs/templates/agent/skills/adt-template-sync/SKILL.md",
         "patterns": [
-          "instruction-footer strip",
-          "including stems with no Understanding",
-          "even if reshape is declined",
-          "did not create or edit `*-TODO.md`"
+          "A tells you when to open `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` from disk",
+          "never open any copy of `TEMPLATE_SYNC_B.md` under `.agents/skills/`, `.cursor/skills/`"
         ]
       },
       {

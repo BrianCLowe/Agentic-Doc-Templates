@@ -138,7 +138,7 @@ SCAFFOLD_CHECKS = (
     {
         "path": "docs/templates/Feature_Understanding_Template.md",
         "sermons": UNDERSTANDING_SERMONS,
-        "must": ("workflow/understanding.md", "help/SCAFFOLDS.md"),
+        "must": ("skills/adt-understanding/SKILL.md", "help/SCAFFOLDS.md"),
         "label": "Understanding",
     },
     {
@@ -152,7 +152,11 @@ SCAFFOLD_CHECKS = (
             "Do not thin Architecture",
             "## Instructions for AI Agents",
         ),
-        "must": ("workflow/understanding.md", "help/SCAFFOLDS.md"),
+        "must": (
+            "skills/adt-doc-graduate/SKILL.md",
+            "skills/adt-understanding/SKILL.md",
+            "help/SCAFFOLDS.md",
+        ),
         "label": "Spec",
     },
     {
@@ -201,7 +205,7 @@ SCAFFOLD_CHECKS = (
             "How-it-should-work",
             "Core Behavior",
         ),
-        "must": ("workflow/product-vision.md", "End-state picture"),
+        "must": ("skills/adt-product-vision/SKILL.md", "End-state picture"),
         "label": "Product-Vision",
     },
     {
@@ -328,6 +332,89 @@ def check_modular_rule_twins() -> list[str]:
     return []
 
 
+def check_update_check_rule_twins() -> list[str]:
+    """Cursor .mdc and Copilot .instructions.md update-check rules share one body after frontmatter."""
+    mdc = ROOT / "docs/templates/agent/Template_Update_Check_Rule.mdc"
+    ins = ROOT / "docs/templates/agent/Template_Update_Check_Rule.instructions.md"
+    if _rule_body(mdc) != _rule_body(ins):
+        return [
+            "Template_Update_Check_Rule.mdc and .instructions.md bodies differ after frontmatter — edit both (one instruction)"
+        ]
+    return []
+
+
+def check_skill_paths() -> list[str]:
+    """Skill files copied into .<tool>/skills/<name>/ must not use /docs/ or relative markdown links."""
+    errors: list[str] = []
+    skills_root = ROOT / "docs/templates/agent/skills"
+    if not skills_root.is_dir():
+        return ["missing docs/templates/agent/skills/"]
+    link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+    for path in sorted(skills_root.rglob("*.md")):
+        if path.parent == skills_root:
+            continue  # exclude skills/README.md
+        rel = path.relative_to(ROOT)
+        text = path.read_text(encoding="utf-8")
+        for m in link_re.finditer(text):
+            raw_href = m.group(1).strip()
+            href = raw_href.split()[0] if raw_href else ""
+            if href.startswith(("#", "http://", "https://")):
+                continue
+            if href.startswith("/docs/"):
+                errors.append(
+                    f"{rel}: root-leading markdown link ({href}) — use repo-relative backticked path instead"
+                )
+            else:
+                errors.append(
+                    f"{rel}: relative markdown link ({href}) — breaks when copied into .<tool>/skills/; use repo-relative backticked path"
+                )
+    sync_a = skills_root / "adt-template-sync" / "TEMPLATE_SYNC_A.md"
+    if not sync_a.exists():
+        errors.append("missing docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_A.md")
+    else:
+        text_a = sync_a.read_text(encoding="utf-8")
+        target_b = "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md"
+        if target_b not in text_a:
+            errors.append(
+                f"TEMPLATE_SYNC_A.md must point explicitly at {target_b!r} from disk"
+            )
+        if "(TEMPLATE_SYNC_B.md)" in text_a:
+            errors.append(
+                "TEMPLATE_SYNC_A.md must not use a relative (TEMPLATE_SYNC_B.md) link"
+            )
+    return errors
+
+
+def check_no_orphan_eval_dirs() -> list[str]:
+    """Every subdirectory under eval/fixtures/ and eval/fail-snapshots/ must be referenced by a case."""
+    errors: list[str] = []
+    ref_fixtures: set[Path] = set()
+    ref_snapshots: set[Path] = set()
+    for cid in list_cases():
+        case = load_case(cid)
+        if case.get("fixture"):
+            ref_fixtures.add((EVAL / case["fixture"]).resolve())
+        if case.get("fail_snapshot"):
+            ref_snapshots.add((EVAL / case["fail_snapshot"]).resolve())
+
+    fixtures_dir = EVAL / "fixtures"
+    if fixtures_dir.is_dir():
+        for sub in sorted(p for p in fixtures_dir.iterdir() if p.is_dir()):
+            if sub.resolve() not in ref_fixtures:
+                errors.append(
+                    f"orphaned fixture directory (no eval/cases/*.json references it): {sub.relative_to(ROOT)}"
+                )
+
+    snapshots_dir = EVAL / "fail-snapshots"
+    if snapshots_dir.is_dir():
+        for sub in sorted(p for p in snapshots_dir.iterdir() if p.is_dir()):
+            if sub.resolve() not in ref_snapshots:
+                errors.append(
+                    f"orphaned fail-snapshot directory (no eval/cases/*.json references it): {sub.relative_to(ROOT)}"
+                )
+    return errors
+
+
 def check_fail_snapshot(case: dict) -> list[str]:
     rel = case.get("fail_snapshot")
     if not rel:
@@ -422,6 +509,12 @@ def run_integrity() -> int:
     errors.extend(check_pack_decisions())
     print("== modular rule twins ==")
     errors.extend(check_modular_rule_twins())
+    print("== update-check rule twins ==")
+    errors.extend(check_update_check_rule_twins())
+    print("== skill paths ==")
+    errors.extend(check_skill_paths())
+    print("== orphan eval dirs ==")
+    errors.extend(check_no_orphan_eval_dirs())
     print("== cases ==")
     ids = list_cases()
     if not ids:
@@ -445,7 +538,7 @@ def run_integrity() -> int:
         return 1
     print(
         f"\nPASS — {len(ids)} cases, adapters clean, de-confirm SoT unique, "
-        f"VERSION unique, skeleton + DECISIONS.md ok"
+        f"VERSION unique, rule twins + skill paths + orphan check + skeleton + DECISIONS.md ok"
     )
     return 0
 

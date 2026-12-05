@@ -55,7 +55,7 @@
       {
         "file": "docs/templates/agent/skills/adt-understanding/SKILL.md",
         "must_contain": [
-          "workflow/understanding.md",
+          "Modular_Docs_Workflow.md",
           "real forks only",
           "clearly set as the target",
           "clean-out",
@@ -70,7 +70,7 @@
         "file": "docs/templates/Feature_Understanding_Template.md",
         "must_contain": [
           "real forks only",
-          "workflow/understanding.md"
+          "skills/adt-understanding/SKILL.md"
         ],
         "must_not_contain": [
           "Empty Assumptions is success"

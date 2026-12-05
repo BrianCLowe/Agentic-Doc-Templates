@@ -32,13 +32,12 @@ docs_profile:
 
 # standing: — omit this entire key unless the user has actually overridden an
 # ADT documentation or sync playbook and no first-class key fits (docs_profile,
-# sync.mode, optionals). Missing / empty is the correct default. Do not invent
-# Write-in (not a quiz, not an eighth mode): a docs/sync override with no key is one bullet.
-# bullets. Do not copy an empty standing block into live ADT-settings.yaml
-# "to have something." Not a notes pad — prompt style, other-product API,
-# Tool commands do not belong here
-# (use the key / Tooling.md / spec Decisions). TEMPLATE_SYNC never overwrites
-# a live standing block if one exists.
+# sync.mode, optionals). Missing / empty is the correct default.
+# Do not invent bullets. Do not copy an empty standing block into live
+# ADT-settings.yaml "to have something." Not a notes pad — prompt style,
+# other-product API notes, and tool commands do not belong here (use the
+# first-class key / Tooling.md / spec Decisions). TEMPLATE_SYNC never
+# overwrites a live standing block if one exists.
 # LOOKOUT (Workflow §0.2): create standing.instructions only in that override
 # case, then say you saved it. This-turn user instructions always win.
 
@@ -64,6 +63,11 @@ tools:
     status: declined
     recorded: 2026-06-12
     note: User installs manually on work machine
+
+  # antigravity:
+  #   status: installed
+  #   recorded: 2026-12-04
+  #   path: .agents/rules/modular-documentation.md
 
   # claude-code:
   #   status: installed
@@ -101,6 +105,7 @@ optional_rules:
     status: enabled
     recorded: 2026-07-18
     # paths:
+    #   antigravity: .agents/agents/
     #   cursor: .cursor/agents/
     #   grok-build: .grok/agents/
     #   github-copilot: .github/agents/

@@ -1,0 +1,66 @@
+# Tool install — Google Antigravity
+
+> **Status key:** `antigravity`  
+> Open only when installing or refreshing Google Antigravity (App, IDE, CLI, or extensions) for this project.  
+> Docs: [Rules](https://antigravity.google/docs/rules/) · [Skills](https://antigravity.google/docs/migration/workflows-to-skills/) · [Custom subagents](https://antigravity.google/docs/subagents/)
+
+## Modular rule
+
+| | |
+|--|--|
+| **Source** | Rule body from `docs/templates/agent/Modular_Documentation_Rule.mdc` (**strip** Cursor `alwaysApply: true` YAML frontmatter) |
+| **Install to** | `.agents/rules/modular-documentation.md` *(preferred)* **or** root `AGENTS.md` section `## Documentation workflow` |
+| **Frontmatter** *(required for `.agents/rules/*.md`)* | Add YAML frontmatter with `trigger: always_on` and `description:` (see below). Plain `AGENTS.md` / `GEMINI.md` needs no frontmatter and is always on. |
+| **Notes** | `.agents/rules/` is flat (immediate `*.md` children only). Missing frontmatter or an unrecognized `trigger:` value causes Antigravity to silently discard the rule. If `agents-md` already installed `## Documentation workflow` in `AGENTS.md`, do not duplicate it. |
+
+Required frontmatter for `.agents/rules/modular-documentation.md`:
+
+```yaml
+---
+trigger: always_on
+description: Lean modular documentation workflow — read Master_Index first, follow Modular_Docs_Workflow for procedure
+---
+```
+
+## Optional — Template update check
+
+Only if `optional_rules.template-update-check.status` is `enabled` in `docs/ADT-settings.yaml`. Requires an `upstream:` block in that file. A session check with no interval does not write it.
+
+| | |
+|--|--|
+| **Source** | Rule body from `docs/templates/agent/Template_Update_Check_Rule.mdc` (strip Cursor frontmatter) |
+| **Install to** | `.agents/rules/template-update-check.md` with `trigger: always_on` + `description:` frontmatter, or section `## Template update check` in `AGENTS.md` |
+
+## Optional — Doc roles
+
+Only if `optional_rules.doc-roles.status` is `enabled`. Antigravity workspace custom subagents live under `.agents/agents/`.
+
+| | |
+|--|--|
+| **Adapter source** | `docs/templates/agent/roles/cursor/*.md` (`understanding-author.md`, `doc-graduate.md`, `docs-template-sync.md`) |
+| **Install to** | `.agents/agents/` (same filenames) |
+| **Frontmatter transform** | Keep `name`, `description`, and `model: inherit`, and add `subagent: true` and `mainAgent: false` so the roles act only as delegated subagents and do not clutter `/agents` primary selection. Omit `tools:` (do not guess tool names). |
+| **Parent delegates** | If `.agents/agents/<name>.md` exists → delegate via `invoke_subagent` with a self-contained prompt; else follow the matching skill in-session |
+
+**Do not** install a `docs-bootstrap` adapter — bootstrap runs in the **parent** session (`docs/templates/agent/skills/adt-bootstrap/SKILL.md`).
+
+## Skills
+
+Copy each pack skill folder `docs/templates/agent/skills/<name>/` (every `adt-*` folder named in `docs/templates/agent/skills/README.md`, with all its files) to `.agents/skills/<name>/` byte-identical. Refresh replaces pack-owned folders only; leave every other folder under `.agents/skills/` alone. Antigravity loads skills automatically on task match and exposes them as `/<name>` slash commands (for example `/adt-template-sync`). Do not put doc-role adapters there, and do not install into deprecated `.agents/workflows/`.
+
+## Verify
+
+- `.agents/rules/modular-documentation.md` exists with `trigger: always_on` frontmatter (or `AGENTS.md` has `## Documentation workflow`)
+- All 9 `adt-*` folders under `.agents/skills/`, each with `SKILL.md`
+- If doc-roles enabled: three files under `.agents/agents/` (`understanding-author.md`, `doc-graduate.md`, `docs-template-sync.md`) with `subagent: true` and `mainAgent: false`; no `docs-bootstrap` adapter
+
+## For humans
+
+Inspect loaded workspace rules and skills in the Antigravity App under **Customizations → Installed** (or in the CLI via `/agents`). Cross-tool baseline: consider [`agents-md.md`](agents-md.md).
+
+## Do not
+
+- Leave Cursor `alwaysApply: true` frontmatter in `.agents/rules/*.md` (Antigravity ignores files without `trigger:`)
+- Install pack skills into deprecated `.agents/workflows/`
+- Paste full skill or role bodies into always-on `AGENTS.md` / `GEMINI.md`
+- Copy Grok-only frontmatter from `roles/grok/` into `.agents/agents/`

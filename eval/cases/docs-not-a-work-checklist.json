@@ -17,11 +17,15 @@
       },
       {
         "file": "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md",
-        "patterns": ["B0.5 - Remove orchestrator key", "remove that key"]
+        "patterns": [
+          "B0.5 - Remove orchestrator key",
+          "remove that key",
+          "Leave existing feature `*-TODO.md` files alone"
+        ]
       },
       {
-        "file": "docs/templates/agent/skills/adt-template-sync/SKILL.md",
-        "patterns": ["did not create or edit `*-TODO.md`"]
+        "file": "docs/templates/agent/roles/adapter-src/bodies/docs-template-sync.md",
+        "patterns": ["Do not create or edit `*-TODO.md`"]
       },
       {
         "file": "DECISIONS.md",

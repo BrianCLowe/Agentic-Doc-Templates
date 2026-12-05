@@ -20,7 +20,7 @@ Record the chosen workspace path under `tools.openclaw.path` / `note` in `docs/A
 |--|--|
 | **Source** | Rule body from `docs/templates/agent/Modular_Documentation_Rule.mdc` (**strip** Cursor YAML frontmatter) |
 | **Install to** | Workspace `AGENTS.md` — section titled `## Documentation workflow` |
-| **Notes** | OpenClaw injects workspace `AGENTS.md` every session. **Append/merge** — never wipe SOUL/USER/IDENTITY content or the user’s existing operating rules. Include the **Optional subagents** orchestration table. Keep the section lean (bootstrap files have size limits). |
+| **Notes** | OpenClaw injects workspace `AGENTS.md` every session. **Append/merge** — never wipe SOUL/USER/IDENTITY content or the user’s existing operating rules. Include the **Route by ask** / **Adapter** section. Keep the section lean (bootstrap files have size limits). |
 
 If the project also uses status key `agents-md` for the same `AGENTS.md`, do **not** duplicate the section — one `## Documentation workflow` is enough; mark both tools `installed` with a shared path note if useful.
 
@@ -44,9 +44,11 @@ OpenClaw has **no** pack-supported `.openclaw/agents/` (or `.cursor/agents/`) in
 | **Install** | **None** for adapter files |
 | **Runtime** | Parent follows `docs/templates/agent/roles/<role>.md` in-session when the modular rule’s ask matches (same fallback as tools with no agents folder) |
 | **On enable** | Record `optional_rules.doc-roles: enabled`; playbooks already on disk after pack sync |
-| **Also using Cursor / Grok / Claude / Copilot?** | Install adapters via those tool files when those tools are `installed` |
+| **Also using Antigravity / Cursor / Grok / Claude / Copilot?** | Install adapters via those tool files when those tools are `installed` |
 
-No skills loader. Route skill asks through the AGENTS.md skills table ([`agents-md.md`](agents-md.md)) or open `docs/templates/agent/skills/<name>/SKILL.md` directly.
+## Skills
+
+OpenClaw has no pack-supported skills loader for `adt-*` skill folders. Install the `## Skills` table from [`agents-md.md`](agents-md.md) into the chosen workspace `AGENTS.md` (create the section if missing, add or refresh the 9 pack rows matched by the Skill column, and preserve every existing non-pack row and line). Do not paste skill bodies into `AGENTS.md`. If `agents-md` already installed `## Skills` into the same `AGENTS.md`, do not duplicate it.
 
 ## Conflicts / naming traps
 
@@ -59,6 +61,7 @@ No skills loader. Route skill asks through the AGENTS.md skills table ([`agents-
 ## Verify
 
 - Chosen workspace `AGENTS.md` contains `## Documentation workflow`
+- Chosen workspace `AGENTS.md` has `## Skills` with all 9 pack skill rows, and every non-pack row that was there before is still there
 - If workspace is the project root: `docs/Master_Index.md` is reachable as a relative path
 - If workspace is `~/.openclaw/workspace`: user confirmed they understand path/cwd limits
 - Status yaml records `openclaw` with `path` = that `AGENTS.md`

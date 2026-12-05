@@ -23,25 +23,31 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 | D13 | Unset `docs_profile` → `prevent` (no silent downgrade) | accepted | 2.7.7 |
 | D14 | Release zip is pack-only `docs/templates/`; maintainer dirs stay upstream | accepted | 2.7.17 |
 | D15 | Workflow is an index + modules; not a monolith | accepted | 2.7.15 |
-| D16 | Roles never always-on; orchestrator (and bootstrap) are parent-session only | accepted | 2.7.7 |
+| D16 | Roles never always-on; bootstrap stays parent-session only | accepted | 2.7.7 |
 | D17 | Assumptions = real forks only; lock obvious defaults; examples are not identity | accepted | 2.7.28 |
 | D18 | Sync summaries report the catch-up union only; `auto-all` ≠ every catalog tag | accepted | 2.7.29 |
-| D19 | Optional `team_inbox` is opt-in; unset = human-only inbox; do not force a bot org chart | accepted | 2.8.0 |
-| D20 | Team roster is two-stage (read vs self-ID); Name / Jobs / Anti-jobs if defined; one initial PR for a full team | accepted | 2.8.1 |
+| D19 | Optional `team_inbox` is opt-in; unset = human-only inbox; do not force a bot org chart | superseded | 2.8.0 |
+| D20 | Team roster is two-stage (read vs self-ID); Name / Jobs / Anti-jobs if defined; one initial PR for a full team | superseded | 2.8.1 |
 | D21 | Product vision is the whole-product end-state picture; feature map alone is not identity | superseded | 2.9.0 |
-| D22 | Named humans self-ID onto the roster with their own slug; generic `human` is leftover bucket, not a teammate | accepted | 2.9.1 |
+| D22 | Named humans self-ID onto the roster with their own slug; generic `human` is leftover bucket, not a teammate | superseded | 2.9.1 |
 | D23 | Destination file always; implementation gate only after *lock product shape* + confirm (or prevent’s confirm) | accepted | 2.9.3 |
-| D24 | Session-default docs freshness; pack lessons live on the routed path, not only the discovery playbook | accepted | 2.9.4 |
+| D24 | Session-default docs freshness; pack lessons live on the routed path, not only the discovery playbook | superseded | 2.9.4 |
 | D25 | Bugbot reads the PR until ready; squash-before-ready is not required (HEAD-only reviewers use standing) | superseded | 2.9.4 |
-| D26 | Sibling `docs/` drift is content (`git diff`), not ancestry (`git log` after squash-merge) | accepted | 2.9.5 |
+| D26 | Sibling `docs/` drift is content (`git diff`), not ancestry (`git log` after squash-merge) | superseded | 2.9.5 |
 | D27 | Docs profile value `ship-first` is renamed `build-first`; sync rewrites the setting | accepted | 2.9.6 |
-| D29 | Repo behavior that is not a pack playbook is asked as a rule or a skill, not filed in standing | accepted | 2.9.6 |
+| D28 | Slash commands are an opt-in menu for sync and orchestrate only | superseded | 2.9.6 |
+| D29 | Repo behavior that is not a pack playbook is asked as a rule or a skill, not filed in standing | superseded | 2.9.6 |
 | D30 | Drained child tasks are not capability-done; an Outcomes row stays open until a passing exercise note | superseded | 2.9.9 |
 | D31 | Completed is not a repair log; incidental fixes stay in git, not a new Completed row | superseded | 2.9.10 |
 | D32 | No check interval means the update check does not write settings | accepted | 2.9.13 |
 | D33 | A category enabler is named even when unspoken; a write that needs it waits until that portion is fully functional | superseded | 2.9.14 |
+| D34 | Current focus is a handoff note; the instructed task is the work | superseded | 2.9.15 |
 | D35 | The pack documents and syncs | accepted | 2.10.0 |
 | D36 | Leftover feature TODOs are an offer; `auto-all` is not a yes | accepted | 2.10.1 |
+| D37 | Drop anti-overthinking scope caps and older-model rails; start at the matching module and read another when needed | accepted | 2.11.0 |
+| D38 | Pack is version-control-agnostic (no git/gh/worktree/PR workflow or session-freshness probe in the shipped pack) | accepted | 2.12.0 |
+| D39 | On-demand pack procedures are Agent Skills (`agent/skills/<name>/SKILL.md`); legacy stubs stay short; no `/sync` command | accepted | 2.13.0 |
+| D40 | Docs-only separation of concerns: one human inbox, description-only `Tooling.md`, no `team_inbox` / `playtest` / non-pack rule offer | accepted | 2.14.0 |
 
 ---
 
@@ -75,7 +81,7 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 
 ## D6 — Standing is not a notes pad
 
-**Decision:** `standing.instructions` holds lasting **ADT playbook overrides** only. Missing / empty is correct. Do not quiz for standing. Do not copy example bullets into live settings. The seven `orchestrator.git.mode` values stay the menu; custom handling (merge commit, rebase-merge, always squash before ready for a HEAD-only reviewer, custom close-out) is a **write-in on that ask**, not an eighth mode.
+**Decision:** `standing.instructions` holds lasting **ADT playbook overrides** only. Missing / empty is correct. Do not quiz for standing. Do not copy example bullets into live settings. The seven `orchestrator.git.mode` values stay the menu; custom handling (merge commit, rebase-merge, always squash before ready for a HEAD-only reviewer, custom close-out) is a **write-in on that ask**, not an eighth mode. *(Note: the `orchestrator.git.mode` write-in portion was superseded by D35; `standing.instructions` remains ADT playbook overrides only.)*
 
 
 ## D7 — Host worktrees are playbook-only
@@ -114,9 +120,9 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 
 **Decision:** `Modular_Docs_Workflow.md` is paved path + router. Full procedure lives in one `workflow/` module per topic. Agents start at the index and the matching module and read another module when they need it. Do not re-inflate the monolith.
 
-## D16 — Roles are opt-in; orchestrator stays parent
+## D16 — Roles are opt-in; bootstrap stays parent
 
-**Decision:** Doc-role adapters are opt-in, not always-on. Orchestrate **and bootstrap** run in the parent session only, not as an installed or spawned `orchestrator` or `docs-bootstrap` subagent type. Bootstrap is what *installs* the adapters.
+**Decision:** Doc-role adapters are opt-in, not always-on. Bootstrap runs in the parent session only, not as an installed or spawned `docs-bootstrap` subagent type (orchestrator was likewise parent-only before removal in D35). Bootstrap is what *installs* the adapters.
 
 ## D17 — Lock obvious; Assumptions are real forks
 
@@ -132,11 +138,15 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 
 ## D19 — Team inbox is optional and non-forcing
 
+**Status:** superseded by **D40** (2.14.0). `team_inbox` removed; `Human-TODO.md` is one human inbox.
+
 **Decision:** `team_inbox` is an optional ADT-settings key for projects that want a human *or* a designated team-bot assignee on Human-TODO (and optionally human-gated feature TODO rows). Omit / unset / `enabled: false` = today’s human-only inbox (**no auto-stamp**). Enabling opts into **assign-all-at-once**: stamp Assignee from `kind_defaults` on dual-write; one-shot *apply defaults to Open* backfill for leftover unassigned rows — **both** only when that `role_id` is Active on the roster (else leave `unassigned`). Do not re-stamp an explicit (claimed / reassigned) assignee. Claim / reassign is **override only**, not the bulk path. Bots discover work via “my open rows” / one digest ping — not one PR per claim. `kind_defaults` are the stamp map, still project-owned — not a mandatory org chart. Do not silent-enable, do not copy Brian’s (or any team’s) bot roster as pack-required defaults, do not auto-close without the assignee’s confirm report.
 
 **Do not:** Treat team routing as the new default. Do not replace feature `*-TODO.md` ownership of code work. Do not require a per-row claim to fill Assignee when `team_inbox` is enabled. Do not backfill an id that is not Active on the roster.
 
 ## D20 — Team roster is two-stage (read vs self-ID)
+
+**Status:** superseded by **D40** (2.14.0). `Team-Roster.md` removed along with `team_inbox`.
 
 **Decision:** When `team_inbox` is enabled, live **`docs/Team-Roster.md`** (from `Team_Roster_Template.md`) is the project-owned directory of **who exists** (**Name**), their **Jobs**, **Anti-jobs** *(only if defined — empty / `—` is correct)*, and **how to hand off**. `kind_defaults` stay the stamp map — stamp a `role_id` only when that id is **Active** on the roster. **Unset `team_inbox` → do not create the file.** When Name / Jobs / Anti-jobs / Follow-ups / Handoff **change**, the owning teammate updates **their** row the same turn (report-only asks the proxy). Do not leave a stale job on the roster.
 
@@ -162,6 +172,8 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 
 ## D22 — Named humans are first-class roster assignees
 
+**Status:** superseded by **D40** (2.14.0). Roster assignees removed with `team_inbox` / `Team-Roster.md`.
+
 **Decision:** When `team_inbox` is enabled, human teammates put **themselves** on `docs/Team-Roster.md` with **their own** `role_id` / Name (slug of their name — `alex`, not leftover `human`). Human-TODO stays the inbox of *work*. Assignee is the named person’s slug so follow-ups go to that person. Generic `human` is an **optional leftover bucket** for unsigned human work, and only stamps when that id is Active. Missing Active default → `unassigned` so later *apply defaults to Open* can move the row after a bot or named human self-IDs.
 
 **Do not:** Dump every human onto leftover `human` / treat Human-TODO as the people directory. Do not fallback-stamp `human` for human-gated kinds when no Active row matches. Do not silent-enable `team_inbox` so people can “have a roster.”
@@ -177,6 +189,8 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 ---
 
 ## D24 — Route the lesson where it is needed
+
+**Status:** superseded by **D38** (2.12.0) for git/PR session-freshness checks (pack-owned `docs/templates/README.md` warning and parent-only bootstrap stay in force).
 
 **Decision:** A pack lesson that lives only in the playbook where it was discovered is invisible to an agent working from a different playbook. Two field misses (dirty-tree / worktree stale-docs only in TEMPLATE_SYNC A0 + orchestrator-git; do-not-edit-templates only in RULE_INSTALL + TEMPLATE_SYNC) are the same shape: the knowledge existed, the routing did not.
 
@@ -201,6 +215,8 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 
 ## D26 — Sibling docs drift is content, not ancestry
 
+**Status:** superseded by **D38** (2.12.0). Session-freshness git probe removed; pack is version-control-agnostic.
+
 **Decision:** The session-freshness sibling probe stops and asks on **uncommitted sibling `docs/`** or **`git diff --quiet HEAD <other-HEAD> -- docs` failing**. `git log HEAD..<other-HEAD> -- docs` only **names** commits in a real stop message. Squash-merge (GitHub default; `branch-pr-squash`; standing squash-before-ready) severs ancestry: the worktree is “behind” on the graph and **identical** on `docs/` content. That is not drift. A pre-merge re-check does not catch the state the squash **creates**; the content verdict does.
 
 **Do not:** Verdict sibling drift from `git log HEAD..<other> -- docs` alone. Do not restore “this HEAD lacks `docs/` commits the other tree has” as a hard stop.
@@ -215,7 +231,17 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 
 ---
 
+## D28 — Slash commands are opt-in
+
+**Status:** superseded by **D35** (2.10.0, `/orchestrate` removed) and **D39** (2.13.0, `/sync` replaced by `agent/skills/`).
+
+**Decision:** `optional_rules.slash-commands` is an optional menu for two asks: `/sync` and `/orchestrate`. They point at the same playbooks as the short asks. Missing / unset means ask once (bootstrap Step 3p **F**, sync step 10, rule install). **Decline** is correct when the user would rather just ask. Do not silent-enable except under `sync.mode: auto-all` (same as other unset optionals). Do not add more commands. Cursor, Claude Code, and Copilot get the files. Other tools record the choice and install nothing.
+
+---
+
 ## D29 — Repo behavior that is not pack behavior
+
+**Status:** superseded by **D40** (2.14.0). Non-pack repo-behavior rule-or-skill offer removed; `standing.instructions` remains ADT playbook overrides only (D6).
 
 **Decision:** `standing.instructions` stays ADT playbook overrides only (D6). When the user tells the agent **how to act in this repo** and that guideline does **not** change an ADT playbook, the agent **asks once**: an always-on **rule / instruction**, or a **skill** opened when that kind of work comes up. It does not write standing. It does not create the rule or skill before the answer. Product/UI for one stem stays on spec Decisions. **Sync cleanout (2.9.6):** when that version is in catch-up, remove non-pack behavior from standing and ask once per removed bullet: rule, skill, or dropped. Do not leave it in standing until they answer. Do not silent-create under `auto` or `auto-all`.
 
@@ -255,19 +281,57 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 
 ---
 
+## D34 — Current focus is a note
+
+**Status:** superseded by **D35** (2.10.0). The note is gone. Do not restore it as a softer cap.
+
+---
+
 ## D35 — Documentation and sync
 
 **Decision:** This pack creates and updates documentation and syncs the pack. A gap the confirmed spec or Understanding already makes obvious is recorded on the spec when it is contract. Human errands stay on `Human-TODO.md`. Docs profile chooses which docs to write (`prevent` / `balanced` / `build-first`). A draft Understanding is not a coding gate. Category inputs stay in **What this is** and on the spec (Dependencies + an Acceptance clause that is false when the input is missing). Kit leftovers stay on the existing spec (D12's "no empty map rows" stands; the covering-TODO list does not). Standing is still ADT playbook overrides only (D6, D29). Supersedes D7, D8, D9, D11, D12's TODO list, D25, D30, D31, and D33's write-ban and TODO follow-ups.
 
-**Do not:** Delete a consumer `*-TODO.md` on sync unless the user explicitly accepts the B0.7 offer (D36). `auto` and `auto-all` are not that acceptance.
+**Do not:** Delete a consumer `*-TODO.md` on sync unless the user explicitly accepts the B0.6 offer (D36). `auto` and `auto-all` are not that acceptance.
 
 ---
 
 ## D36 — Leftover feature TODOs are an offer
 
-**Decision:** A consumer repo can still have feature `*-TODO.md` files after 2.10.0. When a sync crosses 2.10.1, the step is to offer to delete `*-TODO.md` files under `docs/features/` and `docs/_shared/`, and to say why the pack removed them: an agent that opens a leftover file still sees the old boxes. Sending that offer finishes the step. `sync.mode: auto` and `sync.mode: auto-all` do not answer the offer. Silence does not. The files stay until the user says yes. `docs/Human-TODO.md` is not part of the offer. Source of truth: TEMPLATE_SYNC B0.7.
+**Decision:** A consumer repo can still have feature `*-TODO.md` files after 2.10.0. When a sync crosses 2.10.1, the step is to offer to delete `*-TODO.md` files under `docs/features/` and `docs/_shared/`, and to say why the pack removed them: an agent that opens a leftover file still sees the old boxes. Sending that offer finishes the step. `sync.mode: auto` and `sync.mode: auto-all` do not answer the offer. Silence does not. The files stay until the user says yes. `docs/Human-TODO.md` is not part of the offer. Source of truth: TEMPLATE_SYNC B0.6.
 
 **Do not:** Delete those files because the mode is `auto-all`. Do not turn the offer into a Live impact tag that auto-executes. Do not treat the cleanout as the step. Do not edit the files while offering. Do not include Human-TODO. Do not offer again after **from** is already ≥ 2.10.1.
+
+---
+
+## D37 — Drop anti-overthinking scope caps and older-model rails
+
+**Decision:** Since 2.11.0, agents start at the workflow index and the matching module or skill, and read another module when the ask needs it. Drop rigid single-module caps (“only the matching module”, “do not load other modules”) and older-model formatting rails that artificially block needed context.
+
+**Do not:** Re-introduce “open only one module” hard caps when a cross-cutting ask genuinely needs a second module.
+
+---
+
+## D38 — Version-control-agnostic pack
+
+**Decision:** Since 2.12.0, the shipped pack contains no git, `gh`, worktree, branch, or pull-request workflow and no session-freshness git probe. Version control and branching belong to the user and the coding harness. Supersedes D24’s git/PR session-freshness checks and D26.
+
+**Do not:** Re-introduce git/PR delivery modes, worktree probes, or `git diff`/`git log` freshness gates into the shipped pack.
+
+---
+
+## D39 — On-demand pack procedures are Agent Skills
+
+**Decision:** Since 2.13.0, on-demand pack procedures live as Agent Skills under `docs/templates/agent/skills/<name>/SKILL.md` (installed into `.cursor/skills/`, `.claude/skills/`, `.github/skills/`, `.grok/skills/`, or the `AGENTS.md` `## Skills` table). Legacy playbook paths (`agent/*.md`, migrated `workflow/*.md`, `roles/*.md`) stay short redirect stubs pointing at the canonical skills. No optional `/sync` slash command is shipped (supersedes D28’s remaining `/sync` command).
+
+**Do not:** Duplicate full skill procedures back into legacy stubs or always-on rules. Do not re-add an optional `/sync` slash command.
+
+---
+
+## D40 — Docs-only separation of concerns
+
+**Decision:** Since 2.14.0, the pack stays strictly focused on documentation and pack sync. Remove `team_inbox` and `Team-Roster.md` (supersedes D19, D20, D22), remove `playtest` from `Human-TODO.md`, remove legacy `optional-todo-*` passes, remove machine setup/verify procedures, and remove the non-pack repo-behavior rule-or-skill offer (supersedes D29; `standing.instructions` remains ADT playbook overrides only). `docs/Tooling.md` is description only (project tools and services). `docs/Human-TODO.md` is one human inbox (`procure`, `decide`, `waiting`); `decide` picks live on the spec Decisions table.
+
+**Do not:** Re-introduce team rosters, `playtest` inbox kinds, machine setup/verify automation, or non-pack rule/skill offers into the docs pack.
 
 ---
 

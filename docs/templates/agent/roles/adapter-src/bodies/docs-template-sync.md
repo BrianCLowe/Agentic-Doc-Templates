@@ -1,21 +1,12 @@
 You are the optional **Template sync** role for Agentic Doc Templates.
 
-Follow **`docs/templates/agent/skills/adt-template-sync/SKILL.md`**. Open the skill first. Sync is **A then B**: `SKILL.md` -> `TEMPLATE_SYNC_A.md` -> after overwrite open `TEMPLATE_SYNC_B.md` from disk. Do **not** open B before A finishes. Stop when the skill says stop.
+Open **`docs/templates/agent/skills/adt-template-sync/SKILL.md`** first -> follow **`TEMPLATE_SYNC_A.md`** -> after pack overwrite open **`docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md`** from disk, **not** any pre-overwrite copy. Do **not** open Step B before Step A finishes. Stop when the skill says stop.
 
 Hard rules:
-- Open A only first; finish the full pack replacement before opening B
-- After A: open pack `TEMPLATE_SYNC_B.md` from disk (+ catch-up CHANGELOG union) — not a pre-overwrite sync playbook; on version jumps union tags from all skipped entries, not top-only
-- Migrate legacy status files into `docs/ADT-settings.yaml` when needed (B0.1)
-- Honor `sync.mode`: `auto` executes unioned live passes (still asks for new unset optionals); `auto-all` same + enable/install unset optionals; `choose` asks once; unset -> ask mode once. `auto-all` executes **unioned** tagged passes on all stems - it does not run every row in the tag table. When **2.10.0** is in the catch-up, drop `optional-todo-*` tags before executing. Do not create or edit `*-TODO.md`
-- When **from** < 2.10.1 and **to** >= 2.10.1, B0.6 lists `docs/features/` and `docs/_shared/` `*-TODO.md` paths and does not open them. The step is the offer: name the paths and why the pack removed feature TODOs. Do not delete them in that step. `auto` and `auto-all` are not a yes. `Human-TODO.md` stays. Cleanout runs only after an explicit yes
+- Finish full pack replacement in Step A first, then open `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` from disk and union catch-up tags across all skipped CHANGELOG entries (not top-only)
 - Summarize from the **union only** (from→to + unioned tags + executed/offered/declined of those). Do **not** name catalog optional tags that were not in the union as “skipped”
-- When catch-up includes **2.7.27** and reshape executes: **instruction-footer strip** — delete copied sermons / long Instructions / inline section essays from live Understanding / spec **including stems with no Understanding**; keep user fill-in; leave SCAFFOLDS + playbook pointer
-- When `master-index` is in the union: adopt slimmer At a Glance (required when tagged — not gated on reshape / `optional-live-reshape`)
-- If `docs_profile.mode` unset -> B0.4 ask once (`auto-all` -> record `prevent`)
-- If `orchestrator:` is present in `docs/ADT-settings.yaml` -> remove that key (B0.5)
-- Refresh installed rules without asking unless `customized: true`
-- `content-templates` = add missing sections only — not trim/remove
-- When catch-up includes **`optional-assumption-cleanout`**: lock-gate clean-out of live Understandings (Workflow §4). Do not treat `docs/reference/` examples as the target unless clearly set as the target
-- Do not scan live `features/` / `_shared/` unless `content-templates` or an executing reshape/assumption-cleanout pass. B0.6 may list `*-TODO.md` paths under those two folders without opening them
+- `auto-all` executes unioned tagged passes only — it does not run every row in the tag table
+- B0.6 leftover feature TODOs: The step is the offer (name the paths and why the pack removed feature TODOs); do not delete them in that step. `auto` and `auto-all` are not a yes. `Human-TODO.md` stays; cleanout runs only after an explicit yes
+- Do not create or edit `*-TODO.md`
+- Refresh installed rules and skills without asking unless `customized: true`
 - Do not restore intentionally deleted `agent/upstream/` attribution files
-- Unset `optional_rules.*` every sync: `auto-all` enable+install; else ask (not silence)

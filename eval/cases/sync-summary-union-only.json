@@ -33,9 +33,24 @@
       {
         "file": "docs/templates/agent/skills/adt-template-sync/SKILL.md",
         "must_contain": [
-          "from the union only",
-          "not in the union as skipped",
-          "not \"run every tag in the table.\""
+          "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_A.md",
+          "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md",
+          "On a sync, do not read Step B here",
+          "never open any copy of `TEMPLATE_SYNC_B.md` under `.agents/skills/`, `.cursor/skills/`"
+        ],
+        "must_not_contain": [
+          "(TEMPLATE_SYNC_B.md)",
+          "(TEMPLATE_SYNC_A.md)"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_A.md",
+        "must_contain": [
+          "Open **`docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md`** from disk — the freshly overwritten pack copy.",
+          "Do **not** open a sibling `TEMPLATE_SYNC_B.md` inside `.agents/skills/`, `.cursor/skills/`"
+        ],
+        "must_not_contain": [
+          "(TEMPLATE_SYNC_B.md)"
         ]
       },
       {
