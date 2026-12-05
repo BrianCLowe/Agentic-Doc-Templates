@@ -19,6 +19,20 @@
 
 ---
 
+## 2.15.0
+
+- **Live impact:** `rules`, `process-docs-only`
+- **Summary:** Added first-class `post-release` mode (`docs_profile.mode: post-release`) for established and live applications: asymmetric stem ceremony (existing shipped stems use lean baseline specs from `Baseline_Spec_Template.md` with lazy `Spec: — *(baseline when touched)*` Document Map rows and no `-Understanding.md`; net-new or reshaped capabilities follow `balanced`), strict anti-code-parroting rules + 0–5 question Why-Check, brownfield "Assimilate & Map" bootstrap, optional `External consumers & shared contracts` and `Environment & test safety rails` sections on `Tooling.md` (with no-duplication linking to existing repo/harness docs), `Product-Vision.md` post-release framing (system-of-record boundaries, *Moving From → To* trajectory, and sunset surfaces), and two new skills + optional doc-role adapters (`adt-baseline` / `baseline-author` and `adt-reconcile` / `doc-reconcile`, bringing the pack to 11 skills and 5 role adapters).
+- **Changes:**
+  - `VERSION` — 2.14.2 → 2.15.0
+  - `Baseline_Spec_Template.md` *(new)*, `Master_Index_Template.md`, `Product_Vision_Template.md`, `Tooling_Template.md`: added fill-in-blank baseline spec scaffold (`Last reconciled with code`, `Domain Rules & Why`, `Invariants & Load-Bearing Quirks`, `Cross-Cutting Couplings & Side Effects`, optional `Frozen / Legacy Compatibility ("Tombstones")`, `Decisions`, `Blast Radius & Non-Obvious Verification`); updated Master Index profile pointers and lazy baseline map note; added post-release boundaries/trajectory/sunset cues to Product Vision; added optional external-consumers and safety-rails sections + no-duplication rule to Tooling
+  - `skills/adt-baseline/SKILL.md` *(new)*, `skills/adt-reconcile/SKILL.md` *(new)*, `skills/README.md`: canonical baseline spec authoring + anti-code-parroting rule + Why-Check, and version-control-agnostic code-vs-doc drift reconciliation + regression/policy conflict guard (11 pack skills total)
+  - `skills/adt-docs-profile/SKILL.md`, `Modular_Documentation_Rule.*`, `Modular_Docs_Workflow.md`, `ADT-settings.example.yaml`, `workflow/{README,naming-layout,tooling,implement}.md`: added `post-release` ceremony mode, asymmetric shipped-vs-net-new stem routing, lazy `— *(baseline when touched)*` shipped-domain map exception, brownfield `docs/decisions/` filename preservation, and `Tooling.md` assimilation/no-duplication rules
+  - `skills/adt-bootstrap/SKILL.md`, `skills/adt-product-vision/SKILL.md`, `skills/adt-template-sync/TEMPLATE_SYNC_B.md`: brownfield "Assimilate & Map" onboarding + Step 3p coarse shipped-stem proposal, post-release Product-Vision framing, and Step B updates for `post-release` + 5 doc-role adapters
+  - `roles/{baseline-author,doc-reconcile}.md` *(new)*, `roles/adapter-src/bodies/{baseline-author,doc-reconcile}.md` *(new)*, `roles/adapter-src/manifest.json`, `roles/README.md`, `roles/{cursor,grok,copilot}/*` (15 adapters regenerated), `tools/*.md`: expanded optional `doc-roles` to 5 adapters (`understanding-author`, `doc-graduate`, `baseline-author`, `doc-reconcile`, `docs-template-sync`) and 11 `adt-*` skills across harness playbooks, plus low-ceremony `post-release` rule notes
+  - `help/{SCAFFOLDS,SETUP,USAGE,IDEA_CAPTURE_TIPS,USING_WITH_AGENTS}.md`, `README.md`, `VISION.md`, `DECISIONS.md` (`D41`–`D43`), `eval/`: documented `post-release` onboarding/scaffolds/loop, recorded pack decisions D41–D43, and added `Baseline_Spec_Template.md` skeleton checks + 4 `post-release` golden eval cases
+- **Step B:** Bump Master Index Pack version. `rules`: refresh the installed modular rule, all 11 pack skills, and all 5 enabled role adapters (`understanding-author`, `doc-graduate`, `baseline-author`, `doc-reconcile`, `docs-template-sync`) from the local pack via each `tools/<key>.md`. No live feature or shared doc edits (`post-release` projects or teams wanting the optional `Tooling.md` external-consumers / safety-rails sections may add them on demand).
+
 ## 2.14.2
 
 - **Live impact:** `rules`, `process-docs-only`

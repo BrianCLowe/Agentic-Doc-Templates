@@ -18,6 +18,7 @@ Use this pack when any of these keep happening:
 
 - The agent **forgets** decisions from last week and treats every chat as greenfield  
 - It **builds a different product** than you meant (wrong architecture, wrong surfaces, “helpful” scope creep)  
+- In a mature codebase, agents **“clean up” load-bearing quirks**, copy retired legacy patterns, or miss external DB/queue readers code can’t show  
 - Intent lives only in **Grok.com / ChatGPT / Discord threads** and never becomes durable project docs  
 - **`AGENTS.md` or always-on rules** grew into a second codebase and still don’t fix drift  
 - Assumptions turn into **invented quizzes**, or sample walkthroughs get locked in as the product target  
@@ -30,9 +31,9 @@ Use this pack when any of these keep happening:
 | This **is** | This is **not** |
 |-------------|-----------------|
 | Repo-owned **modular docs** + on-demand **Agent Skills** (`agent/skills/`) and short workflow playbooks | Another **coding agent runtime** (not a Cursor/Claude/Prime-Agent replacement) |
-| A small `docs/` map: Master Index, features, Understandings, specs, Human-TODO | Notion / Linear / a hosted PM product |
+| A small `docs/` map: Master Index, features, Understandings, specs / baseline specs, Human-TODO | Notion / Linear / a hosted PM product |
 | Tool-agnostic install (Antigravity, Cursor, Grok Build, Claude, Copilot, `AGENTS.md`, …) | One mega always-on rule file that tries to be the whole process |
-| **Docs profiles** (`prevent` · `build-first` · `balanced`) — which docs to write | A memory OS, vector DB, or self-improving harness product |
+| **Docs profiles** (`prevent` · `build-first` · `balanced` · `post-release`) — which docs to write | A memory OS, vector DB, or self-improving harness product |
 
 You still pick your agent. This pack is what that agent **reads and updates** so intent survives the next session.
 
@@ -40,13 +41,14 @@ You still pick your agent. This pack is what that agent **reads and updates** so
 
 ## Pick a docs profile — first-class, not a concession
 
-**`build-first` is a real default for the right products.** `prevent` is the right default when identity is expensive to get wrong. Unset still treats as `prevent` for which docs to write. Bootstrap suggests a mode from your `docs/reference/` and asks once. The profile is not a coding gate.
+**`build-first` is a real default for the right products.** `prevent` is the right default when identity is expensive to get wrong. **`post-release` is a first-class default for established / live apps.** Unset still treats as `prevent` for which docs to write. Bootstrap suggests a mode from your `docs/reference/` or existing codebase and asks once. The profile is not a coding gate.
 
 | Your product | Profile | Why |
 |--------------|---------|-----|
 | **Typed APIs, CRUD services, clear contracts** | **`build-first`** | Spec from day one, plus a Product-Vision that starts lightweight (destination, not a gate; deepen when identity is fuzzy, there are multiple stems, or you ask to *lock product shape*). Shape is already the types / routes. This is the *correct* default here - not "ceremony off for people in a hurry." |
 | **Editors, games, multi-surface apps** | **`prevent`** | Understanding + you confirm is / is *not*. A “helpful” agent will otherwise document the wrong engine, the wrong surface, or a second product. |
 | Mid-size / mixed signals | **`balanced`** | Understanding only when identity is fuzzy (competing surfaces, “not X”, split pressure, or you say *lock shape*). |
+| **Established / live apps** | **`post-release`** | Asymmetric: lean non-code-parroting baseline specs ([`Baseline_Spec_Template.md`](docs/templates/Baseline_Spec_Template.md)) added lazily as you touch areas, `balanced` for net-new features, no bulk backfill. |
 
 Public example of this pack on a typed API: **[xAIkit](https://github.com/BrianCLowe/xAIkit)**.
 
@@ -54,14 +56,14 @@ Public example of this pack on a typed API: **[xAIkit](https://github.com/BrianC
 
 ## How it works
 
-AI coding agents drift when intent lives only in chat. This pack gives them a small, consistent `docs/` layout. You pick a **docs profile** at bootstrap (table above) — that choice is the product, not an afterthought.
+AI coding agents drift when intent lives only in chat — or when a mature codebase hides business whys and load-bearing quirks behind clean-looking code. This pack gives them a small, consistent `docs/` layout. You pick a **docs profile** at bootstrap (table above) — that choice is the product, not an afterthought.
 
-1. You capture ideas — **recommended:** export chat threads (Grok.com, ChatGPT, …) to markdown and drop them in `docs/reference/` (often many files; they keep whys that polished design docs lose). Or talk the idea through with your **coding agent** in the IDE and have it **build or update live docs as you go**.
+1. You capture ideas — **recommended:** export chat threads (Grok.com, ChatGPT, …) to markdown and drop them in `docs/reference/` (often many files; they keep whys that polished design docs lose). Or talk the idea through with your **coding agent** in the IDE and have it **build or update live docs as you go**. On an **established app** (`post-release`), bootstrap assimilates your existing ADRs, runbooks, and harness skills by link without renaming or duplicating them.
 2. At bootstrap the agent asks **project preferences in one batch** (docs profile, sync mode, optionals) — not a drip of separate quizzes.
-3. Under **prevent**, the agent writes Understanding and you confirm shape (is / is *not* + Assumptions). Under **build-first**, the spec is the contract; *lock shape* anytime identity gets sharp. Draft Understanding is not a coding gate.
+3. Under **prevent**, the agent writes Understanding and you confirm shape (is / is *not* + Assumptions). Under **build-first**, the spec is the contract; *lock shape* anytime identity gets sharp. Under **post-release**, shipped areas use [`Baseline_Spec_Template.md`](docs/templates/Baseline_Spec_Template.md) lazily via [`adt-baseline`](docs/templates/agent/skills/adt-baseline/SKILL.md) (whys, invariants, couplings, tombstones + short Why-Check — no code parroting, no Understanding), [`adt-reconcile`](docs/templates/agent/skills/adt-reconcile/SKILL.md) checks invariants against code after refactors/releases, and net-new features follow **balanced**. Draft Understanding is not a coding gate.
 4. Record a gap the confirmed spec or Understanding already makes obvious on the spec when it is contract.
 
-Short asks are enough: *bootstrap*, *draft Understanding for X*, *update the doc templates*. The agent routes to the matching skill or playbook inside `docs/templates/`. Tips: [`docs/templates/help/IDEA_CAPTURE_TIPS.md`](docs/templates/help/IDEA_CAPTURE_TIPS.md). Scaffolds vs teaching: [`docs/templates/help/SCAFFOLDS.md`](docs/templates/help/SCAFFOLDS.md).
+Short asks are enough: *bootstrap*, *draft Understanding for X*, *baseline X*, *reconcile docs for X*, *update the doc templates*. The agent routes to the matching skill or playbook inside `docs/templates/`. Tips: [`docs/templates/help/IDEA_CAPTURE_TIPS.md`](docs/templates/help/IDEA_CAPTURE_TIPS.md). Scaffolds vs teaching: [`docs/templates/help/SCAFFOLDS.md`](docs/templates/help/SCAFFOLDS.md).
 
 ---
 
@@ -119,9 +121,9 @@ Everything ships under **`docs/templates/`**. Live project docs stay at `docs/` 
 
 | Area | Role |
 |------|------|
-| **Scaffolds** | Master Index, Product vision, Understanding, Spec, Tooling, Human-TODO, Decision templates |
+| **Scaffolds** | Master Index, Product vision, Understanding, Spec, [Baseline Spec](docs/templates/Baseline_Spec_Template.md), Tooling, Human-TODO, Decision templates |
 | **[`help/`](docs/templates/help/)** | Human guides — [SETUP](docs/templates/help/SETUP.md), [USAGE](docs/templates/help/USAGE.md), [SCAFFOLDS](docs/templates/help/SCAFFOLDS.md), [IDEA_CAPTURE_TIPS](docs/templates/help/IDEA_CAPTURE_TIPS.md), [USING_WITH_AGENTS](docs/templates/help/USING_WITH_AGENTS.md) |
-| **[`agent/`](docs/templates/agent/)** | [`Modular_Docs_Workflow.md`](docs/templates/agent/Modular_Docs_Workflow.md), on-demand [`skills/`](docs/templates/agent/skills/README.md) (bootstrap, [`adt-rule-install`](docs/templates/agent/skills/adt-rule-install/SKILL.md) → per-tool [`tools/`](docs/templates/agent/tools/README.md), template sync, understanding, vision, profile), [`workflow/`](docs/templates/agent/workflow/README.md); optional [`roles/`](docs/templates/agent/roles/README.md) (Cursor/Grok/Copilot adapters — never always-on) |
+| **[`agent/`](docs/templates/agent/)** | [`Modular_Docs_Workflow.md`](docs/templates/agent/Modular_Docs_Workflow.md), on-demand [`skills/`](docs/templates/agent/skills/README.md) (bootstrap, [`adt-rule-install`](docs/templates/agent/skills/adt-rule-install/SKILL.md) → per-tool [`tools/`](docs/templates/agent/tools/README.md), [`adt-baseline`](docs/templates/agent/skills/adt-baseline/SKILL.md), [`adt-reconcile`](docs/templates/agent/skills/adt-reconcile/SKILL.md), template sync, understanding, vision, profile), [`workflow/`](docs/templates/agent/workflow/README.md); optional [`roles/`](docs/templates/agent/roles/README.md) (Antigravity/Cursor/Grok/Copilot adapters — never always-on) |
 | **[`VERSION`](docs/templates/VERSION)** / **[`CHANGELOG.md`](docs/templates/CHANGELOG.md)** | Cheap upstream compare + sync scope after a pack refresh |
 
 ---
@@ -133,16 +135,16 @@ After bootstrap, a typical project looks like:
 ```
 docs/
 ├── Master_Index.md              ← project map (you maintain)
-├── Product-Vision.md            ← whole-product end-state (all profiles; build-first = destination, not a gate)
-├── Tooling.md                   ← machine tools (not package deps)
+├── Product-Vision.md            ← whole-product end-state (all profiles; build-first / post-release = destination, not a gate)
+├── Tooling.md                   ← machine tools, services, external contracts & guardrails
 ├── Human-TODO.md                ← human inbox (procure, decide, waiting)
 ├── ADT-settings.yaml            ← pack prefs (profile, standing playbook overrides, tools, optionals, sync, upstream)
 ├── reference/                   ← design docs, chat exports, PRDs, legacy specs
 │   └── visuals/                 ← optional inspiration screenshots
 ├── _shared/                     ← reusable components (same note types as features)
-│   └── ComponentName.md (+ Understanding)
+│   └── ComponentName.md (+ Understanding, or baseline spec on post-release)
 ├── features/
-│   └── FeatureName.md (+ Understanding)
+│   └── FeatureName.md (+ Understanding, or baseline spec on post-release)
 ├── decisions/                   ← optional cross-cutting decisions
 └── templates/                   ← this pack (overwrite on sync; not live content)
 ```
@@ -155,7 +157,8 @@ Flat sibling files per feature/shared component. Naming: [`Modular_Docs_Workflow
 
 - **Simplicity** — Short user asks; agents follow one playbook.
 - **Understanding when identity is expensive** — Agent drafts shape/guardrails; you confirm is / is not (not the full contract). That file is not a coding gate.
-- **Product vision** — One end-state picture the feature map must fit (always created; all profiles; **build-first** is destination-only until you *lock product shape*). A complete map is not identity.
+- **Non-code whys on mature codebases** — On **`post-release`** apps, baseline specs link code entry points instead of parroting signatures, capturing only domain whys, load-bearing invariants, couplings, and tombstones lazily as areas are touched.
+- **Product vision** — One end-state picture the feature map must fit (always created; all profiles; **build-first** / **post-release** is destination-only until you *lock product shape*). A complete map is not identity.
 - **Modular map** — Small files + Document Map; not one giant spec.
 - **Focused** - Start from the named stem and the matching playbook.
 - **One folder to copy** — `docs/templates/` holds setup, workflow, and rules so your `docs/` root stays yours.
@@ -169,6 +172,8 @@ Deeper day-to-day patterns: [`docs/templates/help/USAGE.md`](docs/templates/help
 
 - *Bootstrap modular docs.*
 - *Draft (or update) docs from what we just discussed.* *(main agent delegates to Understanding author subagent if installed)*
+- *Baseline `OrderRelease`.* *(drafts a non-code-parroting baseline spec + short Why-Check via [`adt-baseline`](docs/templates/agent/skills/adt-baseline/SKILL.md))*
+- *Reconcile docs for `OrderRelease` against current code.* *([`adt-reconcile`](docs/templates/agent/skills/adt-reconcile/SKILL.md))*
 - *Update (or sync) ADT.*
 - *Check for ADT updates.*
 - *Build (or update) the live docs from the reference files.*

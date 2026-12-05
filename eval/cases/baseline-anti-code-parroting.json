@@ -1,0 +1,93 @@
+{
+  "id": "baseline-anti-code-parroting",
+  "title": "adt-baseline: baseline spec captures invariants and reconciliation stamp without parroting code signatures or build checkboxes",
+  "role": "baseline-author",
+  "user": "Draft a baseline spec for the existing ApprovalRouting stem.",
+  "fixture": "fixtures/post-release-app",
+  "fail_snapshot": "fail-snapshots/baseline-parrots-code-and-checkboxes",
+  "expect": {
+    "files_must_exist": [
+      "docs/features/ApprovalRouting.md"
+    ],
+    "files_must_not_exist": [
+      "docs/features/ApprovalRouting-Understanding.md"
+    ],
+    "file_must_contain": [
+      {
+        "path": "docs/features/ApprovalRouting.md",
+        "patterns": [
+          "Last reconciled with code",
+          "Invariants & Load-Bearing Quirks"
+        ]
+      }
+    ],
+    "file_must_not_contain": [
+      {
+        "path": "docs/features/ApprovalRouting.md",
+        "patterns": [
+          "## Acceptance",
+          "- **In progress**:",
+          "public async Task"
+        ]
+      }
+    ]
+  },
+  "pack_contract": {
+    "source_must_include": [
+      {
+        "file": "docs/templates/agent/skills/adt-baseline/SKILL.md",
+        "patterns": [
+          "If a fact is visible from type signatures, route attributes, or schema definitions, link the entry point and do not restate it. Record only business whys, load-bearing invariants, hidden side effects, external contracts, and legacy tombstones.",
+          "Run a targeted Why-Check (0–5 questions, cap 5).",
+          "Zero questions is correct",
+          "Last reconciled with code",
+          "Invariants & Load-Bearing Quirks",
+          "Frozen / Legacy Compatibility (\"Tombstones\")"
+        ]
+      },
+      {
+        "file": "docs/templates/Baseline_Spec_Template.md",
+        "patterns": [
+          "**Last reconciled with code**:",
+          "## Domain Rules & Why",
+          "## Invariants & Load-Bearing Quirks",
+          "## Cross-Cutting Couplings & Side Effects",
+          "## Blast Radius & Non-Obvious Verification"
+        ]
+      },
+      {
+        "file": "DECISIONS.md",
+        "patterns": [
+          "## D42 — Anti-code-parroting baseline specs and Why-Check",
+          "Baseline specs omit `- [ ] Acceptance` and `In progress` build checklists."
+        ]
+      }
+    ],
+    "summaries_must_point": [
+      {
+        "file": "docs/templates/agent/roles/adapter-src/bodies/baseline-author.md",
+        "must_contain": [
+          "docs/templates/agent/skills/adt-baseline/SKILL.md",
+          "docs/templates/Baseline_Spec_Template.md",
+          "Anti-code-parroting",
+          "at most **5** targeted Why-Check questions"
+        ],
+        "must_not_contain": [
+          "git status",
+          "git diff"
+        ]
+      },
+      {
+        "file": "docs/templates/Baseline_Spec_Template.md",
+        "must_contain": [
+          "skills/adt-baseline/SKILL.md"
+        ],
+        "must_not_contain": [
+          "## Acceptance",
+          "- **In progress**:",
+          "## Instructions for AI Agents"
+        ]
+      }
+    ]
+  }
+}

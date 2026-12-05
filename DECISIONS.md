@@ -48,6 +48,9 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 | D38 | Pack is version-control-agnostic (no git/gh/worktree/PR workflow or session-freshness probe in the shipped pack) | accepted | 2.12.0 |
 | D39 | On-demand pack procedures are Agent Skills (`agent/skills/<name>/SKILL.md`); legacy stubs stay short; no `/sync` command | accepted | 2.13.0 |
 | D40 | Docs-only separation of concerns: one human inbox, description-only `Tooling.md`, no `team_inbox` / `playtest` / non-pack rule offer | accepted | 2.14.0 |
+| D41 | `post-release` profile is asymmetric: existing shipped stems get baseline specs (lazy `— *(baseline when touched)*` allowed, no Understanding); net-new / reshaped stems follow `balanced` | accepted | 2.15.0 |
+| D42 | `Baseline_Spec_Template.md` and `adt-baseline` enforce anti-code-parroting (link entry points; record only whys, load-bearing invariants, couplings, tombstones, and blast radius + Why-Check) | accepted | 2.15.0 |
+| D43 | Brownfield bootstrap assimilates existing repo docs/skills without renaming or duplicating into `Tooling.md`, and `adt-reconcile` audits drift on disk without requiring version control (D38) | accepted | 2.15.0 |
 
 ---
 
@@ -332,6 +335,30 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 **Decision:** Since 2.14.0, the pack stays strictly focused on documentation and pack sync. Remove `team_inbox` and `Team-Roster.md` (supersedes D19, D20, D22), remove `playtest` from `Human-TODO.md`, remove legacy `optional-todo-*` passes, remove machine setup/verify procedures, and remove the non-pack repo-behavior rule-or-skill offer (supersedes D29; `standing.instructions` remains ADT playbook overrides only). `docs/Tooling.md` is description only (project tools and services). `docs/Human-TODO.md` is one human inbox (`procure`, `decide`, `waiting`); `decide` picks live on the spec Decisions table.
 
 **Do not:** Re-introduce team rosters, `playtest` inbox kinds, machine setup/verify automation, or non-pack rule/skill offers into the docs pack.
+
+---
+
+## D41 — Asymmetric `post-release` profile
+
+**Decision:** `post-release` is a first-class `docs_profile.mode` for established / live applications alongside `prevent`, `build-first`, and `balanced`. It is asymmetric by stem kind: **existing shipped stems** use `Baseline_Spec_Template.md` at `docs/features/<Stem>.md` or `docs/_shared/<Stem>.md` with **no** `-Understanding.md`, and confirmed shipped domains may sit on `Master_Index.md` §3.2 as `Spec: — *(baseline when touched)*` (`Understanding: —`) until non-trivial domain work touches them or the user invokes `adt-baseline` (routine small fixes do not force spec backfilling first). **Net-new capabilities or major re-shapes** in the same repo follow **`balanced`** (same-turn files on disk, `-Understanding.md` when identity is ambiguous / multi-surface / split / *lock shape*), checked against existing baseline invariants and `docs/Product-Vision.md` system-of-record boundaries and *moving from → to* trajectory. Transitioning an existing ADT repo to `post-release` never deletes confirmed specs or Understandings already on disk. Unset `docs_profile.mode` still treats as `prevent` (D13).
+
+**Do not:** Force a day-one bulk spec backfill across untouched shipped domains. Do not invent `-Understanding.md` for existing shipped stems. Do not allow `Spec: — *(baseline when touched)*` map-only rows under `prevent`, `balanced`, `build-first`, or for net-new planned-only ideas.
+
+---
+
+## D42 — Anti-code-parroting baseline specs and Why-Check
+
+**Decision:** `Baseline_Spec_Template.md` (skeleton fill-in blanks per D2) and `adt-baseline` enforce anti-code-parroting: if a fact is visible from type signatures, route attributes, or schema definitions, link the primary entry point and do not restate it. Baseline specs record only what code alone cannot tell a future session — business whys (`Domain Rules & Why`), `Invariants & Load-Bearing Quirks` an agent must not “clean up,” `Cross-Cutting Couplings & Side Effects`, optional `Frozen / Legacy Compatibility ("Tombstones")` that must never be copied or extended, `Decisions`, and `Blast Radius & Non-Obvious Verification`. Baseline specs omit `- [ ] Acceptance` and `In progress` build checklists. `adt-baseline` runs a 0–5 question **Why-Check** (cap 5; zero when ADRs/comments already explain the rule) only for non-obvious magic values, schedules, or workarounds where code shows *what* happens without *why*.
+
+**Do not:** Parrot class, method, route, or column inventories into baseline specs. Do not add pre-ship `- [ ] Acceptance` checklists to `Baseline_Spec_Template.md` or paste teaching essays / `## Instructions for AI Agents` footers into the scaffold (D2). Do not invent a Why-Check quiz when existing docs or comments already state the reason (D17).
+
+---
+
+## D43 — Non-destructive brownfield assimilation and version-control-agnostic reconcile
+
+**Decision:** Onboarding an established repo (`adt-bootstrap` “Assimilate & Map”) indexes existing `docs/decisions/` (preserving non-date-prefixed filenames), `docs/plans/`, `docs/releases/`, external-systems docs, and harness instructions/skills (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, skills) by linking them from `Master_Index.md` / `Tooling.md` rather than renaming files or duplicating operational runbooks and build/test scripts into `Tooling.md`. `Tooling_Template.md` adds optional `External consumers & shared contracts` and `Environment & test safety rails` sections for couplings and guardrails not already owned elsewhere. `adt-reconcile` audits named stems against current code and tests on disk and stamps `Last reconciled with code` without requiring `git`, `gh`, commits, or dirty-tree gates (D38); local history or `docs/releases/` is optional context only. When code contradicts a documented load-bearing invariant, tombstone ban, or confirmed boundary, `adt-reconcile` flags the conflict and asks once whether policy changed or code regressed instead of silently overwriting the invariant.
+
+**Do not:** Rename existing ADR files or copy existing build/test/deploy runbooks into `Tooling.md`. Do not require `git` in `adt-reconcile` or run unprompted project-wide reconcile scans at session start. Do not silently overwrite a violated baseline invariant to match broken code.
 
 ---
 

@@ -34,7 +34,7 @@ Copilot does **not** load `.cursor/agents/` / `.grok/agents/` as named subagents
 | **Parent delegates** | If `.github/agents/<name>.agent.md` exists → delegate that custom agent with a self-contained prompt (CLI `/agent` or inference; Agents window / Chat dropdown). Else role playbook fallback |
 | **Do not** | Install under `.cursor/agents/`; copy Cursor `model: inherit` adapters into `.github/agents/`; use user-global `~/.copilot/agents/` as the pack target |
 
-Files: `understanding-author.agent.md`, `doc-graduate.agent.md`, `docs-template-sync.agent.md`.
+Files: `understanding-author.agent.md`, `doc-graduate.agent.md`, `baseline-author.agent.md`, `doc-reconcile.agent.md`, `docs-template-sync.agent.md`.
 
 **Do not** install a `docs-bootstrap` adapter - bootstrap runs in the **parent** session (`BOOTSTRAP.md`).
 
@@ -48,14 +48,16 @@ The update skill runs as `/adt-template-sync`; Copilot reads `name` and `descrip
 
 - Modular instructions exist under `.github/instructions/` or `copilot-instructions.md`
 - Optional: `/init` then confirm modular docs section present
-- If doc-roles enabled: three files under `.github/agents/` (`understanding-author`, `doc-graduate`, `docs-template-sync`). No `docs-bootstrap` adapter
+- If doc-roles enabled: five files under `.github/agents/` (`understanding-author.agent.md`, `doc-graduate.agent.md`, `baseline-author.agent.md`, `doc-reconcile.agent.md`, `docs-template-sync.agent.md`). No `docs-bootstrap` adapter
 - Custom agents appear in Chat **Configure Custom Agents** / CLI `/agent` (custom list) / Agents window Customizations
-- All 9 adt-* folders under .github/skills, each with SKILL.md.
+- All 11 adt-* folders under .github/skills, each with SKILL.md.
 
 
 ## For humans
 
 Chat view and the Agents window share `.github/agents/` and `.github/instructions/`, but **not** the same chat history (Agents window / CLI are Agent Host sessions). When you open a subfolder of a larger project, turn on the VS Code setting that loads customizations from parent folders. Docs: [VS Code custom instructions](https://code.visualstudio.com/docs/copilot/customization/custom-instructions) / [Agents window](https://code.visualstudio.com/docs/copilot/agents/agents-window).
+
+**Established / `post-release` repos with heavy existing `copilot-instructions.md`:** keep `applyTo: "**"` on `.github/instructions/modular-documentation.instructions.md` by default so agents do not miss load-bearing invariants or tombstones on domain edits. Teams wanting zero prompt cost on unrelated quick fixes may optionally omit or narrow `applyTo:` so Copilot attaches the instruction by `description:` / path match (mark `customized: true` in `docs/ADT-settings.yaml` so sync preserves it).
 
 ## Do not
 

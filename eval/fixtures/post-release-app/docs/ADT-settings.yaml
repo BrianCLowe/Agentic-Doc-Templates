@@ -1,0 +1,4 @@
+docs_profile:
+  mode: post-release
+  recorded: 2026-11-15
+  source: eval-fixture

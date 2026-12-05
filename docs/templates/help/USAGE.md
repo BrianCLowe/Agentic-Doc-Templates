@@ -6,12 +6,12 @@ Day-to-day workflows after setup. First-time install: [`SETUP.md`](SETUP.md). Wh
 
 ## The loop
 
-Depends on **docs profile** in `docs/ADT-settings.yaml` — a first-class choice ([Workflow §0.1](../agent/skills/adt-docs-profile/SKILL.md#01-docs-profile-ceremony-modes)). **`build-first`** is the right default for typed APIs / CRUD. **`prevent`** is the right default for editors / games / multi-surface (and the fallback if unset):
+Depends on **docs profile** in `docs/ADT-settings.yaml` — a first-class choice ([Workflow §0.1](../agent/skills/adt-docs-profile/SKILL.md#01-docs-profile-ceremony-modes)). **`build-first`** is the right default for typed APIs / CRUD. **`prevent`** is the right default for editors / games / multi-surface (and the fallback if unset). **`post-release`** is the right default for established / live applications:
 
-1. You capture ideas (recommended: chat exports in `docs/reference/`, or a mid-build correction in chat).
-2. **`prevent` (default):** agent drafts `Product-Vision.md` (whole-product end-state) **and** `-Understanding.md` (per-feature shape); you confirm both; `confirmed` means the shape is settled. **`build-first`:** agent drafts thin **spec** plus a `Product-Vision.md` that starts lightweight (destination, **not a gate**; deepen when identity is fuzzy, there are multiple stems, or you *lock product shape*). **`balanced`:** always a lightweight Product-Vision; Understanding when identity is ambiguous; deepen the vision when 2+ stems, the whole is fuzzy, or you *lock product shape*.
-3. When Understanding is used: **you confirm shape** — is / is *not* + any remaining **real-fork** Assumptions (empty is fine; not a full-spec review). Under **prevent**, confirm **Product-Vision** as one product (end-state picture), not a feature list. Under **build-first**, confirm vision only after *lock product shape*. Agents should lock obvious defaults and not treat examples in `docs/reference/` as the target unless you clearly set them as the target.
-4. Durable contract lives on the **spec**. Record a gap that spec or Understanding already makes obvious on the spec when it is contract. Under build-first, grow the spec as the harness builds; use *lock shape for X* if identity fights start. *Lock product shape* only when the whole product needs a confirm gate.
+1. You capture ideas (recommended: chat exports in `docs/reference/`, or a mid-build correction in chat) — or, on **`post-release`**, onboard the existing codebase without a day-one spec backfill.
+2. **`prevent` (default):** agent drafts `Product-Vision.md` (whole-product end-state) **and** `-Understanding.md` (per-feature shape); you confirm both; `confirmed` means the shape is settled. **`build-first`:** agent drafts thin **spec** plus a `Product-Vision.md` that starts lightweight (destination, **not a gate**; deepen when identity is fuzzy, there are multiple stems, or you *lock product shape*). **`balanced`:** always a lightweight Product-Vision; Understanding when identity is ambiguous; deepen the vision when 2+ stems, the whole is fuzzy, or you *lock product shape*. **`post-release`:** asymmetric — existing shipped stems get lean, non-code-parroting **baseline specs** ([`Baseline_Spec_Template.md`](../Baseline_Spec_Template.md) via [`adt-baseline`](../agent/skills/adt-baseline/SKILL.md), lazy `— *(baseline when touched)*` allowed on the map, no Understanding), net-new features follow **`balanced`**, and `Product-Vision.md` starts lightweight (destination, **not a gate**, capturing system-of-record boundaries and *moving from → to* trajectory).
+3. When Understanding is used: **you confirm shape** — is / is *not* + any remaining **real-fork** Assumptions (empty is fine; not a full-spec review). Under **prevent**, confirm **Product-Vision** as one product (end-state picture), not a feature list. Under **build-first** / **post-release**, confirm vision only after *lock product shape*. Agents should lock obvious defaults and not treat examples in `docs/reference/` as the target unless you clearly set them as the target.
+4. Durable contract lives on the **spec** (or **baseline spec** on shipped `post-release` stems). Record a gap that spec or Understanding already makes obvious on the spec when it is contract. Under build-first, grow the spec as the harness builds; use *lock shape for X* if identity fights start. Under post-release, use [`adt-baseline`](../agent/skills/adt-baseline/SKILL.md) when touching domain rules/couplings and [`adt-reconcile`](../agent/skills/adt-reconcile/SKILL.md) after refactors or releases. *Lock product shape* only when the whole product needs a confirm gate.
 
 ### Recommended practice — chat exports in `reference/`
 
@@ -108,6 +108,26 @@ Anything only you can close → `docs/Human-TODO.md`: procure, decide/sign-off, 
 > Still waiting on Steam; leave it open.
 
 > Add Azure Bot registration to Human-TODO — we’re blocked.
+
+---
+
+## Pattern 7 — Established / post-release apps
+
+**When:** Onboarding a live codebase, touching a legacy domain with hidden rules/quirks, or checking doc drift after a refactor or release.
+
+1. **Onboard without bulk backfill (`adt-bootstrap`):** Pick **`post-release`**. Bootstrap assimilates existing ADRs, runbooks, and harness skills by link (without renaming or duplicating), drafts a lightweight `Product-Vision.md` (system-of-record boundaries + *moving from → to* trajectory), and records coarse shipped domains on `Master_Index.md` as `Spec: — *(baseline when touched)*` (`Understanding: —`) unless you ask to seed high-risk stems right away.
+2. **Baseline when touching a domain (`/adt-baseline`):** Routine small fixes do not force backfilling a spec first. When changing domain rules, couplings, or refactoring an unbaselined stem, ask:
+
+> Baseline `OrderSettlement` — draft a baseline spec and run a Why-Check.
+
+The agent writes `docs/features/OrderSettlement.md` from [`Baseline_Spec_Template.md`](../Baseline_Spec_Template.md) (linking entry points instead of parroting code; recording whys, load-bearing invariants, couplings, and tombstones) and asks 0–5 **Why-Check** questions only where code shows *what* happens without *why*. Net-new capabilities in the same repo follow **`balanced`**.
+
+3. **Audit drift after refactors or releases (`/adt-reconcile`):**
+
+> Reconcile docs for `OrderSettlement` against current code.
+
+The agent compares baseline invariants, tombstones, and couplings against code on disk (flagging suspected regressions rather than silently overwriting invariants) and updates `Last reconciled with code`.
+
 ---
 
 ## Prompt cheat sheet
@@ -123,6 +143,8 @@ Anything only you can close → `docs/Human-TODO.md`: procure, decide/sign-off, 
 | Chat exports → docs | *Build or update the live docs from `docs/reference/`.* |
 | Design doc | *Convert `docs/reference/[file]` to modular docs; keep original (and any chat export) in reference/.* |
 | Bootstrap | *Bootstrap modular docs.* ([`adt-bootstrap`](../agent/skills/adt-bootstrap/SKILL.md)) |
+| Baseline stem | *Baseline [Stem].* / *Draft a baseline spec for [Stem].* ([`adt-baseline`](../agent/skills/adt-baseline/SKILL.md) — non-code-parroting + Why-Check) |
+| Reconcile docs | *Reconcile docs for [Stem].* / *Audit baseline invariants against code.* ([`adt-reconcile`](../agent/skills/adt-reconcile/SKILL.md)) |
 | Install rule | *Install the ADT rules for [tool].* ([`adt-rule-install`](../agent/skills/adt-rule-install/SKILL.md)) |
 | Sync pack | *Update the doc templates from Agentic Doc Templates and sync our live docs.* *(or run the [`adt-template-sync`](../agent/skills/adt-template-sync/SKILL.md) skill)* |
 | Sync mode | *Set sync to auto.* / *Set sync to auto-all.* / *Set sync to choose.* *(recorded in `docs/ADT-settings.yaml`)* |
@@ -143,11 +165,11 @@ Optional roles (opt-in, never always-on): [`../agent/roles/README.md`](../agent/
 | Path | Role |
 |------|------|
 | `docs/Master_Index.md` | Entry point + Document Map |
-| `docs/Product-Vision.md` | Whole-product end-state picture (always created; build-first = destination until *lock product shape*) |
+| `docs/Product-Vision.md` | Whole-product end-state picture (always created; build-first / post-release = destination until *lock product shape*) |
 | `docs/features/FeatureName-Understanding.md` | Shape only — is / is not, Relationship, real-fork Assumptions (not full-spec review) |
-| `docs/features/FeatureName.md` | Durable contract after shape confirm |
+| `docs/features/FeatureName.md` | Durable contract after shape confirm — or non-code-parroting baseline spec on `post-release` shipped stems |
 | `docs/_shared/…` | Only for truly shared project pieces (may be empty) |
-| `docs/Tooling.md` / `docs/Human-TODO.md` | Project tools and services / human inbox (procure - decide - waiting) |
+| `docs/Tooling.md` / `docs/Human-TODO.md` | Project tools, services, external contracts & guardrails / human inbox (procure - decide - waiting) |
 | `docs/reference/` | Source materials (not the living map) |
 | `docs/templates/` | Upstream pack — not live feature content |
 

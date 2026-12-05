@@ -67,12 +67,35 @@ Credential **name** only (the environment variable or vault entry name, never it
 
 ---
 
+## External consumers & shared contracts *(omit section if none)*
+
+External readers and systems **outside this repo** that depend on our DB tables/views, endpoints, files, or queues — couplings an agent cannot infer from in-repo callers alone.
+
+| Consumer | Surface (table / view / endpoint / queue) | Contract / what breaks them | Notes |
+|----------|-------------------------------------------|-----------------------------|-------|
+| [e.g. Reporting warehouse ETL] | [e.g. `vw_settled_orders`] | [e.g. Column names and UTC timestamps assumed downstream] | [Owner / runbook link] |
+| [Add rows or delete section] | | | |
+
+---
+
+## Environment & test safety rails *(omit section if none)*
+
+Shared test-DB state, local scheduler/worker switches that must stay off, and prod-vs-test guards. Link existing repo runbooks rather than duplicating build or deploy scripts.
+
+| Environment / surface | Guardrail |
+|-----------------------|-----------|
+| [e.g. Shared staging DB / local worker] | [e.g. Keep `ENABLE_NIGHTLY_DISPATCH=false` locally; link runbook] |
+| [Add rows or delete section] | |
+
+---
+
 ## Instructions for AI Agents
 
-Keep this file a description of the project's tools and services: [`workflow/tooling.md`](templates/agent/workflow/tooling.md). Do not invent tools or services. Do not write secrets.
+Keep this file a description of the project's tools, services, external contracts, and environment guardrails: [`workflow/tooling.md`](templates/agent/workflow/tooling.md). Avoid duplication when an existing repo doc or harness instruction (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, skills, or `docs/`) already owns operational or external-system details — link that file instead of copying its contents here. Do not invent tools or services. Do not write secrets.
 
 ## Instructions for Humans
 
 - Keep this lean - only the tools and services this project actually uses.
 - When you adopt a new tool the project depends on, add a row (or tell the agent to).
 - When the app will call an external API, add a **Services this app consumes** row (or tell the agent). That list stays after the key is procured.
+- When external systems depend on your DB views/endpoints/queues or local runs need environment safety switches, add a row (or link the existing runbook).

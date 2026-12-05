@@ -20,7 +20,9 @@ If enabled: same pattern → `.continue/rules/template-update-check.md` from `Te
 
 No first-class Continue agents folder in this pack. Follow `docs/templates/agent/roles/<role>.md` in-session when asks match.
 
-No skills loader. Route skill asks through the AGENTS.md skills table ([`agents-md.md`](agents-md.md)) or open `docs/templates/agent/skills/<name>/SKILL.md` directly.
+## Skills
+
+No skills loader. Route skill asks through the `AGENTS.md` skills table ([`agents-md.md`](agents-md.md), 11 `adt-*` rows) or open `docs/templates/agent/skills/<name>/SKILL.md` directly.
 
 ## Verify
 

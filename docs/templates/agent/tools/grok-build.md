@@ -40,7 +40,7 @@ Only if `optional_rules.doc-roles.status` is `enabled`.
 | **Fallback** | If names do not show in `grok inspect` / `/config-agents` → follow `docs/templates/agent/roles/<role>.md` in-session (or spawn `general-purpose` with that playbook path). Do not fail bootstrap; do not invent a second folder |
 | **Do not** | Treat `.cursor/agents/` as Grok spawn types; paste full role bodies into always-on `AGENTS.md` |
 
-Files: `understanding-author.md`, `doc-graduate.md`, `docs-template-sync.md`.
+Files: `understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-reconcile.md`, `docs-template-sync.md`.
 
 **Do not** install a `docs-bootstrap` adapter - bootstrap runs in the **parent** session (`BOOTSTRAP.md`).
 
@@ -51,9 +51,9 @@ Copy each pack skill folder `docs/templates/agent/skills/<name>/` (every adt-* f
 ## Verify
 
 - Modular rule listed by `grok inspect` from `AGENTS.md` and/or `.grok/rules/`
-- If doc-roles enabled: three files under `.grok/agents/` (`understanding-author.md`, `doc-graduate.md`, `docs-template-sync.md`). No `docs-bootstrap` adapter. Confirm names appear under **agents** in `grok inspect --json` or `/config-agents` (non-builtin source). If missing → playbook fallback above
+- If doc-roles enabled: five files under `.grok/agents/` (`understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-reconcile.md`, `docs-template-sync.md`). No `docs-bootstrap` adapter. Confirm names appear under **agents** in `grok inspect --json` or `/config-agents` (non-builtin source). If missing → playbook fallback above
 - Remind: short asks are enough. Subagents are **enabled by default**; only check `GROK_SUBAGENTS=0` / `[subagents] enabled = false` if spawning fails or the user disabled them
-- All 9 adt-* folders under .grok/skills, each with SKILL.md.
+- All 11 adt-* folders under .grok/skills, each with SKILL.md.
 
 
 ## For humans

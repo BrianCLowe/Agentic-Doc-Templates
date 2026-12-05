@@ -4,6 +4,8 @@ You do not need to be a software developer to use these templates well. Agents g
 
 Under **`prevent`** (or when an Understanding already exists), your answers in chat feed the agent's draft of [`Feature_Understanding_Template.md`](../Feature_Understanding_Template.md) — the file **the agent writes first** and **you confirm for shape / guardrails** (is / is not + real-fork Assumptions). The **whole product** is a separate file: [`Product_Vision_Template.md`](../Product_Vision_Template.md) (`docs/Product-Vision.md`) — one end-state picture the features must fit, not a feature list. **`build-first`** is first-class for typed APIs / CRUD: spec from day one plus a lightweight Product-Vision (destination, not a gate). Understanding only if you *lock shape*. *Lock product shape* only when the whole product needs a confirm gate. That is **not** a full-spec review. You describe the idea; you do not need to write these files yourself. Examples in chat or `docs/reference/` are not the target unless you clearly set them as the target.
 
+> **Existing shipped features (`post-release`)?** For capabilities that already exist in code, use [`adt-baseline`](../agent/skills/adt-baseline/SKILL.md) ([`Baseline_Spec_Template.md`](../Baseline_Spec_Template.md) — Why-Check on existing code) rather than greenfield idea capture. Net-new capabilities or major re-shapes in that repo still use this guide (under `balanced`).
+
 ---
 
 ## Recommended: export idea chats into `docs/reference/`

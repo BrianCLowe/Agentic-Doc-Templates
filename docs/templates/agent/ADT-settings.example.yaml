@@ -16,13 +16,17 @@ sync:
   recorded: 2026-08-06
 
 # Docs ceremony profile — first-class choice, not a concession.
-# prevent    = editors / games / multi-surface / identity-risky. Understanding + shape confirm.
-#              Unset -> prevent (do not silent-downgrade those projects).
-# build-first = typed APIs / CRUD / clear contracts. Spec only. The right default there.
+# prevent      = editors / games / multi-surface / identity-risky. Understanding + shape confirm.
+#                Unset -> prevent (do not silent-downgrade those projects).
+# build-first  = typed APIs / CRUD / clear contracts. Spec only. The right default there.
+# balanced     = Understanding only when identity is ambiguous / multi-surface / split / user asked.
+# post-release = established / live / post-migration apps. Asymmetric: existing shipped stems use
+#                lean baseline specs (lazy `— *(baseline when touched)*` allowed, no Understanding);
+#                net-new or reshaped capabilities follow balanced.
 # The profile chooses which docs to write. It is not a coding gate.
-# balanced   = Understanding only when identity is ambiguous / multi-surface / split / user asked.
-# Bootstrap / first "build from reference" may suggest a mode from docs/reference/ (briefly cite the
-# files used), then ask once. Re-ask only on explicit *Set docs profile to ...* / *Change docs ceremony*.
+# Bootstrap / first "build from reference" may suggest a mode from docs/reference/ or established
+# repo layout (briefly cite the files/signals used), then ask once. Re-ask only on explicit
+# *Set docs profile to ...* / *Change docs ceremony*.
 docs_profile:
   mode: prevent
   recorded: 2026-08-08
