@@ -46,7 +46,7 @@ The feature map is **what exists**, not **what the product is**. Building the en
 |---------|----------|-----------------|
 | **What this product is** | Whole-product category, who it is for, metaphor, “feels like” as **one** thing | Per-feature flows, APIs, acceptance, module diagrams |
 | **What this product is NOT** | Wrong **product** category / whole-product surface | “Not built yet,” phased backlog, one feature’s is-not |
-| **End-state picture** | One cohesive image when the product is **whole** — one sitting, one product feel | Feature checklist, MVP → later rewrite, sprint roadmap |
+| **End-state picture** | One cohesive image when the product is **whole** — one sitting, one product feel (and on `post-release`, active *Moving From → To* architectural trajectory + sunset surfaces; see below) | Feature checklist, greenfield "MVP → later rewrite" deferral, dated sprint/ticket roadmap |
 | **How the map fits** | Each **existing** stem → one-line role in the whole | New map rows, foundation task lists, copy of every Understanding |
 | **Assumptions** | Real whole-product forks only | Invented quizzes, examples-as-target |
 | **Confirmed with user** | Date + what they confirmed or corrected | Relocated contract prose |

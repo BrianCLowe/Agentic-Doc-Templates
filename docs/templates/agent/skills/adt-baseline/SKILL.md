@@ -42,8 +42,9 @@ If a fact is visible from type signatures, route attributes, or schema definitio
 1. **Confirm existing shipped stem vs. net-new / reshaped capability.**
    - Verify that `<Stem>` is an **existing shipped capability** in the codebase on disk. Baseline specs live at `docs/features/<Stem>.md` or `docs/_shared/<Stem>.md` with **no** new `-Understanding.md` file.
    - If the ask is actually a **net-new capability or major re-shape**, **stop** and route to `docs/templates/agent/skills/adt-understanding/SKILL.md` / `balanced` rules (`docs/templates/Feature_Spec_Template.md`, plus `-Understanding.md` when identity is ambiguous, multi-surface, split, or the user says *lock shape*).
-2. **Read disk sources and populate `docs/templates/Baseline_Spec_Template.md` sections.**
-   - Inspect entry-point code, tests, triggers/workers/queues, and related `docs/decisions/` ADRs on disk. Extract only non-code truth into the template's sections:
+2. **Create or open the live spec (`docs/features/<Stem>.md` or `docs/_shared/<Stem>.md`) and populate its sections.**
+   - If the live spec does not exist yet, copy `docs/templates/Baseline_Spec_Template.md` to `docs/features/<Stem>.md` (or `docs/_shared/<Stem>.md` for shared components) — **never** edit `docs/templates/Baseline_Spec_Template.md` in place.
+   - Inspect entry-point code, tests, triggers/workers/queues, and related `docs/decisions/` ADRs on disk. Extract only non-code truth into the live spec's sections:
      - `Overview & Entry Points` — 1–2 short paragraphs on the business job this area owns, `Owns` / `Does not own` boundaries (aligned with `docs/Product-Vision.md`), and `Primary entry points` (repo paths on disk; link entry points, do not restate signatures).
      - `Domain Rules & Why` — durable business or regulatory rules and *why* they work that way (policy vs. historical constraint).
      - `Invariants & Load-Bearing Quirks` — non-obvious timing, ordering, trigger, idempotency, or data constraints an agent would otherwise "clean up" or refactor away.
@@ -51,7 +52,7 @@ If a fact is visible from type signatures, route attributes, or schema definitio
      - `Frozen / Legacy Compatibility ("Tombstones")` *(optional — omit section if none)* — legacy code paths, flags, or data shapes retained strictly for historical records or backward compatibility that agents must **never** copy as a pattern or extend for new flows.
      - `Decisions` — dated choices and rationale for this stem.
      - `Blast Radius & Non-Obvious Verification` — silent break risks (external DB/view/API/queue readers, file pickups, shared test-env state) and where verification lives (point to `docs/Tooling.md` or existing project runbooks/skills rather than copying repo-wide build/test commands).
-   - **When converting an older build-time spec:** preserve real `Decisions`, behavioral whys, and active cross-stem dependencies while dropping stale pre-ship `- [ ] Acceptance` checklists and `In progress` build trackers. If an older confirmed `-Understanding.md` already exists on disk, leave it intact (never delete confirmed history).
+   - **When converting an older build-time spec:** reshape `docs/features/<Stem>.md` (or `docs/_shared/<Stem>.md`) to match `docs/templates/Baseline_Spec_Template.md`, preserving real `Decisions`, behavioral whys, and active cross-stem dependencies while dropping stale pre-ship `- [ ] Acceptance` checklists and `In progress` build trackers. If an older confirmed `-Understanding.md` already exists on disk, leave it intact (never delete confirmed history).
 3. **Stamp reconciliation dates and wire `docs/Master_Index.md`.**
    - Set both `Last Updated` and `Last reconciled with code` to today (`YYYY-MM-DD`).
    - If `docs/Master_Index.md` §3.1 / §3.2 listed `Spec: — *(baseline when touched)*` for `<Stem>`, replace that placeholder cell with a working markdown link to `features/<Stem>.md` (or `_shared/<Stem>.md` for shared components) while keeping `Understanding: —`.
@@ -68,6 +69,7 @@ If a fact is visible from type signatures, route attributes, or schema definitio
 
 ## Do not
 
+- Edit `docs/templates/Baseline_Spec_Template.md` in place (always copy to or update `docs/features/<Stem>.md` or `docs/_shared/<Stem>.md`)
 - Parrot class names, method signatures, route attributes, request/response fields, or schema column lists that code already states directly
 - Add `- [ ] Acceptance` build checklists or `In progress` trackers to baseline specs
 - Invent a `-Understanding.md` file for an existing shipped stem (or delete an older confirmed `-Understanding.md` that already exists on disk)

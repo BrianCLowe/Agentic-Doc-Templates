@@ -230,7 +230,7 @@ If a project-owned root `README.md` exists → **do not overwrite**. Do not add 
 
 **Words home:** open `docs/templates/agent/skills/adt-docs-profile/SKILL.md` §0.1 and present the mode table **When to use** column plus the **Suggest once** plain-language lines. Do **not** restate the full mode table here. Ask once inside this batch. Required before Step 3d. Unset still means **`prevent`** until they answer. Suggest with citations when `docs/reference/` has them.
 
-If onboarding an **established shipped codebase**, suggest **`post-release`**; inside this **same Step 3p batch**, propose **5–12 coarse shipped domain stems** from top-level code boundaries (`src/` / `app/` folders/projects + `README.md` — no deep file-by-file scan) for the user to confirm, alongside asking which (if any) high-risk stems they want baselined immediately vs. left lazy (`Spec: — *(baseline when touched)*`).
+If onboarding an **established shipped codebase**, suggest **`post-release`**; inside this **same Step 3p batch**, propose **coarse shipped domain stems** (up to ~12, matching only real domains actually present in `src/` / `app/` folders/projects + `README.md` — fewer in smaller codebases; no deep file-by-file scan and never pad to hit a count) for the user to confirm, alongside asking which (if any) high-risk stems they want baselined immediately vs. left lazy (`Spec: — *(baseline when touched)*`).
 
 ### B — Template update checks
 
@@ -271,11 +271,11 @@ If the file already exists → do not overwrite; offer to update the picture / m
 
 ## Step 3d — Create files for every Document Map row *(mandatory)*
 
-**A Document Map row is not documentation.** Under `prevent`, `balanced`, and `build-first` (and for **net-new** stems under `post-release`), if you put a feature or shared component in §3.1 / §3.2, you **must** create the **profile default file set** in the same session (`docs/templates/agent/Modular_Docs_Workflow.md` §0 / `docs/templates/agent/skills/adt-docs-profile/SKILL.md` §0.1). Under **`post-release`**, confirmed **existing shipped stems** create `docs/templates/Baseline_Spec_Template.md` files now *only* for stems the user asked to seed immediately, and record the rest in `docs/Master_Index.md` §3.2 with their primary code path and `Spec: — *(baseline when touched)*` (`Understanding: —`) — no hollow mass backfill. Read `docs_profile.mode` (unset → **prevent**).
+**A Document Map row is not documentation.** Under `prevent`, `balanced`, and `build-first` (and for **net-new** stems under `post-release`), if you put a feature or shared component in §3.1 / §3.2, you **must** create the **profile default file set** in the same session (`docs/templates/agent/Modular_Docs_Workflow.md` §0 / `docs/templates/agent/skills/adt-docs-profile/SKILL.md` §0.1). Under **`post-release`**, confirmed **existing shipped stems** copy `docs/templates/Baseline_Spec_Template.md` to `docs/features/<Stem>.md` (or `docs/_shared/<Stem>.md`) now *only* for stems the user asked to seed immediately, and record the rest in `docs/Master_Index.md` §3.2 with their primary code path and `Spec: — *(baseline when touched)*` (`Understanding: —`) — no hollow mass backfill. Read `docs_profile.mode` (unset → **prevent**).
 
 | File | `prevent` | `balanced` | `build-first` | `post-release` |
 |------|-----------|------------|--------------|----------------|
-| `*.md` spec | always (stub OK) | always | always | **Net-new stems:** always (`Feature_Spec_Template.md`). **Confirmed existing shipped stems:** create `Baseline_Spec_Template.md` now *only* for stems the user asked to seed immediately (`docs/templates/agent/skills/adt-baseline/SKILL.md`); record the rest in `Master_Index.md` §3.2 with primary code path + `Spec: — *(baseline when touched)*` |
+| `*.md` spec | always (stub OK) | always | always | **Net-new stems:** always (copy `Feature_Spec_Template.md` to `docs/features/<Stem>.md` or `docs/_shared/<Stem>.md`). **Confirmed existing shipped stems:** copy `Baseline_Spec_Template.md` to `docs/features/<Stem>.md` (or `docs/_shared/<Stem>.md`) now *only* for stems the user asked to seed immediately (`docs/templates/agent/skills/adt-baseline/SKILL.md`); record the rest in `Master_Index.md` §3.2 with primary code path + `Spec: — *(baseline when touched)*` |
 | `*-Understanding.md` | always (`draft`) | when identity ambiguous / multi-surface / split / user asked; else optional | only if user asked *lock shape* | **Existing shipped stems:** `—` (never invent). **Net-new / reshaped stems:** per `balanced` |
 
 **Do not:**
