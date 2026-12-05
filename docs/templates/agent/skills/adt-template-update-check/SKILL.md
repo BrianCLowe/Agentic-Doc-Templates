@@ -58,10 +58,10 @@ Do **not** invent `check_mode` from legacy `check_interval_days` without asking 
 5. **Save the result only when there is a check interval.**
    - **No interval** - `check_mode: always`, or `check_mode` missing/unset: do **not** edit `docs/ADT-settings.yaml`. Do **not** set or update `last_checked`, `update_available`, or `upstream_pack_version`. Report in chat only. The rule runs again next session, so there is nothing to remember on disk.
    - **Interval** - `check_mode: interval`: set `upstream.last_checked` to today (YYYY-MM-DD), clear or set `update_available` / `upstream_pack_version` as appropriate, and write `ADT-settings.yaml` back. That stamp is how the next session knows whether `check_interval_days` has elapsed.
-6. Tell the user the result briefly:
-   - **Newer upstream** → offer `docs/templates/agent/skills/adt-template-sync/SKILL.md` (*Update the doc templates from Agentic Doc Templates and sync our live docs.*). Do **not** ZIP-download until they agree (unless they already asked to sync).
-   - **Same or older** → say templates look current; do not run template sync.
-7. On failed fetch (offline, 404, etc.) → say so once. Under **interval**, still update `last_checked` so you do not thrash every turn. Under **no interval**, do **not** write `last_checked` — once per session already stops a retry every turn; the next session tries again.
+6. Report only when actionable:
+   - **Newer upstream** → briefly report the newer version and offer `docs/templates/agent/skills/adt-template-sync/SKILL.md` (*Update the doc templates from Agentic Doc Templates and sync our live docs.*). Do **not** ZIP-download until they agree (unless they already asked to sync).
+   - **Same or older** → on an automatic session-start check, **stay silent** and continue normal work. Only say templates look current when the user explicitly asked to check. Do not run template sync.
+7. On failed fetch (offline, 404, etc.) → mention it briefly only if the user explicitly asked to check (on an automatic session-start check, continue silently). Under **interval**, still update `last_checked` so you do not thrash every turn. Under **no interval**, do **not** write `last_checked` — once per session already stops a retry every turn; the next session tries again.
 
 ## Do not
 
