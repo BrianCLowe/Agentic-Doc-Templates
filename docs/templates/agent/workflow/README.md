@@ -15,7 +15,7 @@ Procedures that run on demand are skills: [`skills/README.md`](../skills/README.
 | [`../skills/adt-reconcile/SKILL.md`](../skills/adt-reconcile/SKILL.md) | Reconcile specs & baseline invariants vs. code | Drift check / post-release or post-refactor audit |
 | [`../skills/adt-product-vision/SKILL.md`](../skills/adt-product-vision/SKILL.md) *(redirects from [`product-vision.md`](product-vision.md))* | §4.5 whole-product end-state | Product vision / map-vs-whole / *lock product shape* |
 | [`implement.md`](implement.md) | §3 which docs to open | Which files for this stem |
-| [`decisions.md`](decisions.md) | §10 Decisions | Product/UI preference capture |
+| [`decisions.md`](decisions.md) | §10 Decisions | Same-turn prefs & non-obvious "why" capture |
 | [`tooling.md`](tooling.md) | §11 Tooling | Project tools and services |
 | [`human-todo.md`](human-todo.md) | §13 Human-TODO | Human inbox |
 | [`extensions.md`](extensions.md) | §6–9 · §12 | Catalog / sub-index / split / Mermaid / game note |

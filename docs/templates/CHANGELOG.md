@@ -19,6 +19,18 @@
 
 ---
 
+## 2.16.2
+
+- **Live impact:** `rules`, `process-docs-only`
+- **Summary:** Widened same-turn spec capture in the always-on modular rule and `workflow/decisions.md` so any time the user explains a non-obvious "why" or intentional quirk that a future session might otherwise suspect is a bug, typo, or cleanup target (across any profile — greenfield, games, or legacy/shipped apps), the agent records it same-turn in the stem's spec (or offers when the stem has no spec yet).
+- **Changes:**
+  - `VERSION` — 2.16.1 → 2.16.2
+  - `agent/Modular_Documentation_Rule.mdc`, `agent/Modular_Documentation_Rule.instructions.md`: widened Session default step 5 from stem preference corrections alone to include non-obvious "why" explanations a future session might mistake for a bug
+  - `agent/workflow/decisions.md`: added trigger #3 (`Non-obvious "why" / intentional quirk`) covering all profiles, placement on standard vs. baseline specs (`Decisions`, `Domain Rules & Why`, `Invariants & Load-Bearing Quirks`, `Tombstones`), offer-don't-auto-create guard for unbaselined stems, and a doc-only scope note (inline `// WHY:` code comments stay repo-owned)
+  - `agent/Modular_Docs_Workflow.md`, `agent/workflow/README.md`, `help/IDEA_CAPTURE_TIPS.md`: synced paved-path summary and router wording
+  - `eval/cases/templates-readme-pack-owned.json`: pinned the widened rule and `workflow/decisions.md` contract
+- **Step B:** Bump Master Index Pack version. `rules`: refresh installed modular documentation rules via each enabled `tools/<key>.md` (no ask unless `customized: true`). No live feature or shared doc edits.
+
 ## 2.16.1
 
 - **Live impact:** `rules`, `process-docs-only`

@@ -34,7 +34,7 @@ Use when the stem is already **ready** under the docs profile and scope is uncha
 
 **Additive vs shape (one line):** On a `confirmed` Understanding, a new research angle / extra behavior / edge case that still fits **is / is not** → **spec**, keep `confirmed`. De-confirm / re-draft **only** on a significant shape change — full rule in [`skills/adt-understanding/SKILL.md`](skills/adt-understanding/SKILL.md#4-understanding-features--shared).
 
-**Same-turn prefs:** Product/UI correction that could be "improved away" -> spec **Decisions** ([`workflow/decisions.md`](workflow/decisions.md)).
+**Same-turn Decisions & "why":** Preference correction or non-obvious "why" / intentional quirk a future session might mistake for a bug -> spec **Decisions** (or baseline spec's **Domain Rules & Why** / **Invariants** / **Tombstones**) same turn ([`workflow/decisions.md`](workflow/decisions.md)).
 
 ---
 
@@ -52,7 +52,7 @@ Use when the stem is already **ready** under the docs profile and scope is uncha
 | Reconcile specs / baseline invariants against code | [`skills/adt-reconcile/SKILL.md`](skills/adt-reconcile/SKILL.md) |
 | Yes to cleaning leftover feature `*-TODO.md` files (post-2.10.1 sync offer; `auto-all` is not a yes; `Human-TODO.md` stays) | [`skills/adt-template-sync/TEMPLATE_SYNC_B.md#cleanout`](skills/adt-template-sync/TEMPLATE_SYNC_B.md#cleanout) (**B0.6 Cleanout** — does not start a template sync) |
 | Which docs to open for a stem | [`workflow/implement.md`](workflow/implement.md) (§3) |
-| Spec Decisions (product/UI) | [`workflow/decisions.md`](workflow/decisions.md) (§10) |
+| Spec Decisions (prefs & non-obvious "why" / quirks) | [`workflow/decisions.md`](workflow/decisions.md) (§10) |
 | Keep the tooling and services doc accurate | [`workflow/tooling.md`](workflow/tooling.md) (Section 11) |
 | Human inbox | [`workflow/human-todo.md`](workflow/human-todo.md) (Section 13) |
 | Catalog companions · sub-index · split large doc · Mermaid · game note | [`workflow/extensions.md`](workflow/extensions.md) (§6–9 · §12) |

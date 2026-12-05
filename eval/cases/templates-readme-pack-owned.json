@@ -84,6 +84,23 @@
         "must_not_contain": [
           "Omit `tools:` (do not guess tool names)"
         ]
+      },
+      {
+        "file": "docs/templates/agent/Modular_Documentation_Rule.mdc",
+        "must_contain": [
+          "non-obvious \"why\" explanations a future session might mistake for a bug",
+          "docs/templates/agent/workflow/decisions.md"
+        ],
+        "must_not_contain": []
+      },
+      {
+        "file": "docs/templates/agent/workflow/decisions.md",
+        "must_contain": [
+          "Non-obvious \"why\" / intentional quirk",
+          "any profile",
+          "**offer** to capture it"
+        ],
+        "must_not_contain": []
       }
     ]
   }
