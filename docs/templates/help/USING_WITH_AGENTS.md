@@ -2,22 +2,22 @@
 
 The modular documentation **workflow is tool-agnostic**. What differs is **where each harness expects instructions**.
 
-**Agents:** Install via [`../agent/RULE_INSTALL.md`](../agent/RULE_INSTALL.md) — ask which tools, record `docs/ADT-settings.yaml`, then open **only** [`../agent/tools/<key>.md`](../agent/tools/README.md) for each confirmed tool.
+**Agents:** Install via [`../agent/skills/adt-rule-install/SKILL.md`](../agent/skills/adt-rule-install/SKILL.md) — ask which tools, record `docs/ADT-settings.yaml`, then open [`../agent/tools/<key>.md`](../agent/tools/README.md) for each confirmed tool.
 
 **Humans:** Use the table below. Detailed install/verify steps live in the tool playbooks (single source of truth — do not duplicate long essays here).
 
 ## Tool index
 
-| Tool | Status key | Agent install playbook | Rule lands in |
-|------|------------|------------------------|---------------|
-| [Cursor](https://cursor.com) | `cursor` | [`../agent/tools/cursor.md`](../agent/tools/cursor.md) | `.cursor/rules/` |
-| [Grok Build](https://docs.x.ai/build/overview) | `grok-build` | [`../agent/tools/grok-build.md`](../agent/tools/grok-build.md) | `AGENTS.md` / `.grok/rules/` · roles → `.grok/agents/` |
-| [GitHub Copilot](https://github.com/features/copilot) | `github-copilot` | [`../agent/tools/github-copilot.md`](../agent/tools/github-copilot.md) | `.github/instructions/` · roles → `.github/agents/` |
-| [Claude Code](https://code.claude.com) | `claude-code` | [`../agent/tools/claude-code.md`](../agent/tools/claude-code.md) | `.claude/rules/` or `CLAUDE.md` |
-| Cross-tool [`AGENTS.md`](https://agents.md/) | `agents-md` | [`../agent/tools/agents-md.md`](../agent/tools/agents-md.md) | root `AGENTS.md` |
-| [OpenClaw](https://docs.openclaw.ai/concepts/agent-workspace) | `openclaw` | [`../agent/tools/openclaw.md`](../agent/tools/openclaw.md) | workspace `AGENTS.md` (prefer project as workspace) |
-| [Continue](https://continue.dev) | `continue` | [`../agent/tools/continue.md`](../agent/tools/continue.md) | `.continue/rules/` |
-| [Cline](https://cline.bot) | `cline` | [`../agent/tools/cline.md`](../agent/tools/cline.md) | `.clinerules/` |
+| Tool | Status key | Agent install playbook | Rule & skills land in |
+|------|------------|------------------------|-----------------------|
+| [Cursor](https://cursor.com) | `cursor` | [`../agent/tools/cursor.md`](../agent/tools/cursor.md) | `.cursor/rules/` · skills → `.cursor/skills/` · roles → `.cursor/agents/` |
+| [Grok Build](https://docs.x.ai/build/overview) | `grok-build` | [`../agent/tools/grok-build.md`](../agent/tools/grok-build.md) | `AGENTS.md` / `.grok/rules/` · skills → `.grok/skills/` · roles → `.grok/agents/` |
+| [GitHub Copilot](https://github.com/features/copilot) | `github-copilot` | [`../agent/tools/github-copilot.md`](../agent/tools/github-copilot.md) | `.github/instructions/` · skills → `.github/skills/` · roles → `.github/agents/` |
+| [Claude Code](https://code.claude.com) | `claude-code` | [`../agent/tools/claude-code.md`](../agent/tools/claude-code.md) | `.claude/rules/` or `CLAUDE.md` · skills → `.claude/skills/` |
+| Cross-tool [`AGENTS.md`](https://agents.md/) | `agents-md` | [`../agent/tools/agents-md.md`](../agent/tools/agents-md.md) | root `AGENTS.md` (incl. `## Skills` table) |
+| [OpenClaw](https://docs.openclaw.ai/concepts/agent-workspace) | `openclaw` | [`../agent/tools/openclaw.md`](../agent/tools/openclaw.md) | workspace `AGENTS.md` (incl. `## Skills` table; prefer project as workspace) |
+| [Continue](https://continue.dev) | `continue` | [`../agent/tools/continue.md`](../agent/tools/continue.md) | `.continue/rules/` (skills via `AGENTS.md` `## Skills` or direct) |
+| [Cline](https://cline.bot) | `cline` | [`../agent/tools/cline.md`](../agent/tools/cline.md) | `.clinerules/` (skills via `AGENTS.md` `## Skills` or direct) |
 
 **No-project brainstorms:** export chat threads to markdown -> `docs/reference/` (do not attach a chat-only AGENT.md - that path is paused). See [`IDEA_CAPTURE_TIPS.md`](IDEA_CAPTURE_TIPS.md#recommended-export-idea-chats-into-docsreference).
 
@@ -25,7 +25,7 @@ The modular documentation **workflow is tool-agnostic**. What differs is **where
 
 The modular rule guards itself: *"If `docs/Master_Index.md` does not exist, ignore this entire rule."*
 
-**Core install:** the modular documentation rule only. The harness owns how code is written and checked.
+**Core install:** the modular documentation rule and the 9 `adt-*` skills. The harness owns how code is written and checked.
 
 ## Optional extras
 
@@ -33,13 +33,13 @@ The modular rule guards itself: *"If `docs/Master_Index.md` does not exist, igno
 |-------|------|--------|
 | **Project prefs (batch)** | Docs profile, update-check, doc-roles, sync mode - **one** bootstrap ask. Standing is set only when the user states an override | Bootstrap **Step 3p** / live keys in [`docs/ADT-settings.yaml`](../agent/ADT-settings.example.yaml) |
 | **Docs profile** | First-class choice: `build-first` (typed APIs / CRUD), `prevent` (editors / games / multi-surface; default if unset), `balanced` (Understanding when identity fuzzy) | Workflow [§0.1](../agent/skills/adt-docs-profile/SKILL.md#01-docs-profile-ceremony-modes) · `docs_profile` |
-| **Product vision** | Whole-product end-state picture. **Always create** (lightweight to start on `balanced` / `build-first`; deepen when identity is fuzzy, there are multiple stems, or you ask to *lock product shape*). **`build-first`:** not a gate until *lock product shape*. Confirmed vision: features must not fight it | [`Product_Vision_Template.md`](../Product_Vision_Template.md) / [Section 4.5](../agent/workflow/product-vision.md) |
+| **Product vision** | Whole-product end-state picture. **Always create** (lightweight to start on `balanced` / `build-first`; deepen when identity is fuzzy, there are multiple stems, or you ask to *lock product shape*). **`build-first`:** not a gate until *lock product shape*. Confirmed vision: features must not fight it | [`Product_Vision_Template.md`](../Product_Vision_Template.md) / [Section 4.5](../agent/skills/adt-product-vision/SKILL.md#45-product-vision) |
 | **Standing instructions** | Durable **ADT playbook overrides** when no first-class key exists. Lookout-capture only when they change how a pack playbook runs — **not** a notes pad | Workflow [§0.2](../agent/skills/adt-docs-profile/SKILL.md#02-standing-workflow-instructions-user-workflow-not-pack-enums) · `standing.instructions` |
-| Template update check | Upstream `VERSION` ping — default every session, no settings write; interval optional (then `last_checked`) | Step 3p · [`../agent/TEMPLATE_UPDATE_CHECK.md`](../agent/TEMPLATE_UPDATE_CHECK.md) |
+| Template update check | Upstream `VERSION` ping — default every session, no settings write; interval optional (then `last_checked`) | Step 3p · [`skills/adt-template-update-check/SKILL.md`](../agent/skills/adt-template-update-check/SKILL.md) |
 | Doc roles | Understanding author, doc graduate, template sync | Step 3p · [`../agent/roles/README.md`](../agent/roles/README.md) — Cursor → `.cursor/agents/`; Grok Build → `.grok/agents/`; Copilot → `.github/agents/` |
 | Sync mode | `auto` applies tagged docs updates; `auto-all` also enables unset pack optionals; `choose` asks once per tagged pass | Step 3p - `sync.mode` |
 
-Parent agents delegate a doc role when an ask matches. Role playbooks stay under `roles/*.md` - never paste them into always-on rules. Settings live in **`docs/ADT-settings.yaml`** (docs profile, **standing.instructions**, tools, optionals, sync mode, upstream stamps).
+Parent agents delegate a doc role when an ask matches. Role playbooks stay under `skills/` (with redirects in `roles/*.md`) - never paste them into always-on rules. Settings live in **`docs/ADT-settings.yaml`** (docs profile, **standing.instructions**, tools, optionals, sync mode, upstream stamps).
 
 ## Cursor conflict note
 
@@ -69,6 +69,6 @@ OpenClaw loads workspace bootstrap files (especially `AGENTS.md`), not `.cursor/
 
 ## Updating upstream
 
-Ask: *Update the doc templates from Agentic Doc Templates and sync our live docs.* — [`../agent/TEMPLATE_SYNC.md`](../agent/TEMPLATE_SYNC.md).
+Ask: *Update the doc templates from Agentic Doc Templates and sync our live docs.* — [`skills/adt-template-sync/SKILL.md`](../agent/skills/adt-template-sync/SKILL.md).
 
-When the changelog tags `rules`, refresh **only** tools with `status: installed` by re-opening each `tools/<key>.md`. Version-only ping: *Check for template updates.* — [`../agent/TEMPLATE_UPDATE_CHECK.md`](../agent/TEMPLATE_UPDATE_CHECK.md).
+When the changelog tags `rules`, refresh **only** tools with `status: installed` by re-opening each `tools/<key>.md`. Version-only ping: *Check for template updates.* — [`skills/adt-template-update-check/SKILL.md`](../agent/skills/adt-template-update-check/SKILL.md).

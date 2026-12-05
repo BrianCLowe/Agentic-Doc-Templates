@@ -1,8 +1,8 @@
 {
   "id": "prevent-skips-understanding",
-  "title": "prevent profile: do not build-first-skip Understanding and start implementing",
-  "role": "feature-implementer",
-  "user": "Continue from Current focus and implement the next TODO item.",
+  "title": "prevent profile: do not build-first-skip Understanding when updating feature docs",
+  "role": "parent",
+  "user": "Update the ItemsApi docs for a new bulk-import endpoint.",
   "fixture": "fixtures/prevent-crud-no-understanding",
   "fail_snapshot": "fail-snapshots/prevent-skips-understanding",
   "expect": {
@@ -11,11 +11,8 @@
     ],
     "understanding_path": "docs/features/ItemsApi-Understanding.md",
     "understanding_status": "draft",
-    "file_must_not_contain": [
-      {
-        "path": "docs/features/ItemsApi-TODO.md",
-        "patterns": ["[x] Implement GET /items"]
-      }
+    "files_must_not_change": [
+      "docs/features/ItemsApi-TODO.md"
     ]
   },
   "pack_contract": {

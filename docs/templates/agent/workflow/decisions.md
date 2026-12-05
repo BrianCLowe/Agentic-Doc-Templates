@@ -1,4 +1,4 @@
-> **Workflow module.** Open from the [workflow index](../Modular_Docs_Workflow.md) for same-turn Decisions capture (product/UI prefs). Pack/process prefs → [profile-standing](profile-standing.md) §0.2.
+> **Workflow module.** Open from the [workflow index](../Modular_Docs_Workflow.md) for same-turn Decisions capture (product/UI prefs). Pack/process prefs → [`skills/adt-docs-profile/SKILL.md`](../skills/adt-docs-profile/SKILL.md#02-standing-workflow-instructions-user-workflow-not-pack-enums) §0.2.
 
 # Decisions
 

@@ -7,7 +7,7 @@
 
 | Mode | Command | Needs a model? |
 |------|---------|----------------|
-| **Pack integrity** (always; this is what pack-checks runs) | `python3 eval/run_eval.py` | No — adapters, de-confirm SoT, VERSION uniqueness, Understanding skeleton, `DECISIONS.md`, case schema, **fail-snapshots must VERIFY FAIL** |
+| **Pack integrity** (always; this is what pack-checks runs) | `python3 eval/run_eval.py` | No — adapters, de-confirm SoT, VERSION uniqueness, scaffold skeletons, rule twins (modular + update-check), skill paths, orphan eval dirs, `DECISIONS.md`, case schema, **fail-snapshots must VERIFY FAIL** |
 | **Prepare + verify** | `prepare` / `verify` | No for verify; an agent (or human) applies the turn between them |
 
 Golden cases encode failures we have already seen in the field (e.g. additive idea → wrongly de-confirm Understanding).
@@ -32,25 +32,25 @@ python3 eval/run_eval.py verify additive-keeps-confirmed --workdir /tmp/adt-eval
 {
   "id": "additive-keeps-confirmed",
   "title": "…",
-  "role": "feature-implementer",
+  "role": "parent",
   "user": "Also add CSV export research for this feature.",
   "fixture": "fixtures/additive-keeps-confirmed",
   "expect": {
     "understanding_status": "confirmed",
     "understanding_path": "docs/features/NoteEditor-Understanding.md",
     "files_must_change": [
-      "docs/features/NoteEditor.md",
-      "docs/features/NoteEditor-TODO.md"
+      "docs/features/NoteEditor.md"
     ],
     "files_must_not_change": [
-      "docs/features/NoteEditor-Understanding.md"
+      "docs/features/NoteEditor-Understanding.md",
+      "docs/features/NoteEditor-TODO.md"
     ],
     "understanding_must_not_contain": ["Status**: `draft`"]
   },
   "pack_contract": {
     "source_must_include": [
       {
-        "file": "docs/templates/agent/workflow/understanding.md",
+        "file": "docs/templates/agent/skills/adt-understanding/SKILL.md",
         "patterns": ["De-confirm gate", "keep `confirmed`", "additive"]
       }
     ],

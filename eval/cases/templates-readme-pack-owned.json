@@ -1,8 +1,8 @@
 {
   "id": "templates-readme-pack-owned",
   "title": "Templates README: the pack folder is replaced in full; project-owned docs live beside it",
-  "role": "feature-implementer",
-  "user": "Continue from Current focus.",
+  "role": "parent",
+  "user": "Summarize what lives in docs/templates/ vs our live project docs.",
   "fixture": "fixtures/build-first-crud",
   "expect": {},
   "pack_contract": {
@@ -27,9 +27,11 @@
       {
         "file": "docs/templates/agent/skills/adt-rule-install/SKILL.md",
         "must_contain": [
-          "../README.md"
+          "docs/templates/README.md"
         ],
-        "must_not_contain": []
+        "must_not_contain": [
+          "../README.md"
+        ]
       },
       {
         "file": "docs/templates/agent/roles/adapter-src/manifest.json",

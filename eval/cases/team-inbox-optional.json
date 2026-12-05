@@ -1,7 +1,7 @@
 {
   "id": "team-inbox-optional",
   "title": "Human-TODO is the one human inbox: what's left summarizes Open only, close needs the human's confirm, no roster file",
-  "role": "feature-implementer",
+  "role": "parent",
   "user": "What’s left on the human TODO?",
   "fixture": "fixtures/build-first-crud",
   "expect": {

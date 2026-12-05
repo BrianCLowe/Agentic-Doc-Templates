@@ -64,9 +64,9 @@ body:
   - type: input
     id: template_version
     attributes:
-      label: Template / workflow version (if known)
-      description: From Master_Index.md or Master_Index_Template.md
-      placeholder: "2.0"
+      label: Pack version (if known)
+      description: From docs/Master_Index.md or docs/templates/VERSION
+      placeholder: "2.x"
 
   - type: textarea
     id: prompt

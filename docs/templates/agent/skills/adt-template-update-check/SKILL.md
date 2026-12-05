@@ -13,11 +13,11 @@ See whether [Agentic Doc Templates](https://github.com/BrianCLowe/Agentic-Doc-Te
 ## Settings
 
 **Live:** `docs/ADT-settings.yaml`  
-**Example:** [`ADT-settings.example.yaml`](/docs/templates/agent/ADT-settings.example.yaml)
+**Example:** `docs/templates/agent/ADT-settings.example.yaml`
 
 This check is enabled only when `optional_rules.template-update-check.status` is `enabled` and an `upstream:` block is present (or can be created on enable).
 
-**Legacy:** If `docs/ADT-settings.yaml` is missing but `docs/upstream-status.yaml` exists → migrate into `ADT-settings.yaml` first ([`TEMPLATE_SYNC_B.md`](/docs/templates/agent/TEMPLATE_SYNC_B.md) B0.1), then continue. Do not invent checks against a missing settings file every turn.
+**Legacy:** If `docs/ADT-settings.yaml` is missing but `docs/upstream-status.yaml` exists → migrate into `ADT-settings.yaml` first (`docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` B0.1), then continue. Do not invent checks against a missing settings file every turn.
 
 ### Check mode (`upstream.check_mode`)
 
@@ -25,7 +25,7 @@ This check is enabled only when `optional_rules.template-update-check.status` is
 |------|----------|
 | **`always`** *(default / recommended)* | No check interval. Fetch upstream `VERSION` when the rule runs (typically once per session start, or when the user asks). Report if newer. **Do not write settings.** |
 | **`interval`** | Fetch only when `last_checked` is older than `check_interval_days` (default **7** if unset under interval mode), or when the user asks. **Write `last_checked` after a fetch** so the next session can skip. |
-| **missing / unset** | No interval yet. Treat as **`always`** for the fetch this session (**do not write settings**). Sync/bootstrap still runs the cadence ask ([`TEMPLATE_SYNC_B.md`](/docs/templates/agent/TEMPLATE_SYNC_B.md) B0.3) until `check_mode_recorded` is set. |
+| **missing / unset** | No interval yet. Treat as **`always`** for the fetch this session (**do not write settings**). Sync/bootstrap still runs the cadence ask (`docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` B0.3) until `check_mode_recorded` is set. |
 
 Do **not** invent `check_mode` from legacy `check_interval_days` without asking - leave cadence to B0.3 / bootstrap Step 3p.
 
@@ -59,8 +59,8 @@ Do **not** invent `check_mode` from legacy `check_interval_days` without asking 
    - **No interval** - `check_mode: always`, or `check_mode` missing/unset: do **not** edit `docs/ADT-settings.yaml`. Do **not** set or update `last_checked`, `update_available`, or `upstream_pack_version`. Report in chat only. The rule runs again next session, so there is nothing to remember on disk.
    - **Interval** - `check_mode: interval`: set `upstream.last_checked` to today (YYYY-MM-DD), clear or set `update_available` / `upstream_pack_version` as appropriate, and write `ADT-settings.yaml` back. That stamp is how the next session knows whether `check_interval_days` has elapsed.
 6. Tell the user the result briefly:
-   - **Newer upstream** → offer [`TEMPLATE_SYNC.md`](/docs/templates/agent/TEMPLATE_SYNC.md) (*Update the doc templates from Agentic Doc Templates and sync our live docs.*). Do **not** ZIP-download until they agree (unless they already asked to sync).
-   - **Same or older** → say templates look current; do not run TEMPLATE_SYNC.
+   - **Newer upstream** → offer `docs/templates/agent/skills/adt-template-sync/SKILL.md` (*Update the doc templates from Agentic Doc Templates and sync our live docs.*). Do **not** ZIP-download until they agree (unless they already asked to sync).
+   - **Same or older** → say templates look current; do not run template sync.
 7. On failed fetch (offline, 404, etc.) → say so once. Under **interval**, still update `last_checked` so you do not thrash every turn. Under **no interval**, do **not** write `last_checked` — once per session already stops a retry every turn; the next session tries again.
 
 ## Do not
@@ -94,5 +94,5 @@ Preserve the settings file itself across pack overwrites (`docs/ADT-settings.yam
 
 ## Related
 
-- Full pack refresh: [`TEMPLATE_SYNC.md`](/docs/templates/agent/TEMPLATE_SYNC.md)
-- Optional rule templates: `Template_Update_Check_Rule.mdc`, `Template_Update_Check_Rule.instructions.md`
+- Full pack refresh: `docs/templates/agent/skills/adt-template-sync/SKILL.md`
+- Optional rule templates: `docs/templates/agent/Template_Update_Check_Rule.mdc`, `docs/templates/agent/Template_Update_Check_Rule.instructions.md`

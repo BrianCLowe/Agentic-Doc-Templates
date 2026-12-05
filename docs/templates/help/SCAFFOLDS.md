@@ -1,17 +1,17 @@
 # Scaffolds vs teaching
 
-Live files under `docs/` are **fill-in blanks**. Teaching, examples, and "how to write this" live here in `help/` (humans) and in [`../agent/workflow/`](../agent/workflow/README.md) (agents). Do not copy sermons into a live Understanding, spec, Product-Vision, or Master Index At a Glance.
+Live files under `docs/` are **fill-in blanks**. Teaching, examples, and "how to write this" live here in `help/` (humans) and in [`../agent/skills/`](../agent/skills/README.md) and [`../agent/workflow/`](../agent/workflow/README.md) (agents). Do not copy sermons into a live Understanding, spec, Product-Vision, or Master Index At a Glance.
 
 | Live file | What you fill in | Humans read | Agents re-open when context is thin |
 |-----------|------------------|-------------|-------------------------------------|
-| `*-Understanding.md` | Shape blanks: is / is not, Relationship, Assumptions | This page + [`IDEA_CAPTURE_TIPS.md`](IDEA_CAPTURE_TIPS.md) | [`workflow/understanding.md`](../agent/workflow/understanding.md) |
-| Feature / shared **spec** | Contract: Architecture, Behavior, Acceptance, Decisions, Visual refs | [`USAGE.md`](USAGE.md) | [`workflow/understanding.md`](../agent/workflow/understanding.md) §2 |
+| `*-Understanding.md` | Shape blanks: is / is not, Relationship, Assumptions | This page + [`IDEA_CAPTURE_TIPS.md`](IDEA_CAPTURE_TIPS.md) | [`skills/adt-understanding/SKILL.md`](../agent/skills/adt-understanding/SKILL.md) |
+| Feature / shared **spec** | Contract: Architecture, Behavior, Acceptance, Decisions, Visual refs | [`USAGE.md`](USAGE.md) | [`skills/adt-doc-graduate/SKILL.md`](../agent/skills/adt-doc-graduate/SKILL.md) §2 |
 | `Master_Index.md` | Overview + Document Map | [`SETUP.md`](SETUP.md) | [`workflow/naming-layout.md`](../agent/workflow/naming-layout.md) |
-| `Product-Vision.md` | Whole-product is / is not + **end-state picture** + how the map fits | This page | [`workflow/product-vision.md`](../agent/workflow/product-vision.md) |
+| `Product-Vision.md` | Whole-product is / is not + **end-state picture** + how the map fits | This page | [`skills/adt-product-vision/SKILL.md`](../agent/skills/adt-product-vision/SKILL.md) |
 | `Human-TODO.md` / `Tooling.md` | Inbox / project tools and services | This pack's help | [`workflow/human-todo.md`](../agent/workflow/human-todo.md) - [`workflow/tooling.md`](../agent/workflow/tooling.md) |
 | `docs/decisions/` | Cross-cutting **why** | [`USAGE.md`](USAGE.md) | [`workflow/decisions.md`](../agent/workflow/decisions.md) |
 
-**Compaction / new session / memory loss:** Agents re-open the [workflow index](../agent/Modular_Docs_Workflow.md), then **only** the matching router module. Do not reconstruct procedure from the scaffold or from chat memory. Humans stay in `help/` — you do not need the playbooks.
+**Compaction / new session / memory loss:** Agents re-open the [workflow index](../agent/Modular_Docs_Workflow.md), then the matching router module (read another if the ask needs it). Do not reconstruct procedure from the scaffold or from chat memory. Humans stay in `help/` — you do not need the playbooks.
 
 ---
 
@@ -25,7 +25,7 @@ The agent always drafts `docs/Product-Vision.md` (lightweight to start under **b
 
 Empty Assumptions is correct when obvious defaults were locked. **`build-first`:** the file is destination-only until you *lock product shape* - it does not block spec work.
 
-A confirmed vision is the target the feature Understandings must fit. Procedure: [`workflow/product-vision.md`](../agent/workflow/product-vision.md).
+A confirmed vision is the target the feature Understandings must fit. Procedure: [`skills/adt-product-vision/SKILL.md`](../agent/skills/adt-product-vision/SKILL.md).
 
 ---
 
@@ -36,13 +36,13 @@ The agent drafts this file. You confirm **general feature shape**:
 1. **What this is** — category, metaphor, “feels like,” ownership, product-defining surface.
 2. **What this is NOT** — wrong category / wrong architecture identity. Not a backlog of “not built yet.”
 3. **Relationship** — extends / wraps / reuses vs greenfield.
-4. **Assumptions** — **real forks only.** Empty is correct when obvious defaults were locked in is / is not. Examples in `docs/reference/` are not the target unless you clearly set them as the target. A category enabler (prices; a sibling the product cannot be true without) is locked into **is** even when you did not say it ([`workflow/understanding.md`](../agent/workflow/understanding.md) §4). You may be **offered** an Assumptions clean-out pass (same section).
+4. **Assumptions** — **real forks only.** Empty is correct when obvious defaults were locked in is / is not. Examples in `docs/reference/` are not the target unless you clearly set them as the target. A category enabler (prices; a sibling the product cannot be true without) is locked into **is** even when you did not say it ([`skills/adt-understanding/SKILL.md`](../agent/skills/adt-understanding/SKILL.md) §4). You may be **offered** an Assumptions clean-out pass (same section).
 
 You are **not** signing off flows, API tables, or acceptance. Missing spec detail here is normal.
 
 When shape looks right, set **Status** to `confirmed` (or tell the agent to). If the docs describe the wrong *kind of thing*, say so - the agent revises the Understanding.
 
-Worked examples (too thin / right size / mini-spec, good vs bad is-not, lock vs invented assumption): [`workflow/understanding.md`](../agent/workflow/understanding.md) §4.
+Worked examples (too thin / right size / mini-spec, good vs bad is-not, lock vs invented assumption): [`skills/adt-understanding/SKILL.md`](../agent/skills/adt-understanding/SKILL.md) §4.
 
 ---
 

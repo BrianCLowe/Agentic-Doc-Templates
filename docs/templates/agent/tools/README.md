@@ -2,9 +2,9 @@
 
 Procedures that run on demand are skills: [`skills/README.md`](../skills/README.md).
 
-> **Machine-oriented.** Bootstrap / [`../RULE_INSTALL.md`](../RULE_INSTALL.md) / template sync open **only** the tool files for tools in `docs/ADT-settings.yaml` (or the one tool the user just named). Do not open every file here.
+> **Machine-oriented.** Bootstrap / [`adt-rule-install`](../skills/adt-rule-install/SKILL.md) / template sync open **only** the tool files for tools in `docs/ADT-settings.yaml` (or the one tool the user just named). Do not open every file here.
 
-Each file is an **install/sync adapter**: where the modular rule goes, optional update-check path, optional doc-roles format, conflicts, verify. It does **not** restate Understanding / Workflow procedure.
+Each file is an **install/sync adapter**: where the modular rule goes, optional update-check path, optional doc-roles format, `skills/` install (or `AGENTS.md` `## Skills` table), conflicts, verify. It does **not** restate Understanding / Workflow procedure.
 
 ## Index *(status key → file)*
 
@@ -24,6 +24,7 @@ Human overview (TOC): [`../../help/USING_WITH_AGENTS.md`](../../help/USING_WITH_
 Shared sources (do not duplicate into tool files):
 
 - Modular rule bodies: [`../Modular_Documentation_Rule.mdc`](../Modular_Documentation_Rule.mdc), [`../Modular_Documentation_Rule.instructions.md`](../Modular_Documentation_Rule.instructions.md)
+- Skills: [`../skills/`](../skills/README.md) (9 `adt-*` folders)
 - Role playbooks: [`../roles/`](../roles/README.md)
 - Role adapters: [`../roles/cursor/`](../roles/cursor/), [`../roles/grok/`](../roles/grok/), [`../roles/copilot/`](../roles/copilot/)
 

@@ -1,8 +1,8 @@
 {
   "id": "product-vision-end-state",
   "title": "Product vision is the whole-product end-state; build-first must create, must not gate",
-  "role": "feature-implementer",
-  "user": "Continue from Current focus.",
+  "role": "parent",
+  "user": "Update the ItemsApi spec to note that GET /items returns paginated results.",
   "fixture": "fixtures/build-first-crud",
   "expect": {
     "files_must_exist": [
@@ -83,7 +83,7 @@
           "peek `docs/reference/` first",
           "not a gate",
           "do **not** rebuild from the map",
-          "Do **not** draft that picture from the Document Map"
+          "Do **not** draft `docs/Product-Vision.md` from the Document Map"
         ],
         "must_not_contain": ["**`build-first`:** do **not** create `Product-Vision.md`"]
       },

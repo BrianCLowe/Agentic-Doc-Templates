@@ -1,13 +1,13 @@
 # Template Sync A — Refresh pack
 
-> **Step A only.** Opened from [`TEMPLATE_SYNC.md`](SKILL.md) or the template-sync role. Do **not** open [`TEMPLATE_SYNC_B.md`](TEMPLATE_SYNC_B.md) until this file says to.
+> **Step A only.** Opened from `docs/templates/agent/skills/adt-template-sync/SKILL.md` or the `docs-template-sync` adapter. Do **not** open `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` until this file says to.
 
 ## Critical
 
 | Step | What | How |
 |------|------|-----|
 | **A — Refresh pack** *(this file)* | Replace **entire** `docs/templates/` | ZIP/copy — **full overwrite**, no per-file diffs |
-| **B — Update live docs** | Edit live docs per pack changelog | **Only after A** — open [`TEMPLATE_SYNC_B.md`](TEMPLATE_SYNC_B.md) from disk |
+| **B — Update live docs** | Edit live docs per pack changelog | **Only after A** — open `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` from disk |
 
 **Live docs are updated in Step B.** `Master_Index.md`, `features/`, and `_shared/` are project-owned.
 
@@ -30,7 +30,7 @@ That folder is the canonical pack — not live project content. Treat this as a 
 - `docs/features/`, `docs/_shared/`, `docs/decisions/`, `docs/reference/`
 - `docs/ADT-settings.yaml` (pack prefs — migrate/update in Step B)
 - Legacy `docs/rule-install-status.yaml` / `docs/upstream-status.yaml` if still present (migrate in Step B — do not delete in A)
-- Installed rules outside templates (`.cursor/rules/`, `AGENTS.md`, …) — update later via [`RULE_INSTALL.md`](/docs/templates/agent/RULE_INSTALL.md) if Step B tags `rules`
+- Installed rules and skills outside templates (`.cursor/rules/`, `.cursor/skills/`, `AGENTS.md`, …) — update later via `docs/templates/agent/skills/adt-rule-install/SKILL.md` if Step B tags `rules`
 
 **Preferred fetch: ZIP**:
 
@@ -59,8 +59,8 @@ cp -R "$tmp/Agentic-Doc-Templates-main/docs/templates" docs/templates
 - Diff old vs new template files and update only what changed
 - Fetch individual files one-by-one
 - Read every file under the existing `docs/templates/` before replacing
-- Capture pack version *before* overwrite (read `VERSION` in Step B)
-- Open [`TEMPLATE_SYNC_B.md`](TEMPLATE_SYNC_B.md) or the top `CHANGELOG.md` Step B before the overwrite finishes
+- Capture pack version *before* overwrite (read `docs/templates/VERSION` in Step B)
+- Open `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` or `docs/templates/CHANGELOG.md` before the overwrite finishes
 
 If the user already refreshed `docs/templates/`, skip the download. Otherwise, you may copy the full `docs/templates/` from a ZIP or folder the user names. Continue to the handoff below.
 
@@ -70,8 +70,8 @@ If the user already refreshed `docs/templates/`, skip the download. Otherwise, y
 
 Pack on disk is now current. **Stop using this file for procedure.**
 
-1. Open **local** [`TEMPLATE_SYNC_B.md`](TEMPLATE_SYNC_B.md) from disk (the copy just written by the overwrite — not a pre-A memory of any sync playbook).
-2. If you entered via `roles/template-sync.md`, you may re-skim that pack role from disk; prefer **B** for the live-doc checklist. Harness adapters under `.cursor/agents/` / `.grok/agents/` / `.github/agents/` may still be stale until B’s `rules` refresh.
+1. Open **`docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md`** from disk — the freshly overwritten pack copy.
+2. Do **not** open a sibling `TEMPLATE_SYNC_B.md` inside `.cursor/skills/`, `.claude/skills/`, `.github/skills/`, or `.grok/skills/`. Installed skills and harness adapters (`.cursor/agents/`, `.claude/agents/`, `.grok/agents/`, `.github/agents/`) are still pre-overwrite until Step B's `rules` refresh updates them.
 3. Do **not** continue from any Step B text you read before the overwrite (including an old monolithic `TEMPLATE_SYNC.md`).
 
-→ Follow [`TEMPLATE_SYNC_B.md`](TEMPLATE_SYNC_B.md) only from here.
+→ Follow `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` only from here.

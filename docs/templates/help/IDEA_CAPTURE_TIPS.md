@@ -2,7 +2,7 @@
 
 You do not need to be a software developer to use these templates well. Agents guess when details are missing — and guesses drift from what you actually want. The fix is not “learn to code first”; it is **describing the idea in plain language** using the kinds of details below.
 
-Under **`prevent`** (or when an Understanding already exists), your answers in chat feed the agent's draft of [`Feature_Understanding_Template.md`](../Feature_Understanding_Template.md) — the file **the agent writes first** and **you confirm for shape / guardrails** (is / is not + real-fork Assumptions) before building. The **whole product** is a separate file: [`Product_Vision_Template.md`](../Product_Vision_Template.md) (`docs/Product-Vision.md`) — one end-state picture the features must fit, not a feature list. **`build-first`** is first-class for typed APIs / CRUD: spec from day one plus a lightweight Product-Vision (destination, not a gate). Understanding only if you *lock shape*. *Lock product shape* only when the whole product needs a confirm gate. That is **not** a full-spec review. You describe the idea; you do not need to write these files yourself. Examples in chat or `docs/reference/` are not the target unless you clearly set them as the target.
+Under **`prevent`** (or when an Understanding already exists), your answers in chat feed the agent's draft of [`Feature_Understanding_Template.md`](../Feature_Understanding_Template.md) — the file **the agent writes first** and **you confirm for shape / guardrails** (is / is not + real-fork Assumptions). The **whole product** is a separate file: [`Product_Vision_Template.md`](../Product_Vision_Template.md) (`docs/Product-Vision.md`) — one end-state picture the features must fit, not a feature list. **`build-first`** is first-class for typed APIs / CRUD: spec from day one plus a lightweight Product-Vision (destination, not a gate). Understanding only if you *lock shape*. *Lock product shape* only when the whole product needs a confirm gate. That is **not** a full-spec review. You describe the idea; you do not need to write these files yourself. Examples in chat or `docs/reference/` are not the target unless you clearly set them as the target.
 
 ---
 
@@ -35,7 +35,7 @@ One option that supports Grok, ChatGPT, Claude, Gemini, and others with **Markdo
 
 ### Split when identity differs *(agent duty — not part of your ask)*
 
-One Understanding / Document Map row = **one finished-feature identity**. If source material covers two things that do **different jobs**, agents should create **two rows** and two file sets without waiting for you to say “split.” You only need to correct them if they still merged unlike ideas. Methods of one kit stay on that kit’s spec + TODO until a slice is actually next — agents should still write covering TODOs for in-scope leftovers (not skip the backlog because they could write the spec). Do **not** add map rows for vague planned-only items. A terse “fully support this vendor API” is not a stub: the agent should expand from the public docs, not wait for you to name each facet.
+One Understanding / Document Map row = **one finished-feature identity**. If source material covers two things that do **different jobs**, agents should create **two rows** and two file sets without waiting for you to say “split.” You only need to correct them if they still merged unlike ideas. Methods of one kit stay on that kit’s spec (not a stack of empty spec files, and not a TODO). Do **not** add map rows for vague planned-only items. A terse “fully support this vendor API” is not a stub: the agent should expand from the public docs, not wait for you to name each facet.
 
 Day-to-day patterns: [`USAGE.md`](USAGE.md).
 
@@ -221,7 +221,7 @@ The **agent** drafts `FeatureName-Understanding.md` (or `_shared/ComponentName-U
 | Screenshots + similar/different | **spec** **Visual references** |
 | A few coarse "done" outcomes | **spec** **Acceptance** |
 
-Product-defining surface ("feels like one document") is **shape**. Module diagrams, APIs, full behavior, and the work backlog belong in the **spec** after you confirm shape. Agents should plan the confirmed target without you reminding them.
+Product-defining surface ("feels like one document") is **shape**. Module diagrams, APIs, and durable behavior belong in the **spec** after you confirm shape.
 
 Prompt the agent:
 

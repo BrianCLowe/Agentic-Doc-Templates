@@ -4,17 +4,17 @@ description: Bootstrap modular docs in a project from the Agentic Doc Templates 
 ---
 
 
-> Use when the user asks to set up, bootstrap, or initialize modular documentation in their project. Follow this **before** [`RULE_INSTALL.md`](/docs/templates/agent/RULE_INSTALL.md) (rules come after doc structure exists).
+> Use when the user asks to set up, bootstrap, or initialize modular documentation in their project. Follow this **before** `docs/templates/agent/skills/adt-rule-install/SKILL.md` (rules come after doc structure exists). **Parent session only** — do not install or spawn a `docs-bootstrap` harness adapter, because bootstrap installs the adapters.
 
 ## Goal
 
-Create the live `docs/` layout (Master_Index, feature folders, template pack in place) without leaving **this pack's** root `README.md`, `LICENSE.md`, or `CONTRIBUTING.md` in the project root when the user copied the whole template project.
+Create the live `docs/` layout (`Master_Index.md`, feature folders, template pack in place) without leaving **this pack's** root `README.md`, `LICENSE.md`, `CONTRIBUTING.md`, or maintainer files in the project when the user copied the whole template repo.
 
 ## Step 0 — How templates arrived (pick a path)
 
 | Situation | Action |
 |-----------|--------|
-| `docs/templates/` copied (full pack with `help/`, `agent/`, scaffolds) | Skip Step 1 (relocate) unless whole project. **Spot-check** pack (below) - do not walk the whole tree. |
+| `docs/templates/` copied (full pack with `help/`, `agent/`, scaffolds) | Skip Step 1 (relocate) unless whole project. **Spot-check** pack (below) — do not walk the whole tree. |
 | `docs/help/` and/or `docs/agent/` at `docs/` root (older layout) | Run **Step 0b — migrate layout**, then continue. |
 | Flat files only in `docs/templates/` (oldest layout) | Run **Step 0b — migrate layout**, then continue. |
 | Whole project copied into the project | Do Step 1 (auto-move clearly upstream root files; ask only if ambiguous). |
@@ -34,7 +34,7 @@ Reorganize without losing content. Target: **everything meta** lives under `docs
 | `docs/templates/Modular_Documentation_Rule.mdc`, `Modular_Documentation_Rule.instructions.md` (flat in templates) | `docs/templates/agent/` |
 | `docs/USING_WITH_AGENTS.md` (at `docs/` root) | `docs/templates/help/USING_WITH_AGENTS.md` |
 
-Fix internal links after moving (including Master Index links to the workflow). **Keep at `docs/templates/` root:** `VERSION`, the pack history file, `Master_Index_Template.md`, `Feature_*_Template.md`, `Decision_Template.md`, Tooling/Human_TODO/Product_Vision templates. **Keep in `docs/templates/agent/`:** `Modular_Docs_Workflow.md` (index), `workflow/` modules, `roles/` (incl. `adapter-src/`), `GENERATE_ROLE_ADAPTERS.md`, rule templates (`.mdc`, `.instructions.md`), bootstrap, rule install, template sync. (`chat-ui/` may exist as a paused stub - not a live path.)
+Fix internal links after moving (including Master Index links to the workflow). **Keep at `docs/templates/` root:** `VERSION`, `CHANGELOG.md`, `Master_Index_Template.md`, `Feature_*_Template.md`, `Decision_Template.md`, Tooling/Human_TODO/Product_Vision/Project_README templates. **Keep in `docs/templates/agent/`:** `Modular_Docs_Workflow.md` (index), `skills/`, `tools/`, `workflow/` modules, `roles/` (incl. `adapter-src/`), rule templates (`.mdc`, `.instructions.md`), legacy stubs (`BOOTSTRAP.md`, `RULE_INSTALL.md`, `TEMPLATE_SYNC*.md`, `TEMPLATE_UPDATE_CHECK.md`, `GENERATE_ROLE_ADAPTERS.md`), and `ADT-settings.example.yaml`. (`chat-ui/` may exist as a paused stub — not a live path.)
 
 ## Step 1 — Relocate upstream README, LICENSE, and CONTRIBUTING *(auto-move when clearly this pack)*
 
@@ -61,13 +61,13 @@ Fix internal links after moving (including Master Index links to the workflow). 
    - Do **not** delete — attribution stays in the project.
    - Mention the move briefly in the bootstrap summary — **no confirmation prompt**.
 
-4. Leave project-owned files alone. Suggest copying only `docs/templates/` next time (see [`../help/SETUP.md`](/docs/templates/help/SETUP.md)).
+4. Leave project-owned files alone. Suggest copying only `docs/templates/` next time (see `docs/templates/help/SETUP.md`).
 
 Do **not** overwrite a project-owned root `README.md`. If an upstream README is already under `agent/upstream/`, leave the user’s root README alone.
 
 ## Step 1b - Remove pack-only files
 
-**This pack's** `.github/` files are for [Agentic-Doc-Templates](https://github.com/BrianCLowe/Agentic-Doc-Templates) only (issue forms, Release workflow, **FUNDING.yml**). They must **not** stay in a user's app project. Bootstrap does **not** wipe all of `.github/` - only the gated files below.
+**This pack's** `.github/` files are for [Agentic-Doc-Templates](https://github.com/BrianCLowe/Agentic-Doc-Templates) only (issue forms, Release workflow, **FUNDING.yml**). They must **not** stay in a user's app project. Bootstrap does **not** wipe all of `.github/` — only the gated files below.
 
 When the whole template project was copied into a project:
 
@@ -94,19 +94,20 @@ When the whole template project was copied into a project:
 
 ## Step 1d — Remove upstream maintainer tooling (user projects)
 
-**This pack's** root `eval/`, root `scripts/` (maintainer helper), root **`DECISIONS.md`**, root **`VISION.md`**, and any leftover `docs/templates/agent/scripts/*.py` are for maintaining [Agentic-Doc-Templates](https://github.com/BrianCLowe/Agentic-Doc-Templates) itself. They must **not** stay in a user's app project. Adapter regeneration for pack editors is the markdown playbook [`GENERATE_ROLE_ADAPTERS.md`](/docs/templates/agent/GENERATE_ROLE_ADAPTERS.md) - **no Python**.
+**This pack's** root `eval/`, root `scripts/` (maintainer helper), root **`DECISIONS.md`**, root **`VISION.md`**, this pack's maintainer `docs/Human-TODO.md`, and any leftover `docs/templates/agent/scripts/*.py` are for maintaining [Agentic-Doc-Templates](https://github.com/BrianCLowe/Agentic-Doc-Templates) itself. They must **not** stay in a user's app project. Adapter regeneration for pack editors is the markdown playbook `docs/templates/agent/skills/adt-generate-role-adapters/SKILL.md` — **no Python**.
 
 When the whole template project was copied into a project:
 
 1. If project-root **`eval/`** exists **and** is this pack’s harness (e.g. `eval/run_eval.py`, `eval/cases/additive-keeps-confirmed.json`, or `eval/README.md` names Agentic Doc Templates / modular-docs behavioral eval) → **delete the entire `eval/` directory**.
-2. If project-root **`scripts/gen_role_adapters.py`** exists (upstream maintainer helper) -> **delete that file**. Remove root `scripts/` if it is empty afterward.
+2. If project-root **`scripts/gen_role_adapters.py`** exists (upstream maintainer helper) → **delete that file**. Remove root `scripts/` if it is empty afterward.
 3. If **`docs/templates/agent/scripts/`** exists with pack Python helpers (e.g. `gen_role_adapters.py`) from an older pack zip → **delete that directory** (the playbook replaced it).
 4. If `.github/workflows/pack-checks.yml` exists **and** is this pack’s integrity workflow (e.g. workflow `name: Pack checks`, runs `gen_role_adapters.py --check` and/or `eval/run_eval.py`) → **delete that file**. Remove `.github/workflows/` / `.github/` if empty afterward (same care as Step 1b — do not delete the user’s other workflows).
 5. If project-root **`DECISIONS.md`** exists **and** is this pack’s decision log (e.g. heading **Agentic Doc Templates — Pack decisions**, or it says bootstrap Step 1d deletes it) → **delete that file**. Do **not** delete the user’s own `docs/decisions/` or a project `DECISIONS.md` that is about *their* app.
 6. If project-root **`VISION.md`** exists **and** is this pack’s vision (e.g. heading **Agentic Doc Templates — Pack vision**, or it says bootstrap Step 1d deletes it) → **delete that file**. Do **not** delete the user’s `docs/Product-Vision.md` or a project vision that is about *their* app.
-7. Do **not** delete `docs/templates/agent/roles/adapter-src/` or [`GENERATE_ROLE_ADAPTERS.md`](/docs/templates/agent/GENERATE_ROLE_ADAPTERS.md) — those are pack files.
-8. Do **not** delete a user’s own `eval/` or `scripts/` that are clearly for their app (different README / no Agentic Doc Templates markers).
-9. Prefer copying only `docs/templates/` next time so maintainer folders never land in the project.
+7. If **`docs/Human-TODO.md`** exists **and** is clearly this pack’s own maintainer inbox (e.g. references `docs/templates/agent/...` or pack-maintainer decisions about Agentic Doc Templates playbooks rather than the user’s app) → **delete that file** (Step 3c will create a clean project `docs/Human-TODO.md`). Do **not** delete a user-owned `docs/Human-TODO.md`.
+8. Do **not** delete `docs/templates/agent/roles/adapter-src/` or `docs/templates/agent/skills/adt-generate-role-adapters/SKILL.md` — those are pack files.
+9. Do **not** delete a user’s own `eval/` or `scripts/` that are clearly for their app (different README / no Agentic Doc Templates markers).
+10. Prefer copying only `docs/templates/` next time so maintainer folders never land in the project.
 
 ## Step 2 — Create docs layout
 
@@ -151,15 +152,15 @@ Optional: `visuals/` for inspiration screenshots before a feature folder exists.
 
 **Pack spot-check** (enough to proceed — do not inventory every file):
 
-- `README.md`, `VERSION`, `CHANGELOG.md`, `agent/Modular_Docs_Workflow.md`, `agent/BOOTSTRAP.md`, `help/SETUP.md`
+- `README.md`, `VERSION`, `CHANGELOG.md`, `agent/Modular_Docs_Workflow.md`, `agent/skills/adt-bootstrap/SKILL.md`, `help/SETUP.md`
 
 If any of those are missing, expand the inventory below and run Step 0b if layout looks old. Otherwise continue.
 
 **Full inventory** *(only if spot-check fails):*
 
-- **Root:** `README.md` (pack-owned warning), `VERSION`, the pack history file, `Master_Index_Template.md`, `Feature_Spec_Template.md`, `Feature_Understanding_Template.md`, `Decision_Template.md`, `Tooling_Template.md`, `Human_TODO_Template.md`, `Product_Vision_Template.md`
+- **Root:** `README.md` (pack-owned warning), `VERSION`, `CHANGELOG.md`, `Master_Index_Template.md`, `Feature_Spec_Template.md`, `Feature_Understanding_Template.md`, `Decision_Template.md`, `Tooling_Template.md`, `Human_TODO_Template.md`, `Product_Vision_Template.md`, `Project_README_Template.md`
 - **`help/`:** `SETUP.md`, `USAGE.md`, `SCAFFOLDS.md`, `IDEA_CAPTURE_TIPS.md`, `USING_WITH_AGENTS.md`
-- **`agent/`:** `Modular_Docs_Workflow.md`, `workflow/` (modules), `roles/` (+ `adapter-src/`), `GENERATE_ROLE_ADAPTERS.md`, `BOOTSTRAP.md`, `RULE_INSTALL.md`, `TEMPLATE_SYNC.md`, `TEMPLATE_SYNC_A.md`, `TEMPLATE_SYNC_B.md`, `TEMPLATE_UPDATE_CHECK.md`, `Modular_Documentation_Rule.mdc`, `Modular_Documentation_Rule.instructions.md`, `Template_Update_Check_Rule.mdc`, `Template_Update_Check_Rule.instructions.md`, `ADT-settings.example.yaml`
+- **`agent/`:** `Modular_Docs_Workflow.md`, `skills/` (canonical playbooks), `tools/` (per-harness installers), `workflow/` (modules), `roles/` (+ `adapter-src/`), `GENERATE_ROLE_ADAPTERS.md`, `BOOTSTRAP.md`, `RULE_INSTALL.md`, `TEMPLATE_SYNC.md`, `TEMPLATE_SYNC_A.md`, `TEMPLATE_SYNC_B.md`, `TEMPLATE_UPDATE_CHECK.md`, `Modular_Documentation_Rule.mdc`, `Modular_Documentation_Rule.instructions.md`, `Template_Update_Check_Rule.mdc`, `Template_Update_Check_Rule.instructions.md`, `ADT-settings.example.yaml`
 
 Run Step 0b if any setup files are still at `docs/` root or flat in `docs/templates/`.
 
@@ -171,7 +172,7 @@ If `docs/Master_Index.md` does not exist:
 2. Replace bracketed placeholders; set **Pack version** from local `docs/templates/VERSION`.
 3. Fill Document Map (§3) from **this conversation and Project Profile** — do not leave §3.2 empty if the user named **features**. Leave **§3.1 Shared empty** unless the user named a truly shared, project-owned piece used by multiple features — do **not** invent `_shared/` rows or dump engine/framework overview (e.g. generic Unreal notes) there. Open README only if overview/map are empty. Do **not** invent features from a codebase scan.
 
-If `Master_Index.md` already exists → do not overwrite; offer [`TEMPLATE_SYNC.md`](/docs/templates/agent/TEMPLATE_SYNC.md) instead.
+If `Master_Index.md` already exists → do not overwrite; offer `docs/templates/agent/skills/adt-template-sync/SKILL.md` instead.
 
 ## Step 3b — Create live Tooling.md
 
@@ -188,7 +189,7 @@ If it already exists → do not overwrite; offer to update rows when the stack c
 If `docs/Human-TODO.md` does not exist:
 
 1. Copy from `docs/templates/Human_TODO_Template.md`.
-2. Add Open rows for any human-gated needs implied by the conversation / Document Map: `procure` (keys/portals), `decide`, or `waiting`. If none yet, leave the Open **list** empty (not a table - Workflow Section 13).
+2. Add Open rows for any human-gated needs implied by the conversation / Document Map: `procure` (keys/portals), `decide`, or `waiting`. If none yet, leave the Open **list** empty (not a table — `docs/templates/agent/workflow/human-todo.md` §13).
 3. Ensure Master Index §3.3 / §3.4 link to `Human-TODO.md`.
 
 If it already exists, add newly discovered human-gated needs (procure / decide / waiting); do not wipe user-completed rows.
@@ -197,15 +198,14 @@ If it already exists, add newly discovered human-gated needs (procure / decide /
 
 If root `README.md` does **not** exist (Step 1 already moved a pack README aside):
 
-1. Copy [`../Project_README_Template.md`](/docs/templates/Project_README_Template.md) to root `README.md`.
+1. Copy `docs/templates/Project_README_Template.md` to root `README.md`.
 2. Replace `[Project name]` and the one-or-two-sentence line from this conversation or Master Index §1. Leave the sentence as a blank if you do not know it. Do **not** paste Product-Vision, the Document Map, or the services table.
 
 If a project-owned root `README.md` exists → **do not overwrite**. Do not add a second readme.
 
-
 ## Step 3p — Project preferences *(one batch ask — before Step 3v / 3d)*
 
-**Mandatory:** Present **and explain** every still-unset preference below in **one** user-facing message. Do **not** drip-feed separate quizzes across later steps for the same keys. Skip only keys already set in `docs/ADT-settings.yaml`. Create/update that file from [`ADT-settings.example.yaml`](/docs/templates/agent/ADT-settings.example.yaml) when recording. Do **not** copy a `standing:` key from the example - omit it unless they already stated a playbook override.
+**Mandatory:** Present **and explain** every still-unset preference below in **one** user-facing message. Do **not** drip-feed separate quizzes across later steps for the same keys. Skip only keys already set in `docs/ADT-settings.yaml`. Create/update that file from `docs/templates/agent/ADT-settings.example.yaml` when recording. Do **not** copy a `standing:` key from the example — omit it unless they already stated a playbook override.
 
 **You must include** (when unset):
 
@@ -214,7 +214,7 @@ If a project-owned root `README.md` exists → **do not overwrite**. Do not add 
 | A | **Docs profile** (which docs to write) | `docs_profile.mode` | Spec, and Understanding when the profile requires it. **Required before Step 3d** file create. Not a coding gate. |
 | B | **Template update checks** | `optional_rules.template-update-check` | Optional upstream VERSION ping |
 | C | **Doc roles** | `optional_rules.doc-roles` | Optional. Understanding author, doc graduate, template sync. If installed, heavier doc moments leave the parent session so it stays slim. |
-| D | **Pack sync mode** | `sync.mode` | How TEMPLATE_SYNC handles live optionals |
+| D | **Pack sync mode** | `sync.mode` | How template sync handles live optionals |
 
 ### How to present *(agent requirements)*
 
@@ -226,15 +226,15 @@ If a project-owned root `README.md` exists → **do not overwrite**. Do not add 
 
 ### A — Docs profile *(options to explain)*
 
-**Words home:** open [`workflow/profile-standing.md`](/docs/templates/agent/workflow/profile-standing.md) §0.1 and present the mode table **When to use** column plus the **Suggest once** plain-language lines. Do **not** restate the three modes here. Ask once inside this batch. Required before Step 3d. Unset still means **`prevent`** until they answer. Suggest with citations when `docs/reference/` has them.
+**Words home:** open `docs/templates/agent/skills/adt-docs-profile/SKILL.md` §0.1 and present the mode table **When to use** column plus the **Suggest once** plain-language lines. Do **not** restate the three modes here. Ask once inside this batch. Required before Step 3d. Unset still means **`prevent`** until they answer. Suggest with citations when `docs/reference/` has them.
 
 ### B — Template update checks
 
-Explain: optional rule pings upstream `VERSION` only; then they can TEMPLATE_SYNC. Default cadence **`always`** (per session) or **`interval`**. Options: **enable** (always or interval) / **decline**.
+Explain: optional rule pings upstream `VERSION` only; then they can run template sync. Default cadence **`always`** (per session) or **`interval`**. Options: **enable** (always or interval) / **decline**.
 
 ### C — Doc roles
 
-Explain: optional understanding-author, doc-graduate, and template-sync adapters. **Why enable:** heavier doc moments run in a role, so the parent session stays slim instead of holding that work. Short asks still work without install — the same work then stays in the parent. Bootstrap stays in this session. Options: **enable** / **decline**.
+Explain: optional `understanding-author`, `doc-graduate`, and `docs-template-sync` adapters. **Why enable:** heavier doc moments run in a role, so the parent session stays slim instead of holding that work. Short asks still work without install — the same work then stays in the parent. Bootstrap stays in this session. Options: **enable** / **decline**.
 
 ### D — Pack sync mode
 
@@ -246,19 +246,19 @@ Explain: optional understanding-author, doc-graduate, and template-sync adapters
 
 ### Standing — do not quiz
 
-Do **not** ask “any standing notes?” after A–E. Missing `standing:` is correct. Write `standing.instructions` only if they **already** stated a playbook override this conversation and no first-class key fits (Workflow §0.2). Do **not** invent bullets. **Write-in (not a quiz, not an eighth mode):** a docs or sync override the enums do not cover is one standing bullet. Do not invent a settings enum for it.
+Do **not** ask “any standing notes?” after A–D. Missing `standing:` is correct. Write `standing.instructions` only if they **already** stated a playbook override this conversation and no first-class key fits (`docs/templates/agent/skills/adt-docs-profile/SKILL.md` §0.2). Do **not** invent bullets or a new settings enum for a docs or sync override.
 
 Explicit later (any preference): *Set docs profile to …* / *Set sync to …* / *Add standing note: …* / enable-decline optionals.
 
 ## Step 3v — Create live Product-Vision.md *(whole-product end-state)*
 
-Read `docs_profile.mode` (unset → **prevent**). See [`workflow/product-vision.md`](/docs/templates/agent/workflow/product-vision.md) §4.5.
+Read `docs_profile.mode` (unset → **prevent**). See `docs/templates/agent/skills/adt-product-vision/SKILL.md` §4.5.
 
 | Profile | Action |
 |---------|--------|
-| **`prevent`** | If `docs/Product-Vision.md` is missing -> copy [`Product_Vision_Template.md`](/docs/templates/Product_Vision_Template.md). **Peek `docs/reference/` first** if it has files (prefer the newest idea/identity sources, or user-pointed files; skip vendor and API dumps unless they define the product). Draft **What this product is / is NOT** + **End-state picture** from those + this conversation (lock obvious; empty Assumptions OK). Status `draft`; user confirms product shape. **Do not** build the picture from the Document Map / feature files. **How the map fits** stays empty until Step 3d, then fill from **existing** map rows only (one line each). Link from Master Index Key Locations / Section 3.4. |
+| **`prevent`** | If `docs/Product-Vision.md` is missing → copy `docs/templates/Product_Vision_Template.md`. **Peek `docs/reference/` first** if it has files (prefer the newest idea/identity sources, or user-pointed files; skip vendor and API dumps unless they define the product). Draft **What this product is / is NOT** + **End-state picture** from those + this conversation (lock obvious; empty Assumptions OK). Status `draft`; user confirms product shape. **Do not** build the picture from the Document Map / feature files. **How the map fits** stays empty until Step 3d, then fill from **existing** map rows only (one line each). Link from Master Index Key Locations / §3.4. |
 | **`balanced`** | **Always create** a lightweight file if missing (same peek + draft). Deepen when they named **2+ features**, whole-product identity is fuzzy, or they asked *lock product shape*. |
-| **`build-first`** | **Always create** a lightweight file if missing (same peek + draft). Deepen when identity is fuzzy, there are multiple stems, or the user asks to *lock product shape*. **Not a gate** - do not wait for confirm before coding. Leave **Confirmed with user** empty until *lock product shape*. |
+| **`build-first`** | **Always create** a lightweight file if missing (same peek + draft). Deepen when identity is fuzzy, there are multiple stems, or the user asks to *lock product shape*. **Not a gate** — destination-only; not a gate until *lock product shape* + confirm. Leave **Confirmed with user** empty until *lock product shape*. |
 
 Do **not** invent a feature checklist as the end-state picture. Do **not** invent stems. After Step 3d, return here once to fill **How the map fits**.
 
@@ -266,13 +266,12 @@ If the file already exists → do not overwrite; offer to update the picture / m
 
 ## Step 3d — Create files for every Document Map row *(mandatory)*
 
-**A Document Map row is not documentation.** If you put a feature or shared component in §3.1 / §3.2, you **must** create the **profile default file set** in the same session (Workflow §0 / §0.1). Read `docs_profile.mode` (unset → **prevent**).
+**A Document Map row is not documentation.** If you put a feature or shared component in §3.1 / §3.2, you **must** create the **profile default file set** in the same session (`docs/templates/agent/Modular_Docs_Workflow.md` §0 / `docs/templates/agent/skills/adt-docs-profile/SKILL.md` §0.1). Read `docs_profile.mode` (unset → **prevent**).
 
 | File | `prevent` | `balanced` | `build-first` |
 |------|-----------|------------|--------------|
 | `*.md` spec | always (stub OK) | always | always |
 | `*-Understanding.md` | always (`draft`) | when identity ambiguous / multi-surface / split / user asked; else optional | only if user asked *lock shape* |
-
 
 **Do not:**
 
@@ -293,90 +292,50 @@ After 3d: fill **How the map fits** from the map rows you just created (one line
 
 ## Step 4 — Tell the user what's next
 
-1. Confirm or correct Section 1 (Project Overview), Document Map, `docs/Tooling.md`, and `docs/Human-TODO.md`. Confirm **preferences** recorded in Step 3p (docs profile, sync, optionals). If `docs/Product-Vision.md` is `draft` under **prevent** — user reviews **whole-product** shape (is / is not + end-state picture), not a feature list. Under **build-first**, the file is destination-only — do **not** wait for confirm before coding.
+1. Confirm or correct Section 1 (Project Overview), Document Map, `docs/Tooling.md`, and `docs/Human-TODO.md`. Confirm **preferences** recorded in Step 3p (docs profile, sync, optionals). If `docs/Product-Vision.md` is `draft` under **prevent** — user reviews **whole-product** shape (is / is not + end-state picture), not a feature list. Under **build-first**, the file is destination-only; not a gate until *lock product shape* + confirm.
 2. If draft `-Understanding.md` files exist — the user can correct **shape**. Draft is not a coding gate. Under **build-first**, point at the spec.
 3. Point at **Open** items on `Human-TODO.md` — things only the human can close (procure, decide, waiting).
-4. After they confirm an Understanding (when used), graduate durable content into the spec ([`../help/SETUP.md`](/docs/templates/help/SETUP.md)). Under build-first, grow the spec as the harness builds.
+4. After they confirm an Understanding (when used), graduate durable content into the spec (`docs/templates/help/SETUP.md`). Under `build-first`, grow the spec as the harness builds.
 5. **Preference catch-up:** if any Step 3p key is still unset, re-present **only** the missing rows (same explanations as 3p) before finishing.
-6. Optional: run [`RULE_INSTALL.md`](/docs/templates/agent/RULE_INSTALL.md) for agent rules (asks per tool, records in `docs/ADT-settings.yaml`). It installs the modular rule and the pack skills for each installed tool, plus doc-roles or update-check when enabled in 3p.
+6. Optional: run `docs/templates/agent/skills/adt-rule-install/SKILL.md` for agent rules (asks per tool, records in `docs/ADT-settings.yaml`). It installs the modular rule and the pack skills for each installed tool, plus doc-roles or update-check when enabled in 3p.
 
 ### Preference detail (reference — already covered in Step 3p)
 
 | Topic | On enable / choose |
 |-------|--------------------|
 | Template update-check **yes** | Set `optional_rules.template-update-check` enabled; `upstream:` + `local_pack_version`; `check_mode` always or interval + `check_mode_recorded` |
-| Doc roles **yes** | `optional_rules.doc-roles` enabled; install adapters via each `tools/<key>.md` on RULE_INSTALL |
+| Doc roles **yes** | `optional_rules.doc-roles` enabled; install adapters via each `docs/templates/agent/tools/<key>.md` on rule install |
 | Update-check / roles **no** | Record `declined` |
 | Explicit later | *Enable template update checks* / *Enable optional doc roles* / *Set sync to ...* / *Set docs profile to ...* |
 
 ## Do not
 
+- Install or spawn a `docs-bootstrap` harness adapter — parent session only, because bootstrap installs the adapters.
+- Implement application features during bootstrap, or run template sync unless the user asked for sync instead of bootstrap.
 - Overwrite an existing project `README.md` that is not the upstream template readme.
 - Put project feature content into `docs/templates/` (templates stay canonical reference only).
 - Create `docs/help/` or `docs/agent/` at docs root — those belong inside `docs/templates/`.
 - Leave Agentic Doc Templates `.github/ISSUE_TEMPLATE/`, `.github/workflows/release.yml`, `.github/workflows/pack-checks.yml`, or `.github/FUNDING.yml` in a user project — delete them (Step 1b / 1d).
-- Leave the pack's own `.cursor/environment.json` (Cloud Agent env config) in a user project on a whole-project copy - delete it (Step 1c); keep the user's own env/rules.
+- Leave the pack's own `.cursor/environment.json` (Cloud Agent env config) in a user project on a whole-project copy — delete it (Step 1c); keep the user's own env/rules.
 - Leave `.cursor/skills/pack-release-tag/` when that skill's `name:` is `pack-release-tag` — delete that directory (Step 1c); keep the user's other skills.
-- Leave upstream root **`eval/`**, root **`scripts/gen_role_adapters.py`**, or leftover **`docs/templates/agent/scripts/*.py`** in a user project on a whole-project copy - delete them (Step 1d); keep [`GENERATE_ROLE_ADAPTERS.md`](/docs/templates/agent/GENERATE_ROLE_ADAPTERS.md).
+- Leave upstream root **`eval/`**, root **`scripts/gen_role_adapters.py`**, this pack's maintainer **`docs/Human-TODO.md`**, or leftover **`docs/templates/agent/scripts/*.py`** in a user project on a whole-project copy — delete them (Step 1d); keep `docs/templates/agent/skills/adt-generate-role-adapters/SKILL.md` and any user-owned `docs/Human-TODO.md`.
 - Ask before moving root files that are **clearly** upstream (Agentic Doc Templates / Brian Lowe / BrianCLowe markers) — just move them.
-- Finish bootstrap with a filled Document Map but **no** feature/shared files on disk.
-- Put a human errand anywhere but `docs/Human-TODO.md` (Workflow §13).
+- Fill §3.1 `_shared/` with filler rows, or finish bootstrap with a filled Document Map and **no** feature/shared files on disk.
+- Put a human errand anywhere but `docs/Human-TODO.md` (`docs/templates/agent/workflow/human-todo.md` §13).
 - Drip-feed preference quizzes when Step 3p already covers them — **one batch**.
-- Silent-default `sync.mode`.
-- Skip Step 3p (or stay silent about unset prefs) because the user did not ask — present and explain; record decisions.
+- Silent-default `sync.mode`, or skip Step 3p (or stay silent about unset prefs) because the user did not ask — present and explain; record decisions.
 - Keep writing `docs/rule-install-status.yaml` / `docs/upstream-status.yaml` on new projects — use `docs/ADT-settings.yaml` only.
 
 ## Example user prompts
 
 - "Bootstrap modular docs in this project."
 - "Set up the Agentic Doc Templates documentation structure."
-- "I copied the whole template pack - clean up and initialize docs."
+- "I copied the whole template pack — clean up and initialize docs."
 
 ## Related
 
-- Human setup guide: [`../help/SETUP.md`](/docs/templates/help/SETUP.md)
-- **How to use** (chat → docs, ideas, design docs): [`../help/USAGE.md`](/docs/templates/help/USAGE.md)
-- Rule install (after bootstrap): [`RULE_INSTALL.md`](/docs/templates/agent/RULE_INSTALL.md)
-- Template sync (updates): [`TEMPLATE_SYNC.md`](/docs/templates/agent/TEMPLATE_SYNC.md)
-- Cheap update ping: [`TEMPLATE_UPDATE_CHECK.md`](/docs/templates/agent/TEMPLATE_UPDATE_CHECK.md)
-## Parent-session checklist
-
-
-> **Not a harness subagent.** Parent follows this (or [`../BOOTSTRAP.md`](/docs/templates/agent/BOOTSTRAP.md)) **in this session**. Bootstrap **installs** doc-role adapters — a `docs-bootstrap` adapter cannot exist until after the job it was meant to do. Do **not** install or spawn `docs-bootstrap`.
-
-**Job:** First-time modular docs layout for a project. Thin wrapper — do not invent a second bootstrap procedure.
-
-**Canonical procedure:** [`../BOOTSTRAP.md`](/docs/templates/agent/BOOTSTRAP.md) only.
-
-## When to invoke
-
-- User asks to bootstrap / init modular docs
-- User says: *Bootstrap role*, *follow roles/bootstrap.md*
-
-## Inputs
-
-1. [`../BOOTSTRAP.md`](/docs/templates/agent/BOOTSTRAP.md) — follow it end-to-end
-2. Files that playbook names (Master Index template, scaffolds, conversation / reference sources it tells you to use)
-
-**Do not** open TEMPLATE_SYNC, the roles catalog beyond this file, or unrelated features.
-
-## Steps
-
-1. Open `docs/templates/agent/BOOTSTRAP.md`.
-2. Execute its steps in order — **Step 3p** (one-batch project preferences: profile, optionals, sync) **before** Step 3d file create; Step 4 only catch-up missing prefs.
-3. Doc-roles / update-check / sync are part of **Step 3p** (or a later RULE_INSTALL / explicit ask) — do not enable silently.
-4. Stop when BOOTSTRAP’s “Tell the user what's next” is done.
-
-## Stop when
-
-- Live `docs/Master_Index.md` and the layout BOOTSTRAP requires exist, and
-- You have reported next steps to the user
-
-## Do not
-
-- Implement application features during bootstrap
-- Fill §3.1 `_shared/` with filler rows
-- Overwrite a real project README that is not the upstream template readme
-- Install always-on competing skill packs
-- Run template sync unless the user asked for sync instead of bootstrap
-- Install or spawn a `docs-bootstrap` harness adapter (parent-only — same reason as `orchestrator`)
+- Human setup guide: `docs/templates/help/SETUP.md`
+- **How to use** (chat → docs, ideas, design docs): `docs/templates/help/USAGE.md`
+- Rule install (after bootstrap): `docs/templates/agent/skills/adt-rule-install/SKILL.md`
+- Template sync (updates): `docs/templates/agent/skills/adt-template-sync/SKILL.md`
+- Cheap update ping: `docs/templates/agent/skills/adt-template-update-check/SKILL.md`

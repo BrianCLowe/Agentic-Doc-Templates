@@ -1,4 +1,4 @@
-> **Workflow module.** Open from the [workflow index](../Modular_Docs_Workflow.md) when deciding `_shared/` vs feature. Do not load other modules unless the index routes you there.
+> **Workflow module.** Open from the [workflow index](../Modular_Docs_Workflow.md) when deciding `_shared/` vs feature. Start here; read another module if the ask needs it.
 
 # Shared components
 

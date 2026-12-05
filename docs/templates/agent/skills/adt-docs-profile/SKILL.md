@@ -3,13 +3,13 @@ name: adt-docs-profile
 description: Suggest, record, or change the docs profile, and apply standing playbook overrides that need a full procedure. Use when docs_profile is unset, the user says set docs profile, or standing instructions need a cleanout or an upgrade.
 ---
 
-> **Workflow module.** Open from the [workflow index](/docs/templates/agent/Modular_Docs_Workflow.md) only when docs profile or standing-instructions procedure is needed. Do not load other modules unless the index routes you there.
+> **Workflow module.** Open from `docs/templates/agent/Modular_Docs_Workflow.md` when docs profile or standing-instructions procedure is needed. Start here; read another module if the ask needs it.
 
 # Docs profile & standing instructions
 
 ## 0.1 Docs profile *(ceremony modes)*
 
-**Live setting:** `docs/ADT-settings.yaml` → `docs_profile.mode` (`prevent` | `balanced` | `build-first`). Example: [`ADT-settings.example.yaml`](/docs/templates/agent/ADT-settings.example.yaml).
+**Live setting:** `docs/ADT-settings.yaml` → `docs_profile.mode` (`prevent` | `balanced` | `build-first`). Example: `docs/templates/agent/ADT-settings.example.yaml`.
 
 **Legacy value:** `ship-first` is `build-first`. When you read it, rewrite the setting to `build-first` the same turn (sync does this in TEMPLATE_SYNC **B0.1b**). Do not re-ask. Do not treat it as unset.
 
@@ -23,7 +23,7 @@ The profile chooses **which docs to write**. It is not a coding gate. A `draft` 
 
 **Always required (all modes):** Master Index + Document Map, **spec**. Human inbox rules (§13) when a human must act. Catalog / decisions remain optional per their own sections.
 
-**Product vision** (`docs/Product-Vision.md` - whole-product end-state): **always create** (all profiles; unset -> prevent). **`prevent`** -> `draft` + user confirms product shape. **`balanced`** -> lightweight; deepen when 2+ stems / fuzzy whole / *lock product shape*. **`build-first`** -> lightweight destination to start; deepen when identity is fuzzy, there are multiple stems, or the user asks to *lock product shape*; **not a gate** until *lock product shape* + confirm. Confirmed -> feature work must not fight it. [`product-vision.md`](/docs/templates/agent/workflow/product-vision.md) Section 4.5.
+**Product vision** (`docs/Product-Vision.md` - whole-product end-state): **always create** (all profiles; unset -> prevent). **`prevent`** -> `draft` + user confirms product shape. **`balanced`** -> lightweight; deepen when 2+ stems / fuzzy whole / *lock product shape*. **`build-first`** -> lightweight destination to start; deepen when identity is fuzzy, there are multiple stems, or the user asks to *lock product shape*; **not a gate** until *lock product shape* + confirm. Confirmed -> feature work must not fight it. `docs/templates/agent/skills/adt-product-vision/SKILL.md` Section 4.5.
 
 **Unset `docs_profile`:** treat as **`prevent`**. Do **not** invent `build-first` because files are missing.
 
@@ -50,9 +50,9 @@ The profile chooses **which docs to write**. It is not a coding gate. A `draft` 
 
 ## 0.2 Standing workflow instructions *(user workflow, not pack enums)*
 
-**Live setting:** `docs/ADT-settings.yaml` → `standing.instructions` (YAML multi-line string). Example: [`ADT-settings.example.yaml`](/docs/templates/agent/ADT-settings.example.yaml).
+**Live setting:** `docs/ADT-settings.yaml` → `standing.instructions` (YAML multi-line string). Example: `docs/templates/agent/ADT-settings.example.yaml`.
 
-**Why:** Pack enums (`docs_profile`, `sync.mode`, …) cover known forks. Standing is the escape hatch when the user wants to **override an ADT playbook** (documentation or sync) and no first-class key exists yet. It is **not a scratch pad** for random notes. Do **not** quiz for standing. **Write-in (not a quiz, not an eighth mode):** a docs or sync override the enums do not cover is one standing bullet. Do not invent a new settings enum for it.
+**Why:** Pack enums (`docs_profile`, `sync.mode`, …) cover known forks. Standing is the escape hatch when the user wants to **override an ADT playbook** (documentation or sync) and no first-class key exists yet. It is **not a scratch pad** for random notes. Do **not** quiz for standing. A docs or sync override the enums do not cover is one standing bullet; do not invent a new settings enum for it.
 
 | Prefer | Use for |
 |--------|---------|

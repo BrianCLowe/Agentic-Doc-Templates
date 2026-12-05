@@ -13,8 +13,9 @@
           "B0.6 - Offer leftover feature TODOs",
           "The step is the offer.",
           "The cleanout is not this step.",
-          "`sync.mode: auto-all` do not answer the offer",
-          "Do not delete the files because the mode is `auto-all`.",
+          "Continue the rest of Step B without deleting, editing, or moving those files.",
+          "`auto` and `auto-all` are not a yes",
+          "Treat `sync.mode: auto` or `sync.mode: auto-all` as a yes to the B0.6 offer",
           "docs/Human-TODO.md",
           "An agent that opens one of these files still sees the old boxes"
         ]

@@ -26,7 +26,7 @@
     "summaries_must_point": [
       {
         "file": "docs/templates/agent/skills/adt-understanding/SKILL.md",
-        "must_contain": ["workflow/understanding.md", "significant shape change"]
+        "must_contain": ["Modular_Docs_Workflow.md", "significant shape change"]
       }
     ]
   }

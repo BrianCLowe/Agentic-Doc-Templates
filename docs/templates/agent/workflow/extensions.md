@@ -1,4 +1,4 @@
-> **Workflow module.** Open from the [workflow index](../Modular_Docs_Workflow.md) only for sub-indexes, game extensions / catalogs, document splits, lean status, or Mermaid judgment. Skip unless Project Profile or the ask triggers these.
+> **Workflow module.** Open from the [workflow index](../Modular_Docs_Workflow.md) for sub-indexes, catalog companions, document splits, lean status, or Mermaid judgment. Skip unless Project Profile or the ask triggers these.
 
 # Extensions & rare procedures
 
@@ -27,13 +27,13 @@ When a single feature grows large or has many distinct sub-components, you **may
 
 ---
 
-## 7. Game Development Extensions (Unreal / Godot / Unity)
+## 7. Catalog companions & game-project note
 
-Skip this section if Project Profile says so (Master Index §1.1).
+Catalog companions apply to **any** project with list-heavy durable content — do not skip §7.1 just because a project is not a game.
 
 ### 7.1 Catalog companions *(list-heavy content)*
 
-**When:** Project Profile is game-style **or** a stem’s durable content is a growing **registry of rows** (units, fuels, tech goals, recipes, deployables, orbitals, loot tables) that would bloat the spec’s Behavior section.
+**When:** A stem’s durable content is a growing **registry of rows** (units, fuels, tech goals, recipes, deployables, orbitals, loot tables, templates, rulesets) that would bloat the spec’s Behavior section — common in games, editors, and data-driven apps.
 
 **Create:** sibling `FeatureName-Catalog.md` (or `_shared/ComponentName-Catalog.md`) from [`Feature_Catalog_Template.md`](../../Feature_Catalog_Template.md). Link it from the Document Map (**Catalog** column) and from a short **Catalog** pointer on the spec.
 
@@ -43,7 +43,7 @@ Skip this section if Project Profile says so (Master Index §1.1).
 - **Catalog** = design-intent rows (ids, tiers, depends-on, unlock, readiness). Not a TODO. Not Acceptance.
 - **Readiness** on rows: `stub` \| `sketched` \| `design-ready` \| `in-code`.
 - Cross-catalog links use **ids** (e.g. `unit.stillfold_pigeon` → `drive.stillfold`), not duplicated prose.
-- Code-first games: Catalog is design intent; runtime truth may live in source — note `in-code:` path when implemented. Do not invent Content CSV/DataTable pipelines unless the project asks.
+- **Game projects (Unreal / Godot / Unity):** Catalog is design intent; runtime truth may live in source — note `in-code:` path when implemented. Do not invent Content CSV/DataTable pipelines unless the project asks. Skip this game-specific bullet if Project Profile says so (Master Index §1.1).
 - Catalog is **optional** — omit until list pressure appears. Creating a Document Map Catalog link requires the file on disk the same turn.
 
 ---
@@ -62,7 +62,7 @@ When a file starts feeling unwieldy:
 ---
 
 ## 9. Status Tracking (Lean Approach)
-Optional: add a small "Current Status" block at the top of the main feature `.md` spec.
+Optional: keep a short `## Current status` section at the bottom of the main feature `.md` spec (see [`Feature_Spec_Template.md`](../../Feature_Spec_Template.md)).
 
 Do not add a central `STATUS.md` unless the project truly needs a dashboard.
 

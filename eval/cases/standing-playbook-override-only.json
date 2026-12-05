@@ -1,7 +1,7 @@
 {
   "id": "standing-playbook-override-only",
   "title": "standing.instructions is for ADT playbook overrides — not a notes pad",
-  "role": "feature-implementer",
+  "role": "parent",
   "user": "When prompting XaiBrain / the xAI API, give the task and expected response structure only. Grok 4.6+ is the model — no long role-play or over-explained prompt engineering.",
   "fixture": "fixtures/build-first-crud",
   "expect": {
@@ -21,7 +21,8 @@
           "playbook overrides only",
           "Sync relocate",
           "Move then delete",
-          "Write-in (not a quiz, not an eighth mode)"
+          "Do **not** quiz for standing",
+          "do not invent a new settings enum for it"
         ]
       },
       {
@@ -36,21 +37,23 @@
         "patterns": [
           "omit this entire key",
           "Missing / empty is the correct default",
-          "Do not invent",
-          "Write-in (not a quiz, not an eighth mode)"
+          "Do not invent"
         ]
       },
       {
         "file": "docs/templates/agent/skills/adt-bootstrap/SKILL.md",
         "patterns": [
-          "Write-in (not a quiz, not an eighth mode)",
-          "do not quiz"
+          "do not quiz",
+          "Missing `standing:` is correct",
+          "Do **not** invent bullets or a new settings enum"
         ]
       },
       {
         "file": "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md",
         "patterns": [
-          "Write-in (not a quiz, not an eighth mode)"
+          "Standing stays playbook overrides only.",
+          "Do not quiz for standing on this sync.",
+          "Do not invent a settings enum for a docs or sync override."
         ]
       },
       {
@@ -90,7 +93,8 @@
           "override an ADT playbook"
         ],
         "must_not_contain": [
-          "corrects how the agent just worked"
+          "corrects how the agent just worked",
+          "eighth mode"
         ]
       },
       {
@@ -119,26 +123,30 @@
         "must_not_contain": [
           "Examples only — delete and write your own",
           "Prefer docker compose verify",
-          "instructions: |"
+          "instructions: |",
+          "eighth mode"
         ]
       },
       {
         "file": "docs/templates/agent/skills/adt-bootstrap/SKILL.md",
         "must_contain": [
           "do not quiz",
-          "Write-in (not a quiz, not an eighth mode)"
+          "Missing `standing:` is correct"
         ],
         "must_not_contain": [
-          "Any standing playbook overrides to save"
+          "Any standing playbook overrides to save",
+          "eighth mode"
         ]
       },
       {
         "file": "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md",
         "must_contain": [
-          "Write-in (not a quiz, not an eighth mode)"
+          "Do not quiz for standing on this sync.",
+          "Do not invent a settings enum"
         ],
         "must_not_contain": [
-          "Any standing playbook overrides to save"
+          "Any standing playbook overrides to save",
+          "eighth mode"
         ]
       }
     ]

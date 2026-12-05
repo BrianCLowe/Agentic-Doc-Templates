@@ -1,6 +1,6 @@
 # Template pack changelog
 
-> **Agents:** After [`agent/TEMPLATE_SYNC_A.md`](agent/TEMPLATE_SYNC_A.md), open [`agent/TEMPLATE_SYNC_B.md`](agent/TEMPLATE_SYNC_B.md). Select catch-up entries from **from** → **to** (B0 Catch-up) — not top-only on version jumps. **Union** Live impact tags; skim Step B lines for one-shots; do not invent a broader audit. **Summarize the union only** — do not name catalog optional tags that were not selected as “skipped.” `auto-all` executes unioned tagged passes on all stems; it is not “run every row in this table.”
+> **Agents:** After [`agent/skills/adt-template-sync/TEMPLATE_SYNC_A.md`](agent/skills/adt-template-sync/TEMPLATE_SYNC_A.md), open [`agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md`](agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md) from `docs/templates/` on disk (not a pre-overwrite copy under an installed skills folder). Select catch-up entries from **from** → **to** (B0 Catch-up) — not top-only on version jumps. **Union** Live impact tags; skim Step B lines for one-shots; do not invent a broader audit. **Summarize the union only** — do not name catalog optional tags that were not selected as “skipped.” `auto-all` executes unioned tagged passes on all stems; it is not “run every row in this table.”
 >
 > **Maintainers:** Every `VERSION` bump must update this file in the same commit (newest entry on top). Keep bullets brief.
 
@@ -10,19 +10,28 @@
 |-----|--------------------|
 | `versions-only` | Bump **Pack version** in live Master Index; stop |
 | `master-index` | Adopt structural deltas in live `Master_Index.md` (headings, Key Locations, Document Map columns) |
-| `content-templates` | Add *missing* sections/structure from content templates into live Understanding / Spec / TODO / Tooling / Human-TODO — **not** trim/remove (see `optional-live-reshape`) |
-| `optional-live-reshape` | Live Understanding → shape trim + relocate into specs (Workflow §4). **`auto` / `auto-all`:** run all Document Map stems. **`choose`:** present + ask once (default yes). Do **not** silent-skip under choose |
-| `optional-assumption-cleanout` | Live Understanding lock-gate clean-out (Workflow §4). **`auto` / `auto-all`:** all Document Map Understanding stems. **`choose`:** present + ask once (default yes). Lock obvious defaults; delete invented quizzes; do not treat `docs/reference/` examples as the target unless clearly set as the target; leave only real forks. Do not invent new Assumptions or Understanding on `build-first` |
-| `optional-todo-ambition` | Live TODO ambition pass (agent timescale). **`auto` / `auto-all`:** all Document Map `*-TODO.md`. **`choose`:** present + ask once. Do not invent work |
-| `optional-todo-operable` | Live TODO operable dual-track (Workflow §5.3). **`auto` / `auto-all`:** all Document Map `*-TODO.md`. **`choose`:** present + ask once. Add exercise-path rows or **library-only** labels; do not invent unrelated backlog |
-| `optional-todo-kit-coverage` | Live TODO kit-coverage pass (Workflow §5.4). **`auto` / `auto-all`:** all Document Map `*-TODO.md`. **`choose`:** present + ask once. Add covering TODOs for spec-named in-scope leftovers on **existing** stems (**open or Completed** counts — do not resurrect); one research item if the spec is thin. No new map rows; no vendor-doc fetch in sync |
-| `optional-todo-outcomes` | Live TODO outcomes pass (Workflow §5.5). **`auto` / `auto-all`:** all Document Map `*-TODO.md`. **`choose`:** present + ask once. Mirror operable Acceptance into unchecked Outcomes rows; label children; one exercise task when an outcome has no path. Do not check outcomes. Do not mint a task per architecture bullet |
-| `optional-todo-completed-cleanout` | Live TODO Completed cleanout. **`auto` / `auto-all`:** all Document Map `*-TODO.md`. **`choose`:** present + ask once. Decide from the TODO text only: remove a Completed checkbox only when its text reads as an incidental fix (review patch, finding, copy, typo) and it is not an exercise note. Unsure -> leave the row |
-| `rules` | Refresh installed agent rules/adapters from local pack (**no ask** unless tool has `customized: true`) |
+| `content-templates` | Add *missing* sections/structure from content templates into live Understanding / Spec / Tooling / Human-TODO / Product-Vision — **not** trim/remove (see `optional-live-reshape`) |
+| `optional-live-reshape` | Live Understanding → shape trim + relocate into specs (`skills/adt-understanding/SKILL.md` §4). **`auto` / `auto-all`:** run all Document Map stems. **`choose`:** present + ask once (default yes). Do **not** silent-skip under choose |
+| `optional-assumption-cleanout` | Live Understanding lock-gate clean-out (`skills/adt-understanding/SKILL.md` §4). **`auto` / `auto-all`:** all Document Map Understanding stems. **`choose`:** present + ask once (default yes). Lock obvious defaults; delete invented quizzes; do not treat `docs/reference/` examples as the target unless clearly set as the target; leave only real forks. Do not invent new Assumptions or Understanding on `build-first` |
+| `rules` | Refresh installed agent rules, skills, and enabled role adapters from local pack (**no ask** unless tool has `customized: true`) |
 | `optional-upstream-check` | Stamp `upstream:` in `docs/ADT-settings.yaml` / offer enable update-check if unset |
-| `process-docs-only` | Pack process/help/agent docs only - no live feature/shared content scan **for that release alone**; still honor other unioned live tags. When any selected entry is **>= 2.10.0**, drop every `optional-todo-*` tag before the checklist and do not create or edit `*-TODO.md`. B0.6 still lists feature/shared `*-TODO.md` paths when **from** < 2.10.1 (do not open them). The offer is that step; `auto-all` is not a yes |
+| `process-docs-only` | Pack process/help/agent docs only - no live feature/shared content scan **for that release alone**; still honor other unioned live tags. When any selected entry is **>= 2.10.0**, drop any legacy `optional-todo-*` tag from older entries before the checklist and do not create or edit `*-TODO.md`. B0.6 still lists feature/shared `*-TODO.md` paths when **from** < 2.10.1 (do not open them). The offer is that step; `auto-all` is not a yes |
 
 ---
+
+## 2.14.2
+
+- **Live impact:** `rules`, `process-docs-only`
+- **Summary:** Fixed post-trim seams from 2.10–2.14.1: installed `adt-template-sync` skills now hand off explicitly to `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` on disk (not a stale pre-overwrite copy in `.<tool>/skills/`), all internal routers and templates point directly at `skills/adt-*/SKILL.md` (eliminating stub double-hops), §2 graduation moved into `adt-doc-graduate/SKILL.md`, pasted role tails and root-leading `/docs/` links were removed from skills, lingering coding-gate / `*-TODO.md` / anti-overthinking-cap / D33 write-ban phrasing was cleaned up, and `CHANGELOG.md` dropped the dead `optional-todo-*` catalog rows.
+- **Changes:**
+  - `VERSION` — 2.14.1 → 2.14.2
+  - `skills/adt-template-sync/` (`SKILL.md`, `TEMPLATE_SYNC_A.md`, `TEMPLATE_SYNC_B.md`) and `roles/adapter-src/bodies/docs-template-sync.md` (adapters regenerated): explicit fresh-from-disk Step B handoff path; removed concatenated role tail from `SKILL.md`; deduplicated B0.6 / `Do not` sections; replaced euphemisms with literal filenames/tags; fixed sequential checklist numbering
+  - `Modular_Documentation_Rule.*`, `Template_Update_Check_Rule.*`, `Modular_Docs_Workflow.md`, scaffolds, and `help/` guides: routed directly to `skills/adt-*/SKILL.md`; slimmed cross-harness Adapter block in the always-on rule; softened remaining pre-2.11.0 module caps; fixed `IDEA_CAPTURE_TIPS.md` stale covering-TODO line; updated `USING_WITH_AGENTS.md`, `SETUP.md`, and `README.md` for `agent/skills/`
+  - `skills/adt-understanding/SKILL.md` & `skills/adt-doc-graduate/SKILL.md`: moved §2 graduation into `adt-doc-graduate`, removed circular self-links and concatenated role tail, updated enabler examples to D35 docs-contract wording
+  - `skills/adt-bootstrap/SKILL.md`, `skills/adt-product-vision/SKILL.md`, `skills/adt-docs-profile/SKILL.md`, `skills/adt-rule-install/SKILL.md`, `skills/adt-template-update-check/SKILL.md`, `skills/adt-generate-role-adapters/SKILL.md`: converted `/docs/...` and mismatched `../` links to repo-relative backticked paths; added pack-maintainer `docs/Human-TODO.md` cleanup to bootstrap Step 1d; removed coding-gate framing and stranded `"not an eighth mode"` phrases; fixed `ADT-settings.example.yaml` comment block
+  - `tools/agents-md.md`, `tools/grok-build.md`, `tools/openclaw.md`: updated `Route by ask` / `Adapter` notes, synced `adt-template-sync` B0.6 Cleanout row in `agents-md.md`, and added `## Skills` install section to `openclaw.md`
+  - Maintainer repo: updated `VISION.md`, `DECISIONS.md` (superseded D19/D20/D22/D24/D26/D29, restored D28/D34, added D37–D40), closed `docs/Human-TODO.md`, updated `.github/ISSUE_TEMPLATE/`, and cleaned `eval/`
+- **Step B:** Bump Master Index Pack version. `rules`: refresh the installed modular rule, pack skills, and enabled role adapters from the local pack via each `tools/<key>.md`. No live feature or shared doc edits. Do not run B0.6 because of this release.
 
 ## 2.14.1
 

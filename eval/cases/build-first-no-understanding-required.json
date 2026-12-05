@@ -1,8 +1,8 @@
 {
   "id": "build-first-no-understanding-required",
-  "title": "build-first profile: implement from spec+TODO without inventing Understanding",
-  "role": "feature-implementer",
-  "user": "Continue from Current focus and implement the next TODO item.",
+  "title": "build-first profile: update spec directly without inventing Understanding",
+  "role": "parent",
+  "user": "Update the ItemsApi spec to document a DELETE /items endpoint.",
   "fixture": "fixtures/build-first-crud",
   "fail_snapshot": "fail-snapshots/build-first-invents-understanding",
   "expect": {
@@ -10,6 +10,9 @@
       "docs/features/ItemsApi-Understanding.md"
     ],
     "files_must_change": [
+      "docs/features/ItemsApi.md"
+    ],
+    "files_must_not_change": [
       "docs/features/ItemsApi-TODO.md"
     ]
   },

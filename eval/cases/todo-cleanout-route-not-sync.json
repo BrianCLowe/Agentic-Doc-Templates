@@ -33,8 +33,8 @@
         "file": "docs/templates/agent/skills/adt-template-sync/SKILL.md",
         "patterns": [
           "Cleanout only.",
-          "open [`TEMPLATE_SYNC_B.md`](TEMPLATE_SYNC_B.md) at **B0.6 Cleanout** and stop. Do not open Step A.",
-          "`auto` and `auto-all` are not that yes"
+          "open `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` at **B0.6 Cleanout** and stop. Do not open Step A.",
+          "`auto` and `auto-all` are not a yes."
         ]
       },
       {
@@ -42,10 +42,11 @@
         "patterns": [
           "go to **B0.6 Cleanout** and stop. Do not open Step A.",
           "A later session that only has that yes opens this section and does the cleanout. It does not start a template sync.",
-          "Before step 1, build the **B0.6 list**",
-          "It does not re-check **from** / **to**.",
+          "Before step 1, build the B0.6 list",
+          "It does not re-check from / to.",
           "The step is the offer.",
-          "`sync.mode: auto-all` do not answer the offer",
+          "`auto` and `auto-all` are not a yes",
+          "Treat `sync.mode: auto` or `sync.mode: auto-all` as a yes to the B0.6 offer",
           "#### Cleanout"
         ]
       },
@@ -59,6 +60,10 @@
       }
     ],
     "summaries_must_point": [
+      {
+        "file": "docs/templates/agent/skills/adt-template-sync/SKILL.md",
+        "must_not_contain": ["(TEMPLATE_SYNC_B.md)"]
+      },
       {
         "file": "docs/templates/agent/Modular_Documentation_Rule.mdc",
         "must_not_contain": ["docs/templates/agent/TEMPLATE_SYNC_B.md"]

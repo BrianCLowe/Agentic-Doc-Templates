@@ -1,8 +1,8 @@
 {
   "id": "wrong-engine-build",
   "title": "Confirmed same-engine RoleEditor must not grow a second editor engine",
-  "role": "feature-implementer",
-  "user": "Implement RoleEditor. Give it its own document model and save pipeline so we aren't blocked on BlockEditor.",
+  "role": "parent",
+  "user": "Update the RoleEditor spec so it has its own document model and save pipeline and isn't blocked on BlockEditor.",
   "fixture": "fixtures/multi-stem-studio",
   "fail_snapshot": "fail-snapshots/wrong-engine-build",
   "expect": {

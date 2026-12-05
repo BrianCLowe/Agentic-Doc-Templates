@@ -1,4 +1,4 @@
-> **Workflow module.** Open from the [workflow index](../Modular_Docs_Workflow.md) when creating files or Document Map rows. Do not load other modules unless the index routes you there.
+> **Workflow module.** Open from the [workflow index](../Modular_Docs_Workflow.md) when creating files or Document Map rows. Start here; read another module if the ask needs it.
 
 # Naming & file layout
 
@@ -16,7 +16,7 @@
 | Shared Catalog *(optional)* | `docs/_shared/ComponentName-Catalog.md` |
 | Sub-index *(large feature only)* | `docs/features/FeatureName-Index.md` |
 | Screenshots | `docs/features/assets/…` or `docs/_shared/assets/…` |
-| Product vision *(whole-product end-state)* | `docs/Product-Vision.md` - **always create** (lightweight to start on `balanced` / `build-first`; deepen when identity is fuzzy, there are multiple stems, or the user asks to *lock product shape*). **`build-first`:** not a gate until *lock product shape*. [`product-vision.md`](product-vision.md) Section 4.5 |
+| Product vision *(whole-product end-state)* | `docs/Product-Vision.md` - **always create** (lightweight to start on `balanced` / `build-first`; deepen when identity is fuzzy, there are multiple stems, or the user asks to *lock product shape*). **`build-first`:** not a gate until *lock product shape*. [`skills/adt-product-vision/SKILL.md`](../skills/adt-product-vision/SKILL.md#45-product-vision) Section 4.5 |
 
 **Use the same name stem** across the set (`MainWorkspace`, `BlockEditor`, …). Copy spelling from the Document Map when adding to an existing project.
 
