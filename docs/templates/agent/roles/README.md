@@ -29,6 +29,7 @@ Bootstrap Step 3p (doc-roles enable) / [`adt-rule-install`](../skills/adt-rule-i
 
 | Harness | Adapter source | Install to |
 |---------|----------------|------------|
+| Antigravity | `cursor/` copies (+ `subagent: true`, `mainAgent: false`) | `.agents/agents/` |
 | Cursor | [`cursor/`](cursor/) | `.cursor/agents/` |
 | Grok Build | [`grok/`](grok/) | `.grok/agents/` |
 | Claude Code | `cursor/` copies (compatible shape) | `.claude/agents/` |

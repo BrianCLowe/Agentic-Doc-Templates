@@ -71,7 +71,7 @@ If the user already refreshed `docs/templates/`, skip the download. Otherwise, y
 Pack on disk is now current. **Stop using this file for procedure.**
 
 1. Open **`docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md`** from disk — the freshly overwritten pack copy.
-2. Do **not** open a sibling `TEMPLATE_SYNC_B.md` inside `.cursor/skills/`, `.claude/skills/`, `.github/skills/`, or `.grok/skills/`. Installed skills and harness adapters (`.cursor/agents/`, `.claude/agents/`, `.grok/agents/`, `.github/agents/`) are still pre-overwrite until Step B's `rules` refresh updates them.
+2. Do **not** open a sibling `TEMPLATE_SYNC_B.md` inside `.agents/skills/`, `.cursor/skills/`, `.claude/skills/`, `.github/skills/`, or `.grok/skills/`. Installed skills and harness adapters (`.agents/agents/`, `.cursor/agents/`, `.claude/agents/`, `.grok/agents/`, `.github/agents/`) are still pre-overwrite until Step B's `rules` refresh updates them.
 3. Do **not** continue from any Step B text you read before the overwrite (including an old monolithic `TEMPLATE_SYNC.md`).
 
 → Follow `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` only from here.

@@ -10,6 +10,7 @@ Each file is an **install/sync adapter**: where the modular rule goes, optional 
 
 | Status key | File | Ships |
 |------------|------|-------|
+| `antigravity` | [`antigravity.md`](antigravity.md) | yes |
 | `cursor` | [`cursor.md`](cursor.md) | yes |
 | `grok-build` | [`grok-build.md`](grok-build.md) | yes |
 | `claude-code` | [`claude-code.md`](claude-code.md) | yes |

@@ -5,10 +5,10 @@
 </p>
 
 > **Stop coding agents from losing intent or building the wrong product shape.**  
-> Modular Understanding and spec docs plus tool-agnostic Agent Skills (`agent/skills/`) and workflow playbooks — so Cursor, Grok Build, Claude Code, Copilot, OpenClaw, and friends stay aligned across chats, not just one clever session.
+> Modular Understanding and spec docs plus tool-agnostic Agent Skills (`agent/skills/`) and workflow playbooks — so Antigravity, Cursor, Grok Build, Claude Code, Copilot, OpenClaw, and friends stay aligned across chats, not just one clever session.
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-![Built for](https://img.shields.io/badge/Built%20for-Cursor%20%7C%20Grok%20Build%20%7C%20Copilot%20%7C%20Claude%20Code%20%7C%20OpenClaw-5865F2)
+![Built for](https://img.shields.io/badge/Built%20for-Antigravity%20%7C%20Cursor%20%7C%20Grok%20Build%20%7C%20Copilot%20%7C%20Claude%20Code%20%7C%20OpenClaw-5865F2)
 
 ---
 
@@ -21,7 +21,7 @@ Use this pack when any of these keep happening:
 - Intent lives only in **Grok.com / ChatGPT / Discord threads** and never becomes durable project docs  
 - **`AGENTS.md` or always-on rules** grew into a second codebase and still don’t fix drift  
 - Assumptions turn into **invented quizzes**, or sample walkthroughs get locked in as the product target  
-- You jump between **Cursor, Grok Build, Claude, OpenClaw** and want the **same** docs workflow  
+- You jump between **Antigravity, Cursor, Grok Build, Claude, OpenClaw** and want the **same** docs workflow  
 
 ---
 
@@ -31,7 +31,7 @@ Use this pack when any of these keep happening:
 |-------------|-----------------|
 | Repo-owned **modular docs** + on-demand **Agent Skills** (`agent/skills/`) and short workflow playbooks | Another **coding agent runtime** (not a Cursor/Claude/Prime-Agent replacement) |
 | A small `docs/` map: Master Index, features, Understandings, specs, Human-TODO | Notion / Linear / a hosted PM product |
-| Tool-agnostic install (Cursor rules, Grok agents, Claude, Copilot, `AGENTS.md`, …) | One mega always-on rule file that tries to be the whole process |
+| Tool-agnostic install (Antigravity, Cursor, Grok Build, Claude, Copilot, `AGENTS.md`, …) | One mega always-on rule file that tries to be the whole process |
 | **Docs profiles** (`prevent` · `build-first` · `balanced`) — which docs to write | A memory OS, vector DB, or self-improving harness product |
 
 You still pick your agent. This pack is what that agent **reads and updates** so intent survives the next session.

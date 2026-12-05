@@ -64,6 +64,11 @@ tools:
     recorded: 2026-06-12
     note: User installs manually on work machine
 
+  # antigravity:
+  #   status: installed
+  #   recorded: 2026-12-04
+  #   path: .agents/rules/modular-documentation.md
+
   # claude-code:
   #   status: installed
   #   recorded: 2026-06-12
@@ -100,6 +105,7 @@ optional_rules:
     status: enabled
     recorded: 2026-07-18
     # paths:
+    #   antigravity: .agents/agents/
     #   cursor: .cursor/agents/
     #   grok-build: .grok/agents/
     #   github-copilot: .github/agents/

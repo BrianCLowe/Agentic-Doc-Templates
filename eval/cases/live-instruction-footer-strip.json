@@ -99,14 +99,14 @@
         "file": "docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_A.md",
         "patterns": [
           "Open **`docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md`** from disk — the freshly overwritten pack copy.",
-          "Do **not** open a sibling `TEMPLATE_SYNC_B.md` inside `.cursor/skills/`"
+          "Do **not** open a sibling `TEMPLATE_SYNC_B.md` inside `.agents/skills/`, `.cursor/skills/`"
         ]
       },
       {
         "file": "docs/templates/agent/skills/adt-template-sync/SKILL.md",
         "patterns": [
           "A tells you when to open `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` from disk",
-          "never open any copy of `TEMPLATE_SYNC_B.md` under `.cursor/skills/`"
+          "never open any copy of `TEMPLATE_SYNC_B.md` under `.agents/skills/`, `.cursor/skills/`"
         ]
       },
       {

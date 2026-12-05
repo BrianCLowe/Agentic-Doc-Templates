@@ -21,6 +21,7 @@ After the user answers for a **specific tool**, create or update `docs/ADT-setti
 
 | Key | Tool | Playbook |
 |-----|------|----------|
+| `antigravity` | Google Antigravity (App, IDE, CLI) | `docs/templates/agent/tools/antigravity.md` |
 | `cursor` | Cursor | `docs/templates/agent/tools/cursor.md` |
 | `grok-build` | Grok Build | `docs/templates/agent/tools/grok-build.md` |
 | `github-copilot` | GitHub Copilot (VS Code Chat, Agents window, CLI) | `docs/templates/agent/tools/github-copilot.md` |
@@ -44,7 +45,7 @@ Optional fields: `recorded` (YYYY-MM-DD), `path`, `note`, `customized` (true onl
 | Key | Meaning |
 |-----|---------|
 | `template-update-check` | Ping for newer Agentic Doc Templates — see `docs/templates/agent/skills/adt-template-update-check/SKILL.md`; default `upstream.check_mode: always` (interval optional) |
-| `doc-roles` | Optional playbook roles — see `docs/templates/agent/roles/README.md`. **Not always-on.** Installed per tool file (`.cursor/agents/`, `.grok/agents/`, `.github/agents/`, …). |
+| `doc-roles` | Optional playbook roles — see `docs/templates/agent/roles/README.md`. **Not always-on.** Installed per tool file (`.agents/agents/`, `.cursor/agents/`, `.grok/agents/`, `.github/agents/`, …). |
 
 | Status | Meaning |
 |--------|---------|
@@ -63,7 +64,7 @@ Optional fields: `recorded` (YYYY-MM-DD), `path`, `note`, `customized` (true onl
 
 If `optional_rules.template-update-check` is missing: under **`sync.mode: auto-all`** enable + install (default `check_mode: always`); otherwise bootstrap should have asked — if you are mid–rule-install (or finishing a template sync) and it is still unset, ask once using the Step 3p **B** wording, then record `enabled` or `declined`.
 
-If `optional_rules.doc-roles` is missing: under **`sync.mode: auto-all`** enable + install adapters for each `tools.*.status: installed` tool that supports them; otherwise ask once using bootstrap Step 3p **C** (include the slim-parent reason) for **any** rule-install or template-sync pass — not only when installing Cursor/Grok/Claude/Copilot. Explain what “yes” means for each installed tool (Cursor → `.cursor/agents/`; Grok → `.grok/agents/`; Claude → `.claude/agents/`; Copilot → `.github/agents/*.agent.md`; OpenClaw/Continue/Cline: no adapter files — parent follows `docs/templates/agent/skills/` in-session). Then record `enabled` or `declined`. Do **not** skip the ask because the current tool’s Install row is None.
+If `optional_rules.doc-roles` is missing: under **`sync.mode: auto-all`** enable + install adapters for each `tools.*.status: installed` tool that supports them; otherwise ask once using bootstrap Step 3p **C** (include the slim-parent reason) for **any** rule-install or template-sync pass — not only when installing Antigravity/Cursor/Grok/Claude/Copilot. Explain what “yes” means for each installed tool (Antigravity → `.agents/agents/`; Cursor → `.cursor/agents/`; Grok → `.grok/agents/`; Claude → `.claude/agents/`; Copilot → `.github/agents/*.agent.md`; OpenClaw/Continue/Cline: no adapter files — parent follows `docs/templates/agent/skills/` in-session). Then record `enabled` or `declined`. Do **not** skip the ask because the current tool’s Install row is None.
 
 If `docs/ADT-settings.yaml` still has an `orchestrator:` key: **B0.5 removes that key**.
 
