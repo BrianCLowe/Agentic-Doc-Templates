@@ -38,7 +38,7 @@ Files: `understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-
 
 ## Skills
 
-Copy each pack skill folder `docs/templates/agent/skills/<name>/` (every adt-* folder named in `docs/templates/agent/skills/README.md`, with all its files) to `.cursor/skills/<name>/` byte-identical. Refresh replaces pack-owned folders only; leave every other folder under `.cursor/skills` alone. Do not put doc-role adapters there.
+Copy each **consumer runtime** pack skill folder `docs/templates/agent/skills/<name>/` (the 9 folders under *Consumer runtime skills* in `docs/templates/agent/skills/README.md`, with all their files — **excluding** one-time `adt-bootstrap` and pack-maintainer `adt-generate-role-adapters`) to `.cursor/skills/<name>/` byte-identical. On refresh, replace pack-owned folders, remove `.cursor/skills/adt-bootstrap/` and `.cursor/skills/adt-generate-role-adapters/` if present from an older install, and leave every non-pack folder under `.cursor/skills` alone. Do not put doc-role adapters there.
 
 ## Conflicts
 
@@ -49,7 +49,7 @@ Copy each pack skill folder `docs/templates/agent/skills/<name>/` (every adt-* f
 - `.cursor/rules/modular-documentation.mdc` exists
 - If doc-roles enabled: five files under `.cursor/agents/` (`understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-reconcile.md`, `docs-template-sync.md`). No `docs-bootstrap` adapter
 - Remind user: short asks are enough; parent rule delegates; `/name` optional
-- All 11 adt-* folders under .cursor/skills, each with SKILL.md.
+- All 9 consumer `adt-*` folders under `.cursor/skills`, each with `SKILL.md` (no `adt-bootstrap` or `adt-generate-role-adapters`).
 
 
 ## For humans

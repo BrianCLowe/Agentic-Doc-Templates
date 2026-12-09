@@ -37,17 +37,15 @@ Only if `optional_rules.template-update-check.status` is `enabled`.
 
 ## Skills
 
-Install to: root `AGENTS.md`, section `## Skills` (create it if missing). Add or refresh the 11 pack rows below, matched by the Skill column. Keep every other row and line already in that section.
+Install to: root `AGENTS.md`, section `## Skills` (create it if missing). Add or refresh the **9 consumer pack rows** below, matched by the Skill column, and remove stale `adt-bootstrap` or `adt-generate-role-adapters` rows if present from an older install. Keep every other non-pack row and line already in that section.
 
 Do not paste skill bodies into AGENTS.md.
 
 | Skill | Path | Use when |
 | --- | --- | --- |
-| adt-bootstrap | `docs/templates/agent/skills/adt-bootstrap/SKILL.md` | Use when the user says bootstrap, init modular docs, or Bootstrap the doc templates. Parent session only. |
 | adt-template-sync | `docs/templates/agent/skills/adt-template-sync/SKILL.md` | Use when the user says update or sync the doc templates, update the doc templates, update ADT, or sync ADT. If the user is only saying yes to cleaning leftover feature TODOs and is not asking to sync, open `docs/templates/agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md` at B0.6 Cleanout and stop. Do not open Step A. |
 | adt-template-update-check | `docs/templates/agent/skills/adt-template-update-check/SKILL.md` | Use when the user says check for template updates or check for ADT updates. |
 | adt-rule-install | `docs/templates/agent/skills/adt-rule-install/SKILL.md` | Use when the user says install agent rules, or install Cursor, Claude, or Grok rules. |
-| adt-generate-role-adapters | `docs/templates/agent/skills/adt-generate-role-adapters/SKILL.md` | Use when the user says regenerate role adapters, or sync cursor or grok agents from adapter-src. |
 | adt-understanding | `docs/templates/agent/skills/adt-understanding/SKILL.md` | Use when the user says draft or revise Understanding, new idea, capture intent, correct What this is / is not, or build live docs from docs/reference/. |
 | adt-doc-graduate | `docs/templates/agent/skills/adt-doc-graduate/SKILL.md` | Use when the user says graduate a confirmed Understanding to a spec. |
 | adt-product-vision | `docs/templates/agent/skills/adt-product-vision/SKILL.md` | Use when the user says lock product shape, draft Product-Vision, or the product vision is missing or fights a feature. |
@@ -59,7 +57,7 @@ Do not paste skill bodies into AGENTS.md.
 
 - `AGENTS.md` contains `## Documentation workflow`
 - Section still points at `docs/Master_Index.md` + Workflow / roles paths
-- Root `AGENTS.md` has `## Skills` with all 11 pack skill rows, and every non-pack row that was there before is still there.
+- Root `AGENTS.md` has `## Skills` with all 9 consumer pack skill rows (no `adt-bootstrap` or `adt-generate-role-adapters`), and every non-pack row that was there before is still there.
 
 ## For humans
 

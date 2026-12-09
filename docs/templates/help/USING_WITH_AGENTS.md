@@ -26,7 +26,7 @@ The modular documentation **workflow is tool-agnostic**. What differs is **where
 
 The modular rule guards itself: *"If `docs/Master_Index.md` does not exist, ignore this entire rule."*
 
-**Core install:** the modular documentation rule and the 11 `adt-*` skills. The harness owns how code is written and checked.
+**Core install:** the modular documentation rule and the 9 consumer runtime `adt-*` skills (excluding one-time `adt-bootstrap` and maintainer-only `adt-generate-role-adapters`). The harness owns how code is written and checked.
 
 ## Optional extras
 

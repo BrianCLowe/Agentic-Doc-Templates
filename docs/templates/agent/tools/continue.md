@@ -22,7 +22,7 @@ No first-class Continue agents folder in this pack. Follow `docs/templates/agent
 
 ## Skills
 
-No skills loader. Route skill asks through the `AGENTS.md` skills table ([`agents-md.md`](agents-md.md), 11 `adt-*` rows) or open `docs/templates/agent/skills/<name>/SKILL.md` directly.
+No skills loader. Route skill asks through the `AGENTS.md` skills table ([`agents-md.md`](agents-md.md), 9 consumer `adt-*` rows) or open `docs/templates/agent/skills/<name>/SKILL.md` directly.
 
 ## Verify
 
