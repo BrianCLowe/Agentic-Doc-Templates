@@ -39,13 +39,14 @@ Reconcile **only** the stem(s) or release scope the user named (or the stem this
    - When a fully baselined or standard spec reconciles cleanly (or after applying confirmed updates), set `Last reconciled with code: YYYY-MM-DD` to today (add that header field beneath `Last Updated` if reconciling an older spec that lacked it; keep `— *(partial seed)*` on partial seeds), and update `Last Updated: YYYY-MM-DD` if prose changed.
 4. **Report a concise summary per stem.**
    - Emit one status line per in-scope stem:
-     - `clean (reconciled YYYY-MM-DD)` — all invariants, couplings, and boundaries match code on disk; date stamped
-     - `updated` — concise note of what changed in the doc; `Last reconciled with code` and `Last Updated` stamped
+     - `clean (reconciled YYYY-MM-DD)` — all invariants, couplings, and boundaries match code on disk on a full spec; date stamped
+     - `updated` — concise note of what changed in the doc; `Last Updated` stamped (plus `Last reconciled with code` on full specs; `— *(partial seed)*` preserved on partial seeds)
+     - `partial seed verified` / `unbaselined` — recorded seed remark(s) verified (`— *(partial seed)*` preserved) or no spec on disk yet (`docs/templates/agent/skills/adt-baseline/SKILL.md` offered)
      - `conflict flagged` — exact invariant / tombstone / vision mismatch needing the user's call (intentional policy change vs. code regression)
 
 ## Stop when
 
-- Every stem in the requested scope has been audited against current code on disk and reported as `clean (reconciled YYYY-MM-DD)`, `updated`, or `conflict flagged`
+- Every stem in the requested scope has been audited against current code on disk and reported as `clean (reconciled YYYY-MM-DD)`, `updated`, `partial seed verified` / `unbaselined`, or `conflict flagged`
 
 ## Do not
 
