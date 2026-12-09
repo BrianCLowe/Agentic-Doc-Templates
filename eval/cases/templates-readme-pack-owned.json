@@ -98,9 +98,40 @@
         "must_contain": [
           "Non-obvious \"why\" / intentional quirk",
           "any profile",
-          "**offer** to capture it"
+          "**offer** to capture it",
+          "minimal partial seed",
+          "— *(partial seed)*"
         ],
         "must_not_contain": []
+      },
+      {
+        "file": "docs/templates/agent/skills/adt-baseline/SKILL.md",
+        "must_contain": [
+          "Single-remark partial seed exception",
+          "— *(partial seed)*"
+        ],
+        "must_not_contain": []
+      },
+      {
+        "file": "docs/templates/agent/tools/github-copilot.md",
+        "must_contain": [
+          "All 9 consumer `adt-*` folders",
+          "remove `.github/skills/adt-bootstrap/` and `.github/skills/adt-generate-role-adapters/`"
+        ],
+        "must_not_contain": [
+          "All 11 adt-* folders"
+        ]
+      },
+      {
+        "file": "docs/templates/agent/tools/agents-md.md",
+        "must_contain": [
+          "9 consumer pack rows",
+          "remove stale `adt-bootstrap` or `adt-generate-role-adapters` rows"
+        ],
+        "must_not_contain": [
+          "| adt-bootstrap |",
+          "| adt-generate-role-adapters |"
+        ]
       }
     ]
   }

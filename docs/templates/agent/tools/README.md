@@ -25,7 +25,7 @@ Human overview (TOC): [`../../help/USING_WITH_AGENTS.md`](../../help/USING_WITH_
 Shared sources (do not duplicate into tool files):
 
 - Modular rule bodies: [`../Modular_Documentation_Rule.mdc`](../Modular_Documentation_Rule.mdc), [`../Modular_Documentation_Rule.instructions.md`](../Modular_Documentation_Rule.instructions.md)
-- Skills: [`../skills/`](../skills/README.md) (11 `adt-*` folders)
+- Skills: [`../skills/`](../skills/README.md) (9 consumer runtime `adt-*` folders installed; 11 total in pack)
 - Role playbooks: [`../roles/`](../roles/README.md)
 - Role adapters: [`../roles/cursor/`](../roles/cursor/), [`../roles/grok/`](../roles/grok/), [`../roles/copilot/`](../roles/copilot/)
 

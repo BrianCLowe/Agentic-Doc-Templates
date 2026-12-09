@@ -22,9 +22,10 @@ If a fact is visible from type signatures, route attributes, or schema definitio
 ## When to invoke
 
 - The user says *baseline X*, *draft a baseline spec for X*, or *document existing stem X*.
-- Under `docs_profile.mode: post-release`, non-trivial domain work changes business rules, cross-cutting couplings, or external contracts on an unbaselined shipped stem (`Spec: — *(baseline when touched)*` in `docs/Master_Index.md`).
+- Under `docs_profile.mode: post-release`, non-trivial domain work changes business rules, cross-cutting couplings, or external contracts on an unbaselined or partial-seed shipped stem (`Spec: — *(baseline when touched)*` or `*(partial seed)*` in `docs/Master_Index.md`, or `**Last reconciled with code**: — *(partial seed)*` on the spec).
 - The user asks to reshape a shipped stem's pre-launch `docs/templates/Feature_Spec_Template.md` spec into a post-release baseline spec after launch.
-- **Not** for routine small fixes (typos, styling, obvious localized bug fixes) on an unbaselined stem unless the user asks to baseline it.
+- **Not** for routine small fixes (typos, styling, obvious localized bug fixes) on an unbaselined or `*(partial seed)*` stem unless the user asks to baseline it.
+- **Single-remark partial seed exception (`docs/templates/agent/workflow/decisions.md` #3):** If the user only accepted an offer to save a single "why" remark during a quick fix (e.g. *"yes, save that"* without asking to baseline `<Stem>`), do **not** run the full audit or Why-Check below — copy `docs/templates/Baseline_Spec_Template.md` to `docs/features/<Stem>.md` (or `docs/_shared/<Stem>.md`), fill only `Primary entry points` + that one rule/quirk, set `**Last reconciled with code**: — *(partial seed)*`, and mark the link `*(partial seed)*` in `docs/Master_Index.md`.
 - **Not** for net-new capabilities or major capability re-shapes — stop and route those to `docs/templates/agent/skills/adt-understanding/SKILL.md` and `docs/templates/agent/skills/adt-docs-profile/SKILL.md` (`balanced` rules).
 
 ## Inputs
@@ -43,7 +44,7 @@ If a fact is visible from type signatures, route attributes, or schema definitio
    - Verify that `<Stem>` is an **existing shipped capability** in the codebase on disk. Baseline specs live at `docs/features/<Stem>.md` or `docs/_shared/<Stem>.md` with **no** new `-Understanding.md` file.
    - If the ask is actually a **net-new capability or major re-shape**, **stop** and route to `docs/templates/agent/skills/adt-understanding/SKILL.md` / `balanced` rules (`docs/templates/Feature_Spec_Template.md`, plus `-Understanding.md` when identity is ambiguous, multi-surface, split, or the user says *lock shape*).
 2. **Create or open the live spec (`docs/features/<Stem>.md` or `docs/_shared/<Stem>.md`) and populate its sections.**
-   - If the live spec does not exist yet, copy `docs/templates/Baseline_Spec_Template.md` to `docs/features/<Stem>.md` (or `docs/_shared/<Stem>.md` for shared components) — **never** edit `docs/templates/Baseline_Spec_Template.md` in place.
+   - If the live spec does not exist yet, copy `docs/templates/Baseline_Spec_Template.md` to `docs/features/<Stem>.md` (or `docs/_shared/<Stem>.md` for shared components) — **never** edit `docs/templates/Baseline_Spec_Template.md` in place. When upgrading an existing `*(partial seed)*` spec to a full baseline, preserve its recorded remarks while filling the remaining sections.
    - Inspect entry-point code, tests, triggers/workers/queues, and related `docs/decisions/` ADRs on disk. Extract only non-code truth into the live spec's sections:
      - `Overview & Entry Points` — 1–2 short paragraphs on the business job this area owns, `Owns` / `Does not own` boundaries (aligned with `docs/Product-Vision.md`), and `Primary entry points` (repo paths on disk; link entry points, do not restate signatures).
      - `Domain Rules & Why` — durable business or regulatory rules and *why* they work that way (policy vs. historical constraint).
@@ -54,8 +55,8 @@ If a fact is visible from type signatures, route attributes, or schema definitio
      - `Blast Radius & Non-Obvious Verification` — silent break risks (external DB/view/API/queue readers, file pickups, shared test-env state) and where verification lives (point to `docs/Tooling.md` or existing project runbooks/skills rather than copying repo-wide build/test commands).
    - **When converting an older build-time spec:** reshape `docs/features/<Stem>.md` (or `docs/_shared/<Stem>.md`) to match `docs/templates/Baseline_Spec_Template.md`, preserving real `Decisions`, behavioral whys, and active cross-stem dependencies while dropping stale pre-ship `- [ ] Acceptance` checklists and `In progress` build trackers. If an older confirmed `-Understanding.md` already exists on disk, leave it intact (never delete confirmed history).
 3. **Stamp reconciliation dates and wire `docs/Master_Index.md`.**
-   - Set both `Last Updated` and `Last reconciled with code` to today (`YYYY-MM-DD`).
-   - If `docs/Master_Index.md` §3.1 / §3.2 listed `Spec: — *(baseline when touched)*` for `<Stem>`, replace that placeholder cell with a working markdown link to `features/<Stem>.md` (or `_shared/<Stem>.md` for shared components) while keeping `Understanding: —`.
+   - Set both `Last Updated` and `Last reconciled with code` to today (`YYYY-MM-DD`, replacing any `— *(partial seed)*` marker).
+   - If `docs/Master_Index.md` §3.1 / §3.2 listed `Spec: — *(baseline when touched)*` or carried a `*(partial seed)*` marker for `<Stem>`, update that cell to a clean working markdown link to `features/<Stem>.md` (or `_shared/<Stem>.md` for shared components) while keeping `Understanding: —`.
 4. **Run a targeted Why-Check (0–5 questions, cap 5).**
    - Surface concise questions **only** for non-obvious magic values, schedules, trigger workarounds, ordering quirks, or legacy branches where code shows *what* happens without *why* (for example: *"Is the 04:05 cutoff window in `OrderRelease` a downstream settlement policy or an accidental workaround?"*).
    - **Zero questions is correct** when ADRs, tests, or code comments already explain the rationale — do **not** invent a quiz to fill a quota.

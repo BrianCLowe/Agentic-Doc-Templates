@@ -46,14 +46,14 @@ Files: `understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-
 
 ## Skills
 
-Copy each pack skill folder `docs/templates/agent/skills/<name>/` (every adt-* folder named in `docs/templates/agent/skills/README.md`, with all its files) to `.grok/skills/<name>/` byte-identical. Refresh replaces pack-owned folders only; leave every other folder under `.grok/skills` alone. Do not put doc-role adapters there.
+Copy each **consumer runtime** pack skill folder `docs/templates/agent/skills/<name>/` (the 9 folders under *Consumer runtime skills* in `docs/templates/agent/skills/README.md`, with all their files — **excluding** one-time `adt-bootstrap` and pack-maintainer `adt-generate-role-adapters`) to `.grok/skills/<name>/` byte-identical. On refresh, replace pack-owned folders, remove `.grok/skills/adt-bootstrap/` and `.grok/skills/adt-generate-role-adapters/` if present from an older install, and leave every non-pack folder under `.grok/skills` alone. Do not put doc-role adapters there.
 
 ## Verify
 
 - Modular rule listed by `grok inspect` from `AGENTS.md` and/or `.grok/rules/`
 - If doc-roles enabled: five files under `.grok/agents/` (`understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-reconcile.md`, `docs-template-sync.md`). No `docs-bootstrap` adapter. Confirm names appear under **agents** in `grok inspect --json` or `/config-agents` (non-builtin source). If missing → playbook fallback above
 - Remind: short asks are enough. Subagents are **enabled by default**; only check `GROK_SUBAGENTS=0` / `[subagents] enabled = false` if spawning fails or the user disabled them
-- All 11 adt-* folders under .grok/skills, each with SKILL.md.
+- All 9 consumer `adt-*` folders under `.grok/skills`, each with `SKILL.md` (no `adt-bootstrap` or `adt-generate-role-adapters`).
 
 
 ## For humans

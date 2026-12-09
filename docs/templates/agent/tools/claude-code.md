@@ -36,14 +36,14 @@ Copy the five `roles/cursor/*.md` adapters (`understanding-author.md`, `doc-grad
 
 ## Skills
 
-Copy each pack skill folder `docs/templates/agent/skills/<name>/` (every adt-* folder named in `docs/templates/agent/skills/README.md`, with all its files) to `.claude/skills/<name>/` byte-identical. Refresh replaces pack-owned folders only; leave every other folder under `.claude/skills` alone. Do not put doc-role adapters there.
+Copy each **consumer runtime** pack skill folder `docs/templates/agent/skills/<name>/` (the 9 folders under *Consumer runtime skills* in `docs/templates/agent/skills/README.md`, with all their files — **excluding** one-time `adt-bootstrap` and pack-maintainer `adt-generate-role-adapters`) to `.claude/skills/<name>/` byte-identical. On refresh, replace pack-owned folders, remove `.claude/skills/adt-bootstrap/` and `.claude/skills/adt-generate-role-adapters/` if present from an older install, and leave every non-pack folder under `.claude/skills` alone. Do not put doc-role adapters there.
 
 ## Verify
 
 - Modular rule file or `CLAUDE.md` section exists
 - Optional: `/memory` shows the modular docs section
 - If doc-roles enabled: five files under `.claude/agents/` (`understanding-author.md`, `doc-graduate.md`, `baseline-author.md`, `doc-reconcile.md`, `docs-template-sync.md`). No `docs-bootstrap` adapter
-- All 11 adt-* folders under .claude/skills, each with SKILL.md.
+- All 9 consumer `adt-*` folders under `.claude/skills`, each with `SKILL.md` (no `adt-bootstrap` or `adt-generate-role-adapters`).
 
 
 ## For humans

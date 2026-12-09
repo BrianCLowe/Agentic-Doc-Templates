@@ -19,6 +19,17 @@
 
 ---
 
+## 2.16.3
+
+- **Live impact:** `rules`, `process-docs-only`
+- **Summary:** Trimmed consumer skill installs from 11 to the **9 consumer runtime** `adt-*` skills (excluding one-time `adt-bootstrap` and pack-maintainer `adt-generate-role-adapters` from `.<tool>/skills/` and `AGENTS.md` `## Skills`, and cleaning out older installed copies on refresh), and specified a fast **minimal `*(partial seed)*`** path when a user accepts a single-remark "why" capture offer on an unbaselined stem so quick fixes stay fast without masquerading as reconciled full baselines.
+- **Changes:**
+  - `VERSION` — 2.16.2 → 2.16.3
+  - `agent/skills/README.md`, `agent/tools/*.md`, `agent/skills/adt-template-sync/TEMPLATE_SYNC_B.md`, `help/USING_WITH_AGENTS.md`: separated the 9 consumer runtime `adt-*` skills from `adt-bootstrap` and `adt-generate-role-adapters`; updated all harness installers and Step B `rules` refresh to install only the 9 runtime skills and remove leftover installed `adt-bootstrap` / `adt-generate-role-adapters` folders or `AGENTS.md` rows
+  - `agent/workflow/decisions.md`, `agent/skills/adt-baseline/SKILL.md`, `agent/skills/adt-reconcile/SKILL.md`, `agent/workflow/naming-layout.md`, `agent/Modular_Documentation_Rule.*`: specified minimal `*(partial seed)*` baseline creation on single-remark "why" captures (`Last reconciled with code: — *(partial seed)*`, skipping full subsystem audit and Why-Check until non-trivial domain work baselines the stem, and preserving `— *(partial seed)*` during `adt-reconcile`)
+  - Maintainer repo: added **D46** in `DECISIONS.md` and pinned both contracts in `eval/cases/templates-readme-pack-owned.json`
+- **Step B:** Bump Master Index Pack version. `rules`: refresh installed modular rules and the 9 consumer runtime `adt-*` skills via each enabled `tools/<key>.md` (removing any previously installed `.<tool>/skills/adt-bootstrap/` or `.<tool>/skills/adt-generate-role-adapters/` folders, or stale `adt-bootstrap` / `adt-generate-role-adapters` rows in `AGENTS.md` `## Skills`; no ask unless `customized: true`). No live feature or shared doc edits.
+
 ## 2.16.2
 
 - **Live impact:** `rules`, `process-docs-only`

@@ -40,7 +40,7 @@ Files: `understanding-author.agent.md`, `doc-graduate.agent.md`, `baseline-autho
 
 ## Skills
 
-Copy each pack skill folder `docs/templates/agent/skills/<name>/` (every adt-* folder named in `docs/templates/agent/skills/README.md`, with all its files) to `.github/skills/<name>/` byte-identical. Refresh replaces pack-owned folders only; leave every other folder under `.github/skills` alone. Do not put doc-role adapters there.
+Copy each **consumer runtime** pack skill folder `docs/templates/agent/skills/<name>/` (the 9 folders under *Consumer runtime skills* in `docs/templates/agent/skills/README.md`, with all their files — **excluding** one-time `adt-bootstrap` and pack-maintainer `adt-generate-role-adapters`) to `.github/skills/<name>/` byte-identical. On refresh, replace pack-owned folders, remove `.github/skills/adt-bootstrap/` and `.github/skills/adt-generate-role-adapters/` if present from an older install, and leave every non-pack folder under `.github/skills` alone. Do not put doc-role adapters there.
 
 The update skill runs as `/adt-template-sync`; Copilot reads `name` and `description` from SKILL.md.
 
@@ -50,7 +50,7 @@ The update skill runs as `/adt-template-sync`; Copilot reads `name` and `descrip
 - Optional: `/init` then confirm modular docs section present
 - If doc-roles enabled: five files under `.github/agents/` (`understanding-author.agent.md`, `doc-graduate.agent.md`, `baseline-author.agent.md`, `doc-reconcile.agent.md`, `docs-template-sync.agent.md`). No `docs-bootstrap` adapter
 - Custom agents appear in Chat **Configure Custom Agents** / CLI `/agent` (custom list) / Agents window Customizations
-- All 11 adt-* folders under .github/skills, each with SKILL.md.
+- All 9 consumer `adt-*` folders under `.github/skills`, each with `SKILL.md` (no `adt-bootstrap` or `adt-generate-role-adapters`).
 
 
 ## For humans

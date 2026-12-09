@@ -53,6 +53,7 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 | D43 | Brownfield bootstrap assimilates existing repo docs/skills without renaming or duplicating into `Tooling.md`, and `adt-reconcile` audits drift on disk without requiring version control (D38) | accepted | 2.15.0 |
 | D44 | Always-on rules hold routing + runtime invariants only; delete retired features outright instead of leaving tombstone notes outside `CHANGELOG.md` / `DECISIONS.md` / `TEMPLATE_SYNC_B.md` | accepted | 2.16.0 |
 | D45 | Remove `standing.instructions` altogether; `TEMPLATE_SYNC_B` B0.7 removes `standing:` and asks whether to migrate bullets into harness-native rules or Agent Skills | accepted | 2.16.0 |
+| D46 | Consumer harnesses install only the 9 runtime `adt-*` skills (excluding one-time `adt-bootstrap` and pack-maintainer `adt-generate-role-adapters`), and single-remark "why" captures on unbaselined stems write a minimal `*(partial seed)*` spec without running a full baseline audit | accepted | 2.16.3 |
 
 ---
 
@@ -379,6 +380,14 @@ Maintainer-only record of **why** this pack is the way it is. Whole-repo / “Us
 **Decision:** Remove `standing.instructions` (`§0.2`, always-on lookout, settings example key, bootstrap/workflow/help mentions) completely (supersedes D6). Pack preferences use first-class keys in `docs/ADT-settings.yaml` (`docs_profile`, `sync.mode`, `optional_rules`), while custom durable conventions or tweaks belong in a user-owned harness rule (always-on constraint) or Agent Skill (on-demand procedure) — not edits to `docs/templates/` or pack-managed rule/skill copies that sync overwrites. On sync, `TEMPLATE_SYNC_B.md` **B0.7** removes any remaining `standing:` key from `docs/ADT-settings.yaml` and asks once for each non-empty bullet whether to turn it into a rule, a skill (recommending whichever fits better), or drop it — never silently creating files before confirmation (`auto` and `auto-all` are not a yes).
 
 **Do not:** Re-introduce `standing.instructions` or an every-turn standing lookout into always-on rules, `adt-docs-profile`, `ADT-settings.example.yaml`, or bootstrap. Do not silently create rule or skill files during B0.7 without user confirmation, and do not satisfy custom project tweaks by editing pack-owned files under `docs/templates/` or installed `adt-*` copies.
+
+---
+
+## D46 — Consumer skill-install footprint (9 runtime skills) and `*(partial seed)*` single-remark baseline capture
+
+**Decision:** Consumer tool installers (`tools/*.md`) and `TEMPLATE_SYNC_B.md` install only the **9 consumer runtime** `adt-*` skills into `.<tool>/skills/` (and `AGENTS.md` `## Skills`), excluding one-time `adt-bootstrap` (which runs before `adt-rule-install`) and pack-maintainer `adt-generate-role-adapters` (which edits pack-owned `docs/templates/agent/roles/`, D44), and remove leftover installed copies of those two skills on refresh while keeping both under `docs/templates/agent/skills/`. When a user accepts a single-remark non-obvious "why" capture offer on an unbaselined stem (`workflow/decisions.md` #3 — e.g. *"yes, save that"* during a quick fix without asking to baseline the whole stem), the agent creates a minimal `*(partial seed)*` spec from `Baseline_Spec_Template.md` (primary entry points + that remark, `Last reconciled with code: — *(partial seed)*`, and `*(partial seed)*` on `Master_Index.md`) without running a full `adt-baseline` subsystem audit or Why-Check; `adt-baseline` upgrades `*(partial seed)*` specs when non-trivial domain work touches the stem, and `adt-reconcile` does not overwrite `— *(partial seed)*` with a full reconciliation date.
+
+**Do not:** Copy `adt-generate-role-adapters` or `adt-bootstrap` into consumer `.<tool>/skills/` folders or `AGENTS.md` `## Skills` tables, or filter the 9 runtime skills by `docs_profile.mode` (since `post-release` still uses `adt-understanding` / `adt-doc-graduate` for net-new stems). Do not turn a single-remark *"yes, save that"* during a quick fix into a full `adt-baseline` interview, and do not stamp a `YYYY-MM-DD` reconciliation date on a partial seed that has not been baselined.
 
 ---
 
