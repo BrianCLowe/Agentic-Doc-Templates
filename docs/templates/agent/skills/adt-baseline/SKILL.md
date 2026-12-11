@@ -1,6 +1,6 @@
 ---
 name: adt-baseline
-description: Draft or refresh a non-code-parroting baseline spec for an existing shipped stem and run a short Why-Check. Use when the user says baseline X, draft a baseline spec for X, document existing stem X, or when non-trivial domain work touches an unbaselined post-release stem.
+description: Draft or refresh a non-code-parroting baseline spec for an existing shipped stem and run a short Why-Check. Use when the user says baseline X, draft a baseline spec for X, document existing stem X, or when non-trivial domain work touches an unbaselined or partial-seed post-release stem.
 ---
 
 > **Workflow module — source of truth** for post-release baseline specs and the Why-Check. Open from `docs/templates/agent/Modular_Docs_Workflow.md` when documenting an **existing shipped stem** (under `docs_profile.mode: post-release`, or when reshaping an older build-time spec after v1 launch). Rules and roles summarize; **this file wins on conflict**.
