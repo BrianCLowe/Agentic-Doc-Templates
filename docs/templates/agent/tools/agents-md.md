@@ -50,7 +50,7 @@ Do not paste skill bodies into AGENTS.md.
 | adt-doc-graduate | `docs/templates/agent/skills/adt-doc-graduate/SKILL.md` | Use when the user says graduate a confirmed Understanding to a spec. |
 | adt-product-vision | `docs/templates/agent/skills/adt-product-vision/SKILL.md` | Use when the user says lock product shape, draft Product-Vision, or the product vision is missing or fights a feature. |
 | adt-docs-profile | `docs/templates/agent/skills/adt-docs-profile/SKILL.md` | Use when docs_profile is unset or the user says set docs profile. |
-| adt-baseline | `docs/templates/agent/skills/adt-baseline/SKILL.md` | Use when the user says baseline X, draft a baseline spec for X, document existing stem X, or when non-trivial domain work touches an unbaselined post-release stem. |
+| adt-baseline | `docs/templates/agent/skills/adt-baseline/SKILL.md` | Use when the user says baseline X, draft a baseline spec for X, document existing stem X, or when non-trivial domain work touches an unbaselined or partial-seed post-release stem. |
 | adt-reconcile | `docs/templates/agent/skills/adt-reconcile/SKILL.md` | Use when the user says reconcile docs for X, check doc drift, or audit baseline invariants after a release or refactor. |
 
 ## Verify

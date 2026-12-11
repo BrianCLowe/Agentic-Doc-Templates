@@ -21,7 +21,7 @@ Procedures that run on demand are skills: [`skills/README.md`](skills/README.md)
 Use when the stem is already **ready** under the docs profile and scope is unchanged:
 
 1. Read `docs/ADT-settings.yaml` (`docs_profile.mode`; else **prevent**) and [`Master_Index.md`](../../Master_Index.md) (§1–3) together, then open the stem you are changing. Open [`Product-Vision.md`](../../Product-Vision.md) when adding, scoping, or reshaping features (or checking product boundaries/trajectory)
-2. That stem's spec and Understanding *(if any)*. On baseline specs, respect `Invariants & Load-Bearing Quirks` and `Tombstones` (do not block routine small fixes on `— *(baseline when touched)*` rows). Record a gap those docs already make obvious on the spec when it is contract. Document only features that fit a **confirmed** product vision
+2. That stem's spec and Understanding *(if any)*. On baseline specs, respect `Invariants & Load-Bearing Quirks` and `Tombstones` (do not block routine small fixes on `— *(baseline when touched)*` or `*(partial seed)*` rows). Record a gap those docs already make obvious on the spec when it is contract. Document only features that fit a **confirmed** product vision
 
 **Docs on a new stem:**
 
